@@ -104,7 +104,7 @@ table.tb th{background:#efeefb;color:var(--indigo)}
 input.teks{width:100%;padding:11px;border:1.5px solid var(--garis);border-radius:10px;font:inherit}
 .navbawah{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--garis);display:flex;gap:8px;padding:8px 12px;padding-bottom:calc(8px + env(safe-area-inset-bottom));z-index:20}
 .navbawah .btn{flex:1;font-size:14px;padding:9px 10px}
-.navbawah[hidden]{display:none}
+[hidden]{display:none!important}
 .kecil{font-size:13px;color:var(--abu)}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.tampil{opacity:1}
@@ -170,7 +170,7 @@ body.polos .navbawah{left:0}
 <script type="application/json" id="dataKursus">
 {
   "kursus": {
-    "id": "mob-tk3-v1",
+    "id": "mob-tk3-demo",
     "judul": "Manuvra Taktis Man Over Board",
     "subjudul": "Prosedur pertolongan Orang Jatuh ke Laut saat kapal berlayar",
     "peserta": "Taruna Tk. III Korps Pelaut, Akademi TNI AL",
@@ -178,6 +178,7 @@ body.polos .navbawah{left:0}
     "nilaiLulus": 70,
     "pembuat": "Laksma TNI Arif Badrudin",
     "emailPendaftaran": "",
+    "pendaftaranBebas": true,
     "kunciKonfirmasi": "MOB-TK3-GANTI-KUNCI-INI",
     "pinPengajar": "1234",
     "rujukan": [
@@ -578,9 +579,9 @@ function sampul(){
     h += '<h2>Pendaftaran peserta</h2><label for="fNama">Nama lengkap dan pangkat</label><input class="teks" id="fNama" autocomplete="name" placeholder="Contoh: Sermatar (P) Budi Santoso" value="' + esc(d ? d.nama : '') + '">';
     h += '<label for="fNrp">NRP / Nomor Akademi (boleh kosong)</label><input class="teks" id="fNrp" value="' + esc(d ? d.nrp : '') + '">';
     h += '<label for="fEmail">Alamat email</label><input class="teks" id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="nama@contoh.id" value="' + esc(d ? d.email : '') + '">';
-    h += '<p class="galat" id="galat"></p><button class="btn kuning" id="btnDaftar" style="width:100%">Daftar</button><p class="kecil" style="margin:8px 0 0">Kode konfirmasi akan dikirim pengajar ke alamat email ini.</p>';
+    h += '<p class="galat" id="galat"></p><button class="btn kuning" id="btnDaftar" style="width:100%">Daftar</button><p class="kecil" style="margin:8px 0 0">' + (K.pendaftaranBebas ? 'Versi coba: kursus langsung terbuka setelah mendaftar. Data hanya tersimpan di perangkat ini.' : 'Kode konfirmasi akan dikirim pengajar ke alamat email ini.') + '</p>';
   } else {
-    h += '<h2>Selamat datang</h2><p style="margin:0 0 10px;font-size:14px">Daftarkan diri Anda untuk membuka kursus. Pendaftaran dikonfirmasi melalui email.</p><button class="btn kuning" id="btnMulai" style="width:100%">Daftar sekarang</button>';
+    h += '<h2>Selamat datang</h2><p style="margin:0 0 10px;font-size:14px">' + (K.pendaftaranBebas ? 'Daftarkan diri Anda untuk membuka kursus. Pada versi coba ini pendaftaran langsung aktif.' : 'Daftarkan diri Anda untuk membuka kursus. Pendaftaran dikonfirmasi melalui email.') + '</p><button class="btn kuning" id="btnMulai" style="width:100%">Daftar sekarang</button>';
   }
   h += '</div><p class="kaki"><a href="#/panduan">Panduan guru</a></p></section>';
   $('app').innerHTML = h; $('navBawah').hidden = true;
@@ -592,7 +593,9 @@ function sampul(){
     if (nama.length < 3) { $('galat').textContent = 'Isi nama lengkap.'; return; }
     if (!emailSah(em)) { $('galat').textContent = 'Alamat email belum benar.'; return; }
     S.daftar = { nama: nama, nrp: nrp, email: em, status: 'menunggu', waktu: new Date().toISOString() };
-    simpan(); modeForm = false; sampul();
+    modeForm = false;
+    if (K.pendaftaranBebas) { S.daftar.status = 'ok'; S.daftar.konfirmasi = S.daftar.waktu; if (!S.nama) S.nama = nama; simpan(); toast('Pendaftaran berhasil.'); location.hash = '#/'; return; }
+    simpan(); sampul();
   };
   if ((b = $('btnKonf'))) b.onclick = function(){
     var k = $('inKode').value.trim().toUpperCase();
@@ -773,7 +776,7 @@ function panduan(){
   h += '<h3>2. Bentuk satu pelajaran</h3><pre class="kode">{\n  "id": "p10",            ← unik, jangan sama\n  "judul": "Judul pelajaran",\n  "durasi": 30,           ← menit\n  "tujuan": ["…", "…"],\n  "materi": [\n    {"sub": "Subjudul", "teks": "Paragraf"},\n    {"sub": "Daftar", "poin": ["…", "…"]},\n    {"sub": "Langkah", "urut": ["…", "…"]}\n  ],\n  "contoh": "…",\n  "aktivitas": "…",\n  "kuis": [\n    {"q": "Soal?", "opsi": ["A","B","C","D"],\n     "kunci": 0, "bahas": "Pembahasan"}\n  ]\n}</pre>';
   h += '<h3>3. Aturan penting</h3><ul><li>Pisahkan setiap butir dengan koma, tetapi <b>tanpa koma</b> setelah butir terakhir.</li><li>Tanda kutip di dalam teks ditulis <b>\\"</b>.</li><li>Bila halaman menampilkan \"Data materi rusak\", berarti ada kesalahan tanda baca JSON. Periksa baris yang baru diubah.</li><li>Bila isi kursus diubah besar-besaran, ganti <b>kursus.id</b> (misalnya mob-tk3-v2) agar progres lama peserta tidak tercampur.</li><li>Nilai lulus kuis diatur di <b>kursus.nilaiLulus</b>.</li></ul>';
   h += '<h3>4. Membagikan LMS</h3><ul><li>Kirim file HTML ini lewat WhatsApp, Google Drive, atau surel. Peserta mengunduh lalu membukanya di peramban ponsel (Chrome/Safari).</li><li>Tidak perlu internet, server, atau login. Progres tersimpan di peramban masing-masing peserta.</li><li>Progres hilang bila peserta menghapus data peramban atau berganti ponsel/peramban.</li><li>Untuk penilaian, minta peserta mengirim tangkapan layar halaman <b>Rekap nilai</b> atau sertifikat.</li></ul>';
-  h += '<h3>5. Sampul dan pendaftaran lewat email</h3><ul><li>Isi sampul diambil dari <b>kursus.judul</b>, <b>subjudul</b>, <b>peserta</b>, <b>durasi</b>, dan <b>pembuat</b>.</li><li>Isi <b>kursus.emailPendaftaran</b> dengan alamat email pengajar. Email pendaftaran peserta dikirim ke alamat ini.</li><li>Ganti <b>kursus.kunciKonfirmasi</b> (bebas, rahasia) dan <b>kursus.pinPengajar</b> sebelum file dibagikan. Jangan diubah lagi setelah ada peserta yang dikonfirmasi.</li><li>Alur: peserta mengisi formulir → aplikasi email peserta terbuka berisi surat pendaftaran → pengajar membuat kode di bawah ini dan membalas email → peserta memasukkan kode → kursus terbuka.</li><li>Kode berlaku hanya untuk alamat email yang didaftarkan. Karena tanpa server, pengaman ini bersifat ringan: siapa pun yang membuka isi file dapat melihat kunci.</li></ul>';
+  h += '<h3>5. Sampul dan pendaftaran lewat email</h3><ul><li>Isi sampul diambil dari <b>kursus.judul</b>, <b>subjudul</b>, <b>peserta</b>, <b>durasi</b>, dan <b>pembuat</b>.</li><li>Isi <b>kursus.emailPendaftaran</b> dengan alamat email pengajar. Email pendaftaran peserta dikirim ke alamat ini.</li><li>Ganti <b>kursus.kunciKonfirmasi</b> (bebas, rahasia) dan <b>kursus.pinPengajar</b> sebelum file dibagikan. Jangan diubah lagi setelah ada peserta yang dikonfirmasi.</li><li>Alur: peserta mengisi formulir → aplikasi email peserta terbuka berisi surat pendaftaran → pengajar membuat kode di bawah ini dan membalas email → peserta memasukkan kode → kursus terbuka.</li><li><b>kursus.pendaftaranBebas</b>: isi <b>true</b> bila kursus boleh langsung terbuka setelah formulir diisi (versi coba), atau <b>false</b> bila wajib memakai kode konfirmasi.</li><li>Kode berlaku hanya untuk alamat email yang didaftarkan. Karena tanpa server, pengaman ini bersifat ringan: siapa pun yang membuka isi file dapat melihat kunci.</li></ul>';
   h += '<div class="kotak biru"><b>Pembuat kode konfirmasi</b><label class="kecil" style="display:block;margin-top:8px">PIN pengajar</label><input class="teks" id="gPin" type="password" inputmode="numeric" autocomplete="off"><label class="kecil" style="display:block;margin-top:8px">Email peserta (dari surat pendaftaran)</label><input class="teks" id="gEmail" type="email" inputmode="email" autocomplete="off"><p class="galat" id="gGalat"></p><button class="btn" id="gBuat" style="width:100%">Buat kode</button><div id="gHasil"></div></div>';
   h += '<p class="kotak">'+esc(K.catatanGuru)+'</p></div>';
   $('app').innerHTML = h;
