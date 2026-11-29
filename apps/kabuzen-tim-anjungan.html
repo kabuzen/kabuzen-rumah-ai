@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KABUZEN TIM ANJUNGAN — Latihan Radar & COLREG 72</title>
+<link rel="icon" href="data:image/webp;base64,UklGRtojAABXRUJQVlA4WAoAAAAQAAAAvwAAvwAAQUxQSA0JAAAB8IVtt2q37f+9Y4y5Q1cNZWYmR1KiuMzMFE6ZmRkCZZe5DXPicj/8+RjKzMyMihWQgtpzzPEeCLy191rj6HMQEROAbhYzs8Gai5kpMixSiqlixKpaikpe1ErByptnZ2fv/uETV//EiU+cPWT2dlhZimk+pBQFgA3Xetozz/zut/7KkdbvfOdrz3vm9CYAECuaCC0FAG509w+ddsEiV2yttbpmb61xRb9kxyeeNA0AUkwyoEUBbHzC6799MZfX6u6NIw13r5Ur/uCMZ94SAMyk38QEwO1eduocSbZaI7juEV49SF6588P3KABM+0sLgJs//6uVpFcPjnPzSpI/f88DDgDMpJfUgKs/bMcVJL0GJzC8NpK/f9ntAZj0jZgCM6/7M8nqwcltHuTwzCcYYNorBuDAcxrZPDjpzUl+/4kDoEhvKKBHfbWSNdiJ4U7+4j03A6wf1DB44vdJOju0Obmw7caAdZ8U4C4/Ir0Fu7VV8uLXG6AdZ8CB5zi9sYOjkt9/osCkw1Sx8ZWVbOzoaOTnZgDrLAMe9CeyssOb09+yGSqdJIKb/i9Z2fFO/uUIwDrIIE9bYGvsfifPuxGscwwbPkk6e7E1zm2FaafIANN/Yg32pbMdB1iHKPD6BTp7NMj/vSZKZxRc6xyysVfD+fPHwDrCcNMfsAb7tpJHQKUL9sGhi6zsYW88T9QmThSHBZ397PwkYBMmIttaNPZ15e4plIkSlU+yBfu7cn4KZYJEZTuXgn1eOT+FMjGi8kkO2fPO+SmUCRGV7Ryy953zUygTISKf5JAJdM5PQSdABvts55ApdO6ZVhu/ffAuLjGJzn/uKzpuhkOvGkYWWLldRMar4LCIYB6dn9x3IOOkuN5V0ZjJJb4CZYzErvv9cKYyhkuHw8ZngO2sTGbwqutBx8XwGg6ZTo/v768yHiYzV7TIB51vx2AsRPb9JxszOuRhKGMgpufTmdLwf22Brp/hGXQm1fn1fUzWS+VGl3tkhUO+AmW9DDvoTGv40p3E1sfwADoT6zwfZV1EN/yVLTOsPBy2HgWvYGVqPX66j8roTO+05JEbVr4LZXQF59GZ3GiL14OOSjE7bJEdVn4YNrLBz+nMr/O+sNEUHElnhuJLIxItP4uWITrvDRuF4Wg6cxS7y0gU34gksfHOYntncqfLWyTJuQ1lBDiPziRHXHp90b1R2TJskSVWvhe2NwVvZGWaW/xuoLI2kWv8OVqe6DxaytoKHkJnoiv/DbY21d2RKrYr7wxdi+JmSxGpqjwOZS0FL4rKVDt/WHQtiq/Qc8VWp2CrKW55RUSyKo9FWa3g5XQmu/En+6mspudGzVbwiutgFcHV5hjZYm1PlLKS4dHNmW7nf8BWKnIsa75a/HqDyAqKb9PzxcYp2DKVm8xFJMz5EpRlhnuzMeGV58kKBR+MmrHg3AbIMjmDSVu89jLBhgsYGWONJ6Esu9Zi1viCZQVPi8qUO78uuuzJTNu3oIDhDHrOIuZuJgqVn2SNjXeHQfG1vMWdYSLX/mO0pDmfiGK4KxuTXnkmBobZSNwnlh3E7N09c6fJYIAPs2YtOL8RA5ycucVNGODEzC38/1Afz9wly87M3FWbUfBEetacu/Yxwxa2rFV+GAPDIZG4E5dtZeJOw0Bxh8tapO2tGEDxLXrSGqdhUHwvcVtX+FrefAaGguex5sz5XVPk7sdQQDF9WYuUVb4bBggOuJxZewYKAN13Bz1j0S47CAqg4CTWlPHyAyAADE+mZ8y5e1/FCncYtozVeA/KMujg5/SENd4HtoLh9IxFzN1EdIWCp0TNl/NbUKyouNVSRLoqj5eyElR30bMV7co7Q1cpeA9ruji3P2QVw73YslXjTC1YVWT/30ZLlvORsNVQ8AHWXLX4x9VF1mC4Z225qnEmDGsU2fdvbKlyPlLKWlDkpfRMtfjxfoo1K245bJGoyhNQ1gbD2VHzFHHhTUT3ouCR9DxV/jcMe6v7/YwtTY33lb0rOJKeJY/dUOy9Dn4XLUt8CMoIDO9lzVGLv11DZAQq119skaLKl6FglAXvYc1Qa3/foDISlRte3iJBlS9DwWgNr6Hnp8WPNqqMSAw/ay09Ne4Bw6iLHEnPjvOrUjB6G/x7eG7CFw4UXQfF7eiRmsr3oGA9C95Oz0zzX12ryLqIHjDXWmIqj0DB+hoOZc2L8z8GBett+CQ9K+Hzt4Kum9p1LvCWlCGfj4L1NxzMFimp/DAGGMeC41gz0uL71zQZCxTsZM1HeNwehvGUcp3fRktH5eEoGFfDw6NGMirPh2F8Cw7nMBeV/yFFxggF57NmonH+VqIYZymynTUPzfdMwzDeovJ11ixE5cEoGHeTLXvoOYjKYzHA+Bum5ukpqDwWBZNYMDVP77+oPA4Fk1kwNU/vvcpjUWRCUDC1h95vUXkcCia3YGqetc+i8VgUmSAUTP2J3l+N7TgUTLZhwye51FeV81tRZMJgkO1s0UuV89MomHwVfWXQ+yecn7sDCrpQFIcu0vumNZ4HGLpRBrjpDziMXqmsR0ANnWnY+BbS+yMqf7gFii5V4Mg9HPaFkx+4Fgq6VQqmd5O1D1rlnhcBhs4twCsrvXVdVPJzd0ARdLAKtpxD1ug0J3/2REVBRxfgqB+Ttbta4yXvuTZE0dlqKNsW2LybopI7ZgBDpxfgph8gw7snKvn9BwBF0PUFePAOsnl0ijfyjy/bCFX0oBpw//8hWVtXhAf5l1duBAw9aQLMbFsk3aMDWiW542FXB4qgP02Bm73nFyRrm6zmTl70nw8AYIJ+1QIMnvgpJ6O2mIyI2kh+/603AcQE/asGYOZ13yPJ6m3colWS/POZhxqghp4WMwAHvfX7CySb14jxiPDaSMYFpz5sM4Ai6HMtAui1n/qfv+TyWt1jXZrXyuUXf/v10xsBmAl6XwsADGZfetrcIpe35rXWGmv2WmttLUjSL9n5oXvcCACKCXIoUhQANlz7Kc//+ncu5np+7zvvfubMJgDQooJUipWCFW+89eAnnviJE0+bX1j9koVdJ5544ltnD5nBilJMkVKRUlSx6oZNq2/chFVFragguWpWBoNBwZplUAbFzNDBAFZQOCCmGgAAMF8AnQEqwADAAD5tLpJGpCKhoSw325iADYlsJwLh6GDWA9FmIAGAJsK5vrd4Q+y/r37H+0NY37x+Bf69+2PvAd7PTfl6c1f7b/C/vB/jPnD/u/Uz/W/9d7A/6pfrn/buw7+7nqF/qH98/a/3gv+J+0Xus/r3+t/6P97/0nyAf07/C+t1/0vY7/xn/K9hX9pPTX/bn4P/7J/x/3A+BT+e/5L/5ewB/8PUA/+fFIf3fuN/4PiL5u/cXt7zIGcH6v+6/ub8YuyXgBe1d5JAF9cv+T6Vn2Hmj9lPYC/nH9a/3HsJ37FAP+a/3L9hfZg/8/9r6MPrT9qfgW/X3rC/vH7MbYXOL7FO+zSS81IkFhuB+u06EOvrejNt/EcPu5sShLqMmoVxk1giCLzB5qv/tUS2Cwg63B7iICZN0fosrCRE61UWDAx1LhM5QC7DKF1YNnjKhoyHO0lDOjSR7Btcdv0X9YueeVMYMx45K+ds4zbgUdUXOkOzWbUmkVrcyZBFrlUMVZl+tOjkNmXahJiWxg6rEcc3eHdUjyDn2jb3dd8tAMumrdq8TvXZlufqJOHS87MF1esNDSSnMiH9F4iYQp/AaMNTbxoLB3zMjuvv4J97uT6gbQsW9ZCjVrNn6nQrbTvicTlCmh5RL4LoVYu9FfvqAjIXi5eOBcx7IytTTSOhGwqo7EfCgLz05TSYAZ5iC59CQOKWhGehFXsf/IQHydpDeW/lnedoBpHr6m9ZDWQC0iupOJnC8n5fa2GmTrFOkRcSN2TGmoBjUi2hnV92AsfFS9vmf3ieyveQ6fQJEeDBa79vamfuWgx7EsEv3o5y09U8rQx5Kx5giLhh38gCW/go8UsE3uXYnksu1NXxYxs+MkA2BPuvBjsvkfUtAcxnOF3a/WMbU7dp3H1d7phYMK+bR4KAH5qoK/yTotzOF7TIfu+e+3XgFxVnfn0jcCbUPsCQYFgZGxYRGvMe17lA5hdvaiEjdzmTDI+qtPs59u1cuDyU1N5oT8fpgmxg/hOgSru0fsAA/ud3AHOUOkdZGjBFdMV/cQ6DXJ5D2HLY8c4wjmPltlMIIUscUgmTwbdhU4ZHmUIAbM5mOsu2AVM8IzcvgJFiSmPK+TlArKL/QGBvqXMoQLJC99WR+6uV8jTvSW7s69Um3uL05JVHvz/8l83WVFw+NgD4JVswVw31CIqhR9mrdPZNqJ4ItTastG8StRgcuyHbPAlF7SGNqLyUjExH/GMYEy9wJvaTpM/sMnzuLuH4neYKQiGNKopxUSEz4m9pe+2HvKOeDFPsikg3mNHmT9kn+G53+OeWUsrC0ucYRViqFB4sYOWa6okr1ZCwvAHFNNJDTIg7X9m1muku0wyni/86fi8QHtE8EjKzlSUOTprn4Iv7/nspsCuBP6OHrCaBtWPPOJ5Y99vgSO/I+opWCzmYpW75lB0dZZAglw3DFUfyRNFZF7TfthieH4DeA89MTc6Q/w2+VN257EDnRFzMGwVDIhTV1AEIYmTqk3/CcDLPMvSyDPqFCJCfm/ejgx00JjT0JpPXbAyme5UNOZByVDDOp2Fjy3NC0PErK4v7axTqKJKzlq7Y/YnG2CAyj4IMkqrmhzNfNFCyqB57qtVs0i8soz6CcFmzWqzXsGbY5gxqslHthVF+pAKZLKXGDfux02oalgnd7XKQo2byoJ9elfz6QFN9gdXMn7ibRs8+srOKQsh8+z9L0KbzvHgyI3re5z2IpanzlZr4pUsTYUQPXxmfJlPGYqxREFaE0jugTlPgdvmPePVF97HWgIXMbcYja/HLwvapzgMiYRJGqheSywfqTQXfaYjAug3LV1iGPgB1+vOSP8L6F9RrTPWCC/svPMKlzeCacw7v6TI+40E+1SlpIQpXodGQWbvrdbWkZbEjjcZ0xkfQ6d92dUUYTWGUrTnHj+7Bpg7mHx73OnnbvgE46mH453RNN9tHNrnSk+fetlmLS/CHpNNfCm0pSRcJl8fmgbjaZsW+3HedRKyYiU2Z/L0v1Hs16YKGkKN1X36a0VSBN2VO2uYQjRczJwqQWd3eHgGrCdT61I2NUyGaKik2HeX1zNW4zmqpp+poiA/pyrJJpUWwJTLG7N3v9Nf9NqZ9TI4hIAfJT6mH/+0kXu7dm7odBjfiHEMIOinULJnF3tYflrCpzhzMtRzibTHp4W4rEJpoqzAHdyD0DIW5IFAEDnVJ0aVtB1BcI2FuvBl82a1/8QkSdXyfN3IMemaTizUy1a1cg6AevhNIuj7YJ00PoNKLc1K1UFl/E9XwLQtEM5Yu/cuWZTPcF2Oq6MwtDu9685UubjAWI5cK0f7wNtr/eCLB3jyyvrdRZzOOqrXKrGBdwxCyk4GuYZrY6xYovQTQiIvnHNk4056bFTi3TrJm8uSEgR8wVe26ZgkTU3wgnRA8XWxHdA1sFYrqKe+njEaAaO2TPPedSfcStVvbHeZRwuqZgWCjHWGY4IAmNEiastJfcmrRj6fzsoJp3T/3mWRykssFdDMZiRCSY/9LTChkQmO4Bc0rsZipi3iGVWKd7kd53f2GEjZWy853TlK16hiWSLhY7LOpN/KOUCgEX/nuCC7CZEpcXzKr+1fhmFyJnrf3ZoWo8b8aYcDl6DFROwiyTDNYfp8aVWPWwrpRC+lwXBlSYjn3GZ7RyGeSE8dp40K1ScuPTUMWwX7ZO6v2gc2LYl8LJpuP237f0p2UrTQtjtVeFcHo65rI/IIq5+tWterxyM7TKELGhA2ZVX/Fyan29z3L3R1FcldftsklrcT52c19zIiv7KyPy/IRAVfb4ZAmTswV0ZqpYDSBNeHlLMkBzUSjFkteZAA2xrIe4FREa7YvVDQrCEIfpPKZxO86nbX/C146USBQ37KFBPxTSiqoKqAx1KE1PkDurUeHKMH+80tjtI0iFCaab8Ge9EQl3Zhzmw8IE6VBPbWuNp6C1bqDlwGfvpg1nMLXumLByleIaDr40LOHV+heufu9TyCiHjCqKWfZlv9KIJljwSfw8CW/wZ5CkYGf8LUKnknOV7ZAX9ZHhZgP8AwqPkoXpzyBtgXjnOjqhTpIyI6CfNNYKQJIoV5NeN3Dv6Iec9w4pkh6bfyw7uKoCluT2r5yi/zQaX16Yyk+Rkd6+WUQE/8qnkDgVCx0nV34fO1RN+bYoqMy+xKVj/JanWo19DU7XRqPtbSLqKO8GUHIILCkqtcDP15Bu8lx0yybtC/RxMmA9ONfNfrlGow3XzrI5pRiJAvbnZbLdREQckIh8YUsSbk+9qTnywjK+zRGh2gEjqAZhQwAKiOP0aasF4UcC0Va3jTgtz67uapeEWwxWBjL42JFcFrEcB8lmZu0icsSwykM0nKPnymbAq/TP86vWyHV31I9fB3a0dHfcPEFeVxNzZ34Yfw5JOOGU/VlFI8p+mo2mo+aL637dkGRYybN1Sw9XHwqS33y16uPxQgY3OHm4dzWZEXJJCO5Md4tX0DAxcdDU9+nuaCIlNFy9fd2l5qqDmg/hzVteiCpDBxZvOALhnpY7ZamqmMN8rSr9bbv+njtc5rsPooWiZP6BMPnQTf8SfqFKnkkCUtataX6dnUjUy3D+ljxY618A/54LJaa4Iuelu11XiALgmdz4fRsbpJJecny0Uo1SB1WXin8EnK1Ir5sboqOGWoveh8Y8TZyynjGxOKIUdUMijviNUDcx7jIlKGgV8wyJJW/YnDxLIwmton+zh0tgKbeDypiTpsgZu7EuWQnilua9h3osYnkH0rsKDlaZFUC4XxMlC6FvWEUWEUVSWCy46YKWrXL88ZMIgDH0GcEa/I1KRXD1pcGV+QvtkHe1tSXfGaiAfC7Yc+o6X5U9hix1/qVP6mRQ5u8VqJjA1p4vBR6ylBsAcRuz0b15J9rOw5x4IL9USo53+/q+2AevdaNsp1Wq+4XXaMFOLz+akpAFsKF/b1sH72DuKNcFE8VCNGq//hJKEsoOjVsYpOdE0VGFYi4fceRUCAoSujsCmywGGpIgCL+VbPEduULYdNNj4xsNxaAkEuYeY9vIbJBNty4Gv1PvSk9KP4/IfFb4mPyUYdBjzAUDiq0r2lP8EkN8+rW1CAJ7jSzqCx4V+J3Y+EghfbSQXb8R7HUHbWX47XgNhuFf0V6vm8a6O5/z6eDTtPA/tOV15OqgM4V+UsaPbHIx5Y9mIcJPviayYmbGvgEoDJY61TmrrNjpFerjYplRkSLefhoFxFheEiMslKgNt3HQYc94ibC/SF6hDICdvNds+ZT5oh5LuL3UALXBulBWjTf+AJ4eW2E3h0clXB8OxXZy4b9JrOuPS5P5DahFK0vGoU15AlXmMTyoaVLBqF1JUzp+wXnKcRLL99Ix7jqXDWLc7dIJosH4moFX4Qc/DO/BmrrJZwalygy/hESNzBi9B/V15HnHHQk6tXvPiH7Je5zP0QLXEozMeieuJokx3j48d7g6d7PBq5llRqaDtXmuNBsMn/pQ20M9AycwClnk2AuRqPx9RT64tknGeugspzRENw83/3dmKv3qHd4dmgpyQ/2KCV2uixx5Po0Z7CeivuN4jvdlrrJQs0JgmfSE5uQDOswk6Xoj6H7zjY9TU2MnujeZAG1JVOWi8q4JobFiLRwCpN2yOc5UI3CzMA83Qq9H3RlKXt+ERpbQbrYfkjK9ql1A5fVtO+tH7OvjSf6pl/VyLdkqOQB59CUNPETFVohkPqGTCqFyQpI/2ddnMisXSXqJi34/NM9+rOqa91gUi2odMp8nWiY8vCXF/HTfcmk2wIsOGS1qGvk3iuz1g2+7PMsAJGMi1VpfAd6wIliq2UXuT+iicifMgTTy8XZdqnrkQ5Lu42UIl8jRZuuLSeza0h6loL9SNWKrO7z005YwPxgmvO27HDl1ys/BBr5Z30pGUqcb1s7YqfL9uxEAKX8nfUA5DMYVVdgpKuElpg6UFMXt2Qu9EzYAw5xkSfiaOTD0q32X9/+ad5JOQicNNmY3o0LppcX1ddyurGWy12APofNlhRX3aNKeQSIpFYaaO9KcjEWTCMqudUI2DmioTLY6ManRye61bz/k0GU7gB/A7f4jkcSmm+WRYLkBFDnlLS8HQDFgfjdYEDP6TniNidWOByLvyMrgbXlLIh68o6Jims3zLyohMHPLnHsPmSgKr676nyBFLrysxU+Esj3Qj9vFtqr80JnwJdrGgLmcBCguJiEEBc0wmsdmB84wuDvyD8YRJM/dLPun9eI4EqqHwiPzum56xNZ2QgCzqQ6D2VEFesqT0Gt7QJbwxr9rDOgLdQGv+yMRxl23B+bMJwYVN3eALVkmBJXsOFJG2wWWl6DZMYaAoOGiWyjUmJHgVxY4S7oVLOscxbQHJoLwu6q59F/kbMmQOQxCNUEnJbkNEnPNck1Qm+xAQEX7nrWNVrO6HTHf5buqwY75n3lUzRvMXNVvSRTgrQdJDCsu75xMLviS7N2bSyqCbQLJhNZhWJfpplY9Kq2K+udm0+imOGMfMCmf8VwJ4N2wi3u7ydaouX92unebM1Zvd2G4CisxiiC6q6CpAbbIjDWeyH+AGTJjE8J+P8TvviwJVX3tzol2LFf/QwlR7+2C1O6NJZVyP+nUtas9wvXbrcP1rfo2U55IZHuhhLndAu6/ERRRdd599GPu+431VXjbg5nDWvdpLKcEtVizLuU8On7f/igYflJSJ4+3J32cDOa70JbTCareajsU1za278YcvVY9RPYvNXkdwSx2GECuyogGa9KcLZ+WIWmicKd830R/LpU8yCRZoTRsx5nop2EUPmw7fvOnWlYtIv9C3dRe0xkXb2a3SJQgSNrmEAhurpsRJhnAVluqxc0BS1+AgjWTWuon3o4rteV1Qsv9FoxvuX89i4kQY5koUv2/MS/SJ/9gWgrUKSsci23c7+ZVh9BhXMZVPGKNa5CWi5UqBMMXWRVr+2R+ph6WGxZtVI8j+1MLs06RdMc//83yQTvwg+GEXx330IXPkvGejf8U2a8jsD4CvC+u6N8A5Qm/TbX+vxyfevHlLwW8HCm85AopdPJ01YHX3gu2gREJCzBrADk2RlEKai9O/fV4qSgRKJnM49ltJ96T24sWtI40cRSLw7UzL74KhsNszO7ZTbeL30l1KMTY9G9Va/zPmBZ3TbMcqJLYffDxtIz3VqXId/9AN7+1Ws+OLhYnJV3r8wed5PJcq1OLX52A9xjZ4TeVNRymx7DQz4Nbmk2RCZTf9VpncccZiU4IUSSqO5U8F3pKkpulE9yDE4MSi3OGSRlCzrHnGRgef9vdXaA4kH5YldgLCFL6uSvx0/BINKLvSo8AdiTtuR7hLtN9BulKAuUVj8qVsYO+BstxdacfsiJGAFcccnq+4HRufgEYtZRZpKGfewt/w1Dg0XZQd5h5K4kPiHSgbiyf434FTkX65anjpoeWeAW2zMLxxrNAlILFx4GkoRuUEW3Zw07jdgK2oViWDrh2zgVB/KiTz7ZmAZxXd3IZtmH71M/k+5c3hlLIRlO5xxV7RXyC3rMf+T+k8AHCeGv0kt4HILVuL+UgQoGYuPTzw8gHkd1nPZK0ZOsOUK49EDxWVTjghEMjDxjOcymDwZIpMLy4qQdn7PCBzVg5IVE2lxpz5qku0Ai574jxipq71Gfs8qRG7A1pWnOu3aNXT7iAkp6Jn6Sqex0hiXUWZr9xjmIXyk70o/aZaITpmCC+qkx8yNExsZJ8e40B1KkgjpmTvVevPCPkQTwnjrsPKVs1lxkjB94som57lVKHssaaD/ZrTB/2c8cPzWSuje4eN9dvBy8BwgQxaih9HLx7+MUYJx4+E4Pndl17Ka+C0ZT/JegGNNJ3ZUVjzCGahJmabOqAB8w5/H+BCHXBbLX9u7ZrK14e4gHSODfBajnFs1ic+SwV1k56LsFNufjt6NGeQs6GSRkuhlSUjw+WoZw1tfgvSRV8GswhrlcO9jZoCQNQxp3ChYKj4f8EBiDsVqM7F+SR8TqjFe2rt2a2xjktQiNtpgAGwbjNNOKRLxRQA/enRUYR72s8eG+K1/2/WmgRCK7lIY9jIck7qWUF6yjdh4PI1jQJN0/w+zX7m7vLVgjBsD3Yg2tQRjdHc21Q/x4KZ8ySP8FImWiGdWyCOWhKtcEDTLhY/gnLlN2GSFaaRXKS/e4J/8VQDtDHjZ0TOHXIY/iDJoRANNkVW2K8E5KjqsUY1E5w8OiDjCVzl5ZMxsEKpHYWlnlF7y54QVuwKvjN0G0PhMJO5MtYcolq5Vuv3Zt9y1AsZBud7Q4OL6D8ALe27V2NFZTqIyQ9szMtkl9Nvt2T8tpONTjlaYux83jR/yZdOnV6tWBLEkUH/iR3Qcn/1+dvbloKqGY5zo9PqA+tWSbefz6Alzh5nbBFjFZNjgrF46ghEPKYHVjc6NXpeAm9v+dAYtqKV0oyqAfoaeS4Dj7QElgm+GJx/4iWZJ1E7tHNpjFZQzMr5YApGxiurU01oEp0BTCYNcX5CViW5MTdqRLhXusiSYQKtoPSTUEyIZOcgjChhV0jqkaQroLpLT0I8mJszLVVjfE3JT05hqrLwCcEb45gP/RGUalWwE0QrC6I/kClbqbEBoxyJ47DAs1McDu3oHcn5BtHF0U8cp4gBzH1WDt52WNooVPM2DTJ0+cFLiRyGj9C5EmRFzVb7PzcbPTjkzEBKKQI+vhPuCN1o6zdZQAARrqBiTA8GdPE7zEkTccyV7WM+Gg7Bn/ueuKUigr9uAq/PxA8i39fRHbE+ySwekkOPaoa8248lPTPe/9LvjYZSNZ4ceZCIoOcANTPDqocqiT53M7RWRqffFCBaxanS4PJayvtvoqSOTmEX8G4xJ7Gm+TrZSfWk2DunxG5dsHhJAcqSKuJ8X/zdNIoYTFr/yZzyz+cyJTwyt69cCM40j9Kv8+ez/JTM5r/8787SVZXx/4KwMj+SmzKPoxsQCiLYIya3oNTIvQpfNs/ou1wfU13BeUMzYbYdNUkEzKe1Mb7SwjubDs63djUhemSxxzjFiKTWas/6UPpl7pFRcsQF4ZvKXv8v1COPiT9n0jBwds/GzhaQW7nLFTU9NOPkVNkFQ6ibWqMayT70BwKfKMSiGz+FrUQmK627hl2hpUyY1CzWqcNWn4dquwP/KhpMOeBRbHND8danwYJEKwkSheUVJdI+VwnmHeUGUQIZp7Wsl17W8uvMlul4LehrSUwf6ovlp/HNXW5WXXnwl3u1Yj/RQ+MSqfN7J8PzsvY9uNI2QaWbBXV1MBqI5MydJbC5qRjdDz11yTOBhbyoWi7/DZoqqJh3/ifflzlF9lqh7M0Nlwz8zRbKrEtOLoxy5xfPdgzQP5/ZWQxnmFyV33SX4AsAcVE/6SGUyq2lcqYhL7zRYYtahYPKESpubmBkjkHzgF5j8fRFu7M8+0qxucfKGeQwAuBcDh+PxMld0ZGX2IeyD4z6WUbHGrZJPhfJO0J0oNy2hxJkWZXtuGUqbbuKOHuWgwjUggOF9Il44d50apIPuaI9yi/xj5tiTA/io2+zLDngM5pC3h6gFWMXkKFhHLWAGGQF1AyIaBmN4S0B18Z7QprCacSgAeedlXcZr1ibICRweib7ORIThRebBoqVARO18NejwHfrDCDEpsPapPVUbpaQLPJr8SqwLp4uzG32HOAKje5eD89680MWyqp52Lgde6nhEiaV+/ZZAyF395KjmKaEyCm2It1T08EcjiiZ8Om2gcnV0C+ENsNPQ+HrDWp2W6rb1YAwJwAM7utsZBmYIk/9e7ZFdgOo3FA+WKHAhNAGGM4x3LmslJ/hwEDZUsavuqIsLxaJlS9VPbBdsJ9+H1tNlbmBtboAt6A0bEvZeB+JYS7Bu8m/+bBFm1NEK0kdomnjK4Lb+aWxOdmHfrb8YkZjNFu46tHnbDpEGR2OUkc6WIL9t3x3kxZWqmYcF1tS1Cwx4vQYHtsnVFW8+u8yhKQ2LEykE3iyA0taiLF+6xEmk/lmIE8lhg2PolhnZYNK7XnwrNMvnK8cHTdxP+qt66E1MDbZvvlX6qNVQPmTsLgpaFHOLZSToADPybrwfuexbSyjOwZUSHYTj72v7Sbv5xsPDX1b1p//3ZZcfXIV73Mk6bZn+lYg9pz+FBAqkggAAA">
+<style>
+:root{--indigo:#1d0b78;--indigo2:#3b2bc4;--dark:#0a0533;--kuning:#ffd60a;--bg:#0d0940;--card:#17115a;--card2:#1f1870;--txt:#f3f1ff;--muted:#b9b3e6;--ok:#2fd27a;--bad:#ff6b6b;--warn:#ffb020;--radar:#021a10;--echo:#8cff6a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--dark);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45}
+body{display:flex;flex-direction:column;min-height:100dvh}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,var(--indigo),var(--indigo2));padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px #0008}
+header .ttl{flex:1;min-width:0}
+header .ttl b{display:block;font-size:15px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .ttl small{display:block;color:#e6e2ff;font-size:11px;opacity:.9}
+header img.logo{width:40px;height:40px;border-radius:50%;border:2px solid var(--kuning);background:#fff}
+main{flex:1;padding:12px 12px 84px;max-width:560px;width:100%;margin:0 auto}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--indigo);border-top:1px solid #ffffff22;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;border:0;color:var(--muted);padding:8px 2px 6px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav.tabs button span.ic{font-size:20px;line-height:1}
+nav.tabs button.on{color:var(--kuning)}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid #ffffff14}
+.card h2{margin:0 0 6px;font-size:17px;color:var(--kuning)}
+.card h3{margin:10px 0 4px;font-size:15px}
+.card p{margin:6px 0;color:#e9e6ff}
+.muted{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--kuning);color:var(--dark);border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+.btn.sec{background:var(--indigo2);color:#fff}
+.btn.ghost{background:transparent;color:var(--kuning);border:1px solid var(--kuning)}
+.btn.sm{padding:8px 12px;font-size:13px;min-height:36px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>.btn{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lvl{display:flex;align-items:center;gap:12px;background:var(--card2);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;border:1px solid #ffffff10}
+.lvl .no{width:38px;height:38px;border-radius:50%;background:var(--indigo2);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.lvl.done .no{background:var(--ok);color:#042}
+.lvl.lock{opacity:.5}
+.lvl .t{flex:1;min-width:0}.lvl .t b{display:block;font-size:14px}.lvl .t small{color:var(--muted);font-size:12px}
+.lvl .sc{font-size:12px;color:var(--kuning);white-space:nowrap}
+.bar{height:8px;background:#ffffff22;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--kuning)}
+canvas#ppi{width:100%;display:block;border-radius:50%;background:var(--radar);touch-action:none}
+.ppiwrap{position:relative;max-width:420px;margin:0 auto}
+.ppiwrap .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--echo);padding:4px 6px;pointer-events:none}
+.ppiwrap .hud2{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--echo);padding:4px 6px;pointer-events:none}
+.ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ctrl .btn{flex:1}
+table.plot{width:100%;border-collapse:collapse;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+table.plot th,table.plot td{border-bottom:1px solid #ffffff18;padding:5px 4px;text-align:center}
+table.plot th{color:var(--kuning);font-weight:600}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--txt);border:1px solid #ffffff22;border-radius:10px;padding:12px;margin:6px 0;font-size:14px;cursor:pointer;min-height:44px}
+.opt.sel{border-color:var(--kuning);background:#2a2290}
+.opt.ok{border-color:var(--ok);background:#0f3d2a}
+.opt.bad{border-color:var(--bad);background:#4a1c1c}
+.fb{border-left:4px solid var(--kuning);background:#120c4a;padding:10px 12px;border-radius:8px;margin-top:10px;font-size:14px}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.tag{display:inline-block;background:#ffffff18;border-radius:6px;padding:2px 8px;font-size:12px;margin:2px 2px 2px 0;color:#fff}
+.tag.y{background:var(--kuning);color:var(--dark)}
+.slider{width:100%}
+label.lbl{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+input[type=range]{width:100%;accent-color:var(--kuning)}
+input[type=text],input[type=number]{width:100%;background:#0b0740;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:10px;font-size:16px}
+.steps{display:flex;gap:4px;margin:6px 0 10px}.steps i{flex:1;height:5px;border-radius:4px;background:#ffffff22}.steps i.on{background:var(--kuning)}.steps i.ok{background:var(--ok)}.steps i.bad{background:var(--bad)}
+details{background:var(--card2);border-radius:10px;padding:8px 12px;margin:6px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details p,details li{font-size:14px}
+ul{padding-left:18px;margin:6px 0}
+.big{font-size:28px;font-weight:800;color:var(--kuning)}
+.center{text-align:center}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#ffffff14;border-radius:20px;padding:4px 10px;font-size:12px;margin:2px}
+.note{font-size:12px;color:var(--muted);border-top:1px dashed #ffffff22;padding-top:6px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:50;display:none}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+
+/* cover */
+#cover{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 60%,#1d0b78 0%,#0a0533 60%,#06031f 100%);color:#fff;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 22px 24px;overflow:auto}
+#cover.off{display:none}
+#cover .top{display:flex;justify-content:space-between;align-items:flex-start}
+#cover .series{font-size:11px;letter-spacing:2px;color:var(--kuning);text-transform:uppercase}
+#cover .series small{display:block;letter-spacing:.5px;color:#c9c3f5;text-transform:none;font-size:11px;margin-top:3px}
+#cover img.logo{width:44px;height:44px;border-radius:50%;border:2px solid var(--kuning);background:#fff;flex-shrink:0;margin-left:10px}
+#cover .kind{margin-top:34px;font-size:13px;letter-spacing:4px;color:#c9c3f5}
+#cover h1{margin:6px 0 0;font-size:40px;line-height:1.02;font-weight:800}
+#cover h1 span{color:var(--kuning)}
+#cover .sub{margin-top:14px;font-size:14px;line-height:1.5;color:#e9e6ff}
+#cover .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#cover .tags i{font-style:normal;font-size:11px;border:1px solid #ffd60a88;border-radius:12px;padding:3px 9px;color:var(--kuning)}
+#cover svg{width:min(62vw,250px);height:auto;margin:18px auto 0;display:block}
+#cover .band{margin-top:auto;padding-top:16px;border-top:2px solid var(--kuning);display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+#cover .band b{display:block;font-size:13px}#cover .band small{display:block;font-size:11px;color:#e6e2ff;margin-top:2px}
+#cover .band .ver{text-align:right;font-size:11px;color:var(--kuning);white-space:nowrap}
+#cover .btn{margin-top:14px;width:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cover .sw{transform-origin:200px 200px;animation:spin 3s linear infinite}
+/* sertifikat */
+.cert{background:#fff;color:#1a1a2e;border-radius:12px;padding:18px 16px;border:6px double var(--kuning);position:relative}
+.cert .ch{display:flex;justify-content:space-between;align-items:center}
+.cert .ch img{width:40px;height:40px;border-radius:50%;border:2px solid var(--kuning)}
+.cert .ch small{font-size:10px;letter-spacing:2px;color:#3b2bc4;text-transform:uppercase}
+.cert h2{color:#1d0b78;font-size:20px;margin:12px 0 2px;text-align:center}
+.cert .nm{font-size:22px;font-weight:800;color:#1d0b78;text-align:center;margin:10px 0 4px;border-bottom:1px solid #c9c3f5;padding-bottom:6px}
+.cert p{color:#1a1a2e;text-align:center;font-size:13px;margin:4px 0}
+.cert table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+.cert td,.cert th{padding:4px 6px;border-bottom:1px solid #e4e2f5;text-align:left}.cert th{color:#3b2bc4;font-weight:600}
+.cert .ft{display:flex;justify-content:space-between;font-size:11px;color:#444;margin-top:12px;border-top:1px solid #c9c3f5;padding-top:8px}
+.chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff14;font-size:14px}
+.chk .i{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffffff22;flex-shrink:0;font-size:14px}
+.chk.ok .i{background:var(--ok);color:#042}
+@media print{header,nav.tabs,.noprint,#cover{display:none!important}main{padding:0;max-width:none}body{background:#fff}.card{background:#fff;border:0;color:#000}.cert{border-color:#c9a800}}
+.sigbox{background:#0b0740;border:1px solid #ffffff22;border-radius:12px;padding:14px;text-align:center}
+.sigbox .lamp{width:46px;height:46px;border-radius:50%;margin:0 auto 8px;background:#2a2a2a;border:3px solid #555;transition:background .08s,box-shadow .08s}
+.sigbox .lamp.on{background:#fff;box-shadow:0 0 28px 10px #fff8,0 0 60px 20px #ffd60a66;border-color:#ffd60a}
+.sigbox .pat{font-family:ui-monospace,monospace;font-size:22px;letter-spacing:2px;color:#ffd60a;margin:6px 0 10px}
+.sigrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff14;font-size:13px}
+</style>
+</head>
+<body>
+<div id="cover">
+  <div class="top"><div class="series">Seri KABUZEN Bidang Kepelautan<small>Modul Latihan Navigasi Anjungan · Rujukan COLREG 72</small></div><img class="logo" alt="KABUZEN" src="data:image/webp;base64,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"></div>
+  <div class="kind">LMS · LATIHAN</div>
+  <h1>KABUZEN<br><span>TIM ANJUNGAN</span></h1>
+  <div class="sub">Latihan radar dan COLREG 72 untuk prajurit tim anjungan kapal perang — dari mengenali kontak di layar radar sampai menentukan perubahan haluan saat berpapasan.</div>
+  <div class="tags"><i>Offline di HP</i><i>8 tahap bertingkat</i><i>Kontak tunggal → multi</i><i>Samudera → alur sempit</i></div>
+  <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><radialGradient id="cg"><stop offset="0" stop-color="#0b3d26"/><stop offset="1" stop-color="#021a10"/></radialGradient><linearGradient id="cs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cff6a" stop-opacity="0"/><stop offset="1" stop-color="#8cff6a" stop-opacity=".5"/></linearGradient></defs>
+    <circle cx="200" cy="200" r="190" fill="url(#cg)" stroke="#2f9f6a" stroke-width="2"/>
+    <g stroke="#1f6f4a" fill="none"><circle cx="200" cy="200" r="47.5"/><circle cx="200" cy="200" r="95"/><circle cx="200" cy="200" r="142.5"/></g>
+    <g fill="#8cff6a" font-family="monospace" font-size="13" text-anchor="middle" dominant-baseline="middle"><text x="200" y="26">000</text><text x="374" y="200">090</text><text x="200" y="374">180</text><text x="26" y="200">270</text></g>
+    <g class="sw"><path d="M200 200 L200 10 A190 190 0 0 1 334 66 Z" fill="url(#cs)"/><line x1="200" y1="200" x2="200" y2="10" stroke="#c8ffb8" stroke-width="2"/></g>
+    <line x1="200" y1="200" x2="310" y2="45" stroke="#ffd60a" stroke-width="2.5"/><circle cx="200" cy="200" r="4" fill="#ffd60a"/>
+    <g fill="#8cff6a"><ellipse cx="290" cy="120" rx="7" ry="5"/><ellipse cx="120" cy="90" rx="7" ry="5"/><ellipse cx="250" cy="300" rx="7" ry="5"/></g>
+  </svg>
+  <button class="btn" onclick="closeCover()">▶ Masuk ke LMS</button>
+  <div class="band"><div><b>Laksma TNI Dr. Arif Badrudin, M.Mgt.Stud.</b><small>KABUZEN Rumah AI · LMS Latihan Radar &amp; COLREG 72</small></div><div class="ver">Versi 1.3<br>2026</div></div>
+</div>
+<header>
+  <div class="ttl"><b>KABUZEN TIM ANJUNGAN</b><small>Radar · Lampu &amp; sosok · Isyarat bunyi · COLREG 72</small></div>
+  <img class="logo" alt="Logo KABUZEN" src="data:image/webp;base64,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">
+</header>
+
+<main>
+<!-- ================= BERANDA ================= -->
+<section id="v-home" class="view on">
+  <div class="card">
+    <h2>Selamat datang, <span id="homeName">Prajurit Jalasena</span></h2>
+    <p>Aplikasi ini melatih tahapan kerja tim anjungan saat berlayar: <b>mengenali kontak di layar radar</b>, <b>memplot dan menilai risiko tubrukan</b>, <b>mengenali situasi menurut COLREG 72</b>, sampai <b>menentukan perubahan haluan</b> saat akan berpapasan.</p>
+    <div class="bar"><i id="homeBar" style="width:0%"></i></div>
+    <p class="muted" id="homeProg">Kemajuan: 0 dari 11 tahap selesai</p>
+    <div class="row"><button class="btn" onclick="goNext()">▶ Lanjutkan latihan</button><button class="btn sec" onclick="showView('materi')">📖 Materi</button></div>
+  </div>
+  <div class="card">
+    <h2>Sebelas tahap latihan</h2>
+    <p class="muted">Tahap berikutnya terbuka setelah tahap sebelumnya lulus (nilai ≥ 70). Aktifkan <i>Mode bebas</i> di Profil untuk membuka semua tahap.</p>
+    <div id="lvlList"></div>
+  </div>
+  <div class="card" id="certCard"></div>
+  <div class="card">
+    <h3>Catatan penting</h3>
+    <p class="muted">Simulator ini alat latihan, bukan alat navigasi. Geometri alur pada Tahap 8 adalah skema latihan bergaya alur sempit/TSS (seperti Selat Singapura), bukan peta sebenarnya. Teks aturan di dalam aplikasi adalah ringkasan; untuk bunyi lengkap aturan, gunakan LMS COLREG 72 yang telah tersedia.</p>
+  </div>
+</section>
+
+<!-- ================= MATERI ================= -->
+<section id="v-materi" class="view">
+  <div class="card">
+    <h2>Materi ringkas</h2>
+    <p class="muted">Ringkasan yang dipakai simulator untuk menilai jawaban. Nomor aturan merujuk COLREG 72 (Peraturan Internasional Pencegahan Tubrukan di Laut, 1972, beserta amendemennya).</p>
+    <div id="materi"></div>
+  </div>
+</section>
+
+<!-- ================= LATIHAN ================= -->
+<section id="v-latihan" class="view">
+  <div id="latihanBox"></div>
+</section>
+
+<!-- ================= UJIAN ================= -->
+<section id="v-ujian" class="view">
+  <div id="ujianBox"></div>
+</section>
+
+<!-- ================= SERTIFIKAT ================= -->
+<section id="v-sertifikat" class="view"><div id="certBox"></div></section>
+
+<!-- ================= PROFIL ================= -->
+<section id="v-profil" class="view">
+  <div class="card">
+    <h2>Profil &amp; pengaturan</h2>
+    <label class="lbl">Nama / pangkat (tersimpan di perangkat ini saja)</label>
+    <input type="text" id="inpName" placeholder="contoh: Serda Budi" maxlength="40">
+    <div class="row" style="margin-top:8px"><button class="btn sm" onclick="saveName()">Simpan nama</button></div>
+    <label class="lbl"><input type="checkbox" id="chkFree" onchange="toggleFree()"> Mode bebas (buka semua tahap)</label>
+    <label class="lbl"><input type="checkbox" id="chkVec" onchange="toggleVec()"> Tampilkan vektor relatif di radar (bantuan)</label>
+    <h3>Rekam nilai</h3>
+    <div id="profScores"></div>
+    <h3>Riwayat ujian</h3>
+    <div id="profExam" class="muted">Belum ada ujian.</div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="resetAll()">Hapus semua data latihan</button></div>
+    <p class="note">Aplikasi berjalan sepenuhnya offline. Tidak ada data yang dikirim ke mana pun; semua kemajuan disimpan di penyimpanan peramban HP ini. Versi 1.3 — Seri KABUZEN Bidang Kepelautan.</p>
+  </div>
+</section>
+</main>
+
+<nav class="tabs">
+  <button data-v="home" class="on"><span class="ic">⌂</span>Beranda</button>
+  <button data-v="materi"><span class="ic">📖</span>Materi</button>
+  <button data-v="latihan"><span class="ic">◎</span>Latihan</button>
+  <button data-v="ujian"><span class="ic">✎</span>Ujian</button>
+  <button data-v="profil"><span class="ic">☺</span>Profil</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   KABUZEN TIM ANJUNGAN v1.0 — satu berkas, offline
+   ========================================================= */
+'use strict';
+const STORE_KEY='kabuzen_anjungan_v1';
+let S=load();
+function load(){try{return Object.assign({name:'',free:false,vec:false,levels:{},exam:[],materi:{},coverSeen:false},JSON.parse(localStorage.getItem(STORE_KEY)||'{}'))}catch(e){return {name:'',free:false,vec:false,levels:{},exam:[],materi:{},coverSeen:false}}}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2200)}
+
+/* ---------- geometri & matematika navigasi ---------- */
+const D2R=Math.PI/180;
+const norm=a=>((a%360)+360)%360;
+const angDiff=(a,b)=>{let d=norm(a-b);return d>180?d-360:d}; // -180..180
+function vel(crs,spd){return {x:spd*Math.sin(crs*D2R),y:spd*Math.cos(crs*D2R)}}
+function posFromBR(brg,rng){return {x:rng*Math.sin(brg*D2R),y:rng*Math.cos(brg*D2R)}}
+function brgRng(p){return {brg:norm(Math.atan2(p.x,p.y)/D2R),rng:Math.hypot(p.x,p.y)}}
+// posisi relatif kontak pada waktu t (menit) dari posisi relatif awal p0, dengan vektor kontak vT & kapal sendiri vO (knot)
+function relPos(p0,vT,vO,t){const h=t/60;return {x:p0.x+(vT.x-vO.x)*h,y:p0.y+(vT.y-vO.y)*h}}
+function cpa(p,vT,vO){ // p posisi relatif sekarang (NM), kecepatan knot → CPA (NM), TCPA (menit)
+  const rvx=vT.x-vO.x,rvy=vT.y-vO.y,rv2=rvx*rvx+rvy*rvy;
+  if(rv2<1e-9)return {cpa:Math.hypot(p.x,p.y),tcpa:Infinity};
+  const t=-(p.x*rvx+p.y*rvy)/rv2; // jam
+  const cx=p.x+rvx*t,cy=p.y+rvy*t;
+  return {cpa:Math.hypot(cx,cy),tcpa:t*60};
+}
+const r1=n=>Math.round(n*10)/10;
+const fmtBrg=b=>String(Math.round(norm(b))%360).padStart(3,'0')+'°';
+
+/* ---------- klasifikasi situasi (pedoman penilaian) ---------- */
+// Mengembalikan: {kind:'headon'|'crossing_give'|'crossing_stand'|'overtaking'|'overtaken'|'none', rel, risk}
+function classify(own,c,safeCPA){
+  const p=posFromBR(c.brg,c.rng);const k=cpa(p,vel(c.crs,c.spd),vel(own.crs,own.spd));
+  const rel=norm(c.brg-own.crs);                 // baring relatif kontak dari kapal sendiri
+  const brgFromT=norm(c.brg+180);                 // baring kapal sendiri dilihat dari kontak
+  const relFromT=norm(brgFromT-c.crs);
+  const risk=k.tcpa>0&&k.cpa<safeCPA;
+  let kind='none';
+  if(relFromT>112.5&&relFromT<247.5&&own.spd>c.spd) kind='overtaking';      // Aturan 13: kita datang dari >22,5° di belakang arah melintang kontak
+  else if(rel>112.5&&rel<247.5&&c.spd>own.spd) kind='overtaken';            // kontak menyusul kita
+  else{
+    const recip=Math.abs(angDiff(c.crs,norm(own.crs+180)));
+    if((rel<=6||rel>=354)&&recip<=6) kind='headon';                         // pedoman latihan: ±6° untuk "berlawanan atau hampir berlawanan"
+    else if(rel<=112.5) kind='crossing_give';                                // kontak di lambung kanan → kita menyimpang (Aturan 15)
+    else kind='crossing_stand';
+  }
+  return {kind,rel,risk,cpa:k.cpa,tcpa:k.tcpa};
+}
+const KIND_ID={headon:'Berhadapan (Aturan 14)',crossing_give:'Bersilangan — kita kapal yang harus menyimpang (Aturan 15/16)',crossing_stand:'Bersilangan — kita kapal yang mempertahankan (Aturan 15/17)',overtaking:'Menyusul — kita yang menyusul (Aturan 13)',overtaken:'Disusul — kita yang disusul (Aturan 13/17)',none:'Tidak ada risiko tubrukan'};
+
+/* ---------- aksi ---------- */
+const ACTIONS=[
+ {id:'keep',l:'Pertahankan haluan & kecepatan',dc:0,ds:1},
+ {id:'s10',l:'Ubah haluan ke KANAN 10°',dc:10,ds:1},
+ {id:'s30',l:'Ubah haluan ke KANAN 30°',dc:30,ds:1},
+ {id:'s60',l:'Ubah haluan ke KANAN 60°',dc:60,ds:1},
+ {id:'p10',l:'Ubah haluan ke KIRI 10°',dc:-10,ds:1},
+ {id:'p30',l:'Ubah haluan ke KIRI 30°',dc:-30,ds:1},
+ {id:'p60',l:'Ubah haluan ke KIRI 60°',dc:-60,ds:1},
+ {id:'slow',l:'Kurangi kecepatan menjadi setengah',dc:0,ds:0.5},
+];
+const A=id=>ACTIONS.find(a=>a.id===id);
+
+/* =========================================================
+   SKENARIO
+   own: {crs,spd}; contacts: [{id,brg,rng,crs,spd,name}]
+   mode: 'open'|'fog'|'channel'
+   ========================================================= */
+const SC={
+ L2:[
+  {own:{crs:0,spd:12},range:12,contacts:[{id:'A',brg:45,rng:6.0,crs:270,spd:10}]},
+  {own:{crs:90,spd:15},range:12,contacts:[{id:'A',brg:150,rng:4.5,crs:300,spd:8}]},
+  {own:{crs:225,spd:10},range:6,contacts:[{id:'A',brg:320,rng:3.0,crs:120,spd:12}]},
+ ],
+ L3:[
+  {own:{crs:0,spd:12},range:12,safe:2,contacts:[{id:'A',brg:40,rng:8,crs:270,spd:9.4}],ans:true},     // baring tetap → risiko
+  {own:{crs:0,spd:12},range:12,safe:2,contacts:[{id:'A',brg:40,rng:8,crs:300,spd:16}],ans:false},     // baring berubah ke depan
+  {own:{crs:90,spd:10},range:12,safe:2,contacts:[{id:'A',brg:130,rng:7,crs:0,spd:8}],ans:true},
+  {own:{crs:180,spd:14},range:12,safe:2,contacts:[{id:'A',brg:230,rng:6,crs:60,spd:4}],ans:false},
+ ],
+ L4:[
+  {own:{crs:0,spd:12},range:12,safe:2,contacts:[{id:'A',brg:2,rng:8,crs:182,spd:12}]},               // headon
+  {own:{crs:0,spd:12},range:12,safe:2,contacts:[{id:'A',brg:45,rng:7,crs:270,spd:12}]},              // crossing give
+  {own:{crs:0,spd:12},range:12,safe:2,contacts:[{id:'A',brg:315,rng:7,crs:90,spd:12}]},              // crossing stand
+  {own:{crs:0,spd:16},range:6,safe:1.5,contacts:[{id:'A',brg:10,rng:3,crs:0,spd:8}]},               // overtaking
+  {own:{crs:0,spd:8},range:6,safe:1.5,contacts:[{id:'A',brg:200,rng:3,crs:0,spd:16}]},              // overtaken
+ ],
+ L5:[
+  {own:{crs:0,spd:12},range:12,safe:2,contacts:[{id:'A',brg:1,rng:9,crs:181,spd:12}],note:'Laut lepas, tampak baik.'},
+  {own:{crs:0,spd:12},range:12,safe:2,contacts:[{id:'A',brg:50,rng:7,crs:290,spd:12}],note:'Laut lepas, tampak baik.'},
+  {own:{crs:0,spd:12},range:12,safe:2,contacts:[{id:'A',brg:310,rng:7,crs:70,spd:12}],note:'Laut lepas, tampak baik. Kontak masih jauh (TCPA besar).'},
+  {own:{crs:0,spd:12},range:6,safe:1.0,contacts:[{id:'A',brg:315,rng:3.0,crs:90,spd:12}],note:'Kontak di lambung kiri TIDAK mengambil tindakan meski sudah dekat; TCPA sangat kecil. CPA aman latihan diturunkan ke 1,0 NM karena keadaan darurat.',late:true},
+  {own:{crs:0,spd:18},range:6,safe:1.5,contacts:[{id:'A',brg:5,rng:2.5,crs:0,spd:9}],note:'Kita jauh lebih cepat dari kapal di depan.'},
+ ],
+ L6:[
+  {own:{crs:0,spd:12},range:12,safe:2,contacts:[{id:'A',brg:40,rng:7,crs:280,spd:12},{id:'B',brg:330,rng:9,crs:135,spd:6}],note:'Dua kontak, laut lepas.'},
+  {own:{crs:0,spd:12},range:12,safe:2,contacts:[{id:'A',brg:3,rng:8,crs:183,spd:11},{id:'B',brg:60,rng:5,crs:330,spd:10},{id:'C',brg:250,rng:6,crs:40,spd:14}],note:'Tiga kontak, laut lepas.'},
+  {own:{crs:90,spd:14},range:12,safe:2,contacts:[{id:'A',brg:135,rng:6,crs:10,spd:10},{id:'B',brg:95,rng:9,crs:270,spd:13}],note:'Dua kontak, laut lepas.'},
+ ],
+ L7:[
+  {own:{crs:0,spd:8},range:12,safe:2,contacts:[{id:'A',brg:30,rng:6,crs:240,spd:12}],note:'Kabut, jarak tampak < 0,5 NM. Kontak hanya terlihat di radar.'},
+  {own:{crs:0,spd:8},range:12,safe:2,contacts:[{id:'A',brg:320,rng:8,crs:100,spd:8}],note:'Kabut tebal. Kontak di haluan kiri, hanya di radar.'},
+  {own:{crs:0,spd:8},range:6,safe:1.5,contacts:[{id:'A',brg:120,rng:3.5,crs:330,spd:12}],note:'Kabut. Kontak di belakang arah melintang kanan, lebih cepat, mendekat.'},
+ ],
+ L8:[
+  {own:{crs:70,spd:10},range:6,safe:0.5,lane:{dir:70,halfw:0.9,sep:0.3},contacts:[{id:'A',brg:130,rng:3.5,crs:340,spd:14,label:'Feri cepat menyilang'}],note:'Alur bergaya Selat Singapura: jalur timur (haluan 070°), jalur barat berlawanan di sebelah kiri. Sebuah feri menyilang dari kanan.'},
+  {own:{crs:70,spd:10},range:6,safe:0.5,lane:{dir:70,halfw:0.9,sep:0.3},contacts:[{id:'A',brg:250,rng:1.5,crs:70,spd:16,label:'Kapal peti kemas menyusul'},{id:'B',brg:40,rng:3.5,crs:250,spd:12,label:'Tanker di jalur berlawanan'}],note:'Kapal cepat menyusul dari belakang di jalur yang sama; tanker lewat di jalur berlawanan.'},
+  {own:{crs:70,spd:10},range:6,safe:0.5,lane:{dir:70,halfw:0.9,sep:0.3},contacts:[{id:'A',brg:125,rng:3.2,crs:340,spd:6,label:'Kapal nelayan kecil'},{id:'B',brg:72,rng:1.8,crs:70,spd:6,label:'Tongkang lambat di depan'},{id:'C',brg:30,rng:4,crs:250,spd:13,label:'Kapal di jalur berlawanan'}],note:'Padat: tongkang lambat di depan, kapal kecil menyilang dari kanan, lalu lintas berlawanan di kiri.'},
+ ]
+};
+
+/* =========================================================
+   PENILAIAN TINDAKAN
+   ========================================================= */
+function evalAction(sc,actId,mode){
+  const act=A(actId);const own={crs:norm(sc.own.crs+act.dc),spd:sc.own.spd*act.ds};
+  const res=[];let worst=Infinity;let notes=[];let ok=true;
+  const prim=primaryContact(sc);
+  sc.contacts.forEach(c=>{
+    const p=posFromBR(c.brg,c.rng);
+    const k0=cpa(p,vel(c.crs,c.spd),vel(sc.own.crs,sc.own.spd));
+    const k1=cpa(p,vel(c.crs,c.spd),vel(own.crs,own.spd));
+    const cl=classify(sc.own,c,sc.safe);
+    res.push({c,k0,k1,cl});
+    if(k1.tcpa>0)worst=Math.min(worst,k1.cpa);else worst=Math.min(worst,Math.hypot(p.x,p.y));
+  });
+  const pc=res.find(r=>r.c.id===prim.id);const kind=pc.cl.kind;
+  // aturan khusus per situasi
+  if(mode==='channel'){
+    if(act.dc<-10){ok=false;notes.push('Perubahan haluan ke kiri sebesar itu membawa kapal keluar dari sisi kanan jalur menuju zona pemisah / jalur berlawanan (Aturan 9(a), 10(b)).')}
+    if(act.dc>=60){ok=false;notes.push('Perubahan 60° ke kanan di alur sempit membawa kapal keluar batas jalur. Di alur sempit, ubah haluan secukupnya dan pertimbangkan pengurangan kecepatan.')}
+  }
+  if(mode==='fog'){
+    const fwd=pc.cl.rel<=90||pc.cl.rel>=270;
+    if(fwd&&act.dc<0&&kind!=='overtaking'){ok=false;notes.push('Dalam tampak terbatas, hindari perubahan haluan ke KIRI untuk kapal di depan arah melintang, kecuali kapal yang sedang disusul (Aturan 19(d)(i)).')}
+    if(!fwd){const toward=(pc.cl.rel<180&&act.dc>0)||(pc.cl.rel>180&&act.dc<0);if(toward){ok=false;notes.push('Dalam tampak terbatas, hindari perubahan haluan KE ARAH kapal yang berada di arah melintang atau di belakangnya (Aturan 19(d)(ii)).')}}
+    if(actId==='keep'&&pc.cl.risk){ok=false;notes.push('Aturan 19 tidak mengenal kapal yang "mempertahankan": bila radar menunjukkan situasi mendekat terlalu rapat, lakukan tindakan menghindar sejak dini.')}
+  }else{
+    switch(kind){
+      case 'headon':
+        if(act.dc<=0){ok=false;notes.push('Dalam situasi berhadapan, MASING-MASING kapal mengubah haluan ke KANAN agar berpapasan lambung kiri dengan lambung kiri (Aturan 14(a)).')}
+        else if(act.dc<30)notes.push('Arah sudah benar. Perhatikan: perubahan haluan harus cukup besar agar jelas terlihat kapal lain, hindari rangkaian perubahan kecil (Aturan 8(b)).');
+        break;
+      case 'crossing_give':
+        if(actId==='keep'){ok=false;notes.push('Kontak berada di lambung KANAN: kita kapal yang harus menyimpang (Aturan 15) dan wajib bertindak sejak dini dan tegas (Aturan 16).')}
+        if(act.dc<0){ok=false;notes.push('Perubahan ke kiri cenderung memotong di depan haluan kapal lain; bila keadaan mengizinkan, hindari memotong di depan (Aturan 15).')}
+        break;
+      case 'crossing_stand':
+        if(sc.late){ if(actId==='keep'){ok=false;notes.push('Kapal yang menyimpang jelas tidak bertindak dan jarak sudah sangat dekat: kapal yang mempertahankan BOLEH, bahkan WAJIB, bertindak sendiri bila tubrukan tak dapat dihindari oleh kapal lain saja (Aturan 17(a)(ii), 17(b)).')}
+                     if(act.dc<0){ok=false;notes.push('Saat bertindak dalam situasi bersilangan, kapal yang mempertahankan TIDAK boleh mengubah haluan ke KIRI untuk kapal yang ada di lambung kirinya (Aturan 17(c)).')}}
+        else if(actId!=='keep'){ok=false;notes.push('Kontak di lambung KIRI dan jarak masih cukup: kita kapal yang mempertahankan — pertahankan haluan dan kecepatan (Aturan 17(a)(i)). Tindakan dini oleh kita dapat membingungkan kapal yang sedang menyimpang.')}
+        break;
+      case 'overtaking':
+        if(actId==='keep'){ok=false;notes.push('Kapal yang menyusul wajib menjauhi kapal yang disusul (Aturan 13(a)); mempertahankan haluan dengan CPA kecil tidak memenuhi kewajiban itu.')}
+        break;
+      case 'overtaken':
+        if(actId!=='keep'){ok=false;notes.push('Kita kapal yang disusul: pertahankan haluan dan kecepatan; kewajiban menjauh ada pada kapal yang menyusul (Aturan 13, 17(a)(i)).')}
+        break;
+      case 'none':
+        if(actId!=='keep')notes.push('Tidak ada risiko tubrukan; tindakan menghindar sebenarnya tidak diperlukan.');
+        break;
+    }
+    if(mode==='channel'){
+      // tambahan alur sempit
+      if(kind==='crossing_give'&&actId==='keep'){/* sudah dinilai */}
+      if(pc.c.label&&/nelayan|kecil/i.test(pc.c.label)&&kind==='crossing_give'){notes.push('Catatan: kapal < 20 m / kapal layar / kapal penangkap ikan tidak boleh merintangi kapal yang hanya dapat berlayar dengan aman di dalam alur (Aturan 9(b),(c)). Namun itu tidak membebaskan kita dari kewajiban menghindari tubrukan bila risiko sudah ada (Aturan 8(f)(iii)).')}
+    }
+  }
+  // hasil CPA
+  const need=sc.safe;const okCPA=res.every(r=>r.k1.tcpa<=0?true:r.k1.cpa>=need-1e-6);
+  if(!okCPA&&!(kind==='crossing_stand'&&!sc.late&&actId==='keep')&&!(kind==='overtaken'&&actId==='keep')){
+    ok=false;notes.push(`Setelah tindakan ini, CPA terkecil hanya ${r1(worst)} NM — di bawah CPA aman latihan ${need} NM. Tindakan harus menghasilkan jarak lewat yang aman (Aturan 8(d)).`);
+  }
+  if(ok&&notes.length===0)notes.push('Tindakan tepat: sesuai aturan dan menghasilkan jarak lewat yang aman.');
+  return {ok,notes,res,worst,own,kind};
+}
+function primaryContact(sc){ // kontak paling berbahaya: risiko, lalu TCPA terkecil
+  let best=null,bs=1e9;
+  sc.contacts.forEach(c=>{const cl=classify(sc.own,c,sc.safe);let s=cl.tcpa>0?cl.tcpa:1e8;if(!cl.risk)s+=1e6;if(s<bs){bs=s;best=c}});
+  return best;
+}
+
+/* =========================================================
+   TAMPILAN RADAR (PPI, utara di atas, stabil)
+   ========================================================= */
+const R={cv:null,ctx:null,sc:null,t:0,range:12,ebl:null,vrm:null,plots:{},lane:null,showVec:false,ownCrs:0,ownSpd:0,altAt:null,sweep:0,prevSweep:0,rpm:20,paint:{},lastFrame:0,raf:0};
+function initRadar(cv){R.cv=cv;R.ctx=cv.getContext('2d');const w=Math.min(cv.parentElement.clientWidth,420);const dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=w*dpr;cv.style.height=w+'px';R.ctx.setTransform(dpr,0,0,dpr,0,0);R.w=w;drawRadar()}
+function contactPos(c,t){ // posisi relatif pada waktu t menit (memperhitungkan perubahan haluan sendiri pada altAt)
+  const p0=posFromBR(c.brg,c.rng);const vT=vel(c.crs,c.spd);
+  if(R.altAt===null||t<=R.altAt.t)return relPos(p0,vT,vel(R.sc.own.crs,R.sc.own.spd),t);
+  const pa=relPos(p0,vT,vel(R.sc.own.crs,R.sc.own.spd),R.altAt.t);
+  return relPos(pa,vT,vel(R.altAt.crs,R.altAt.spd),t-R.altAt.t);
+}
+function drawRadar(){
+  const ctx=R.ctx;if(!ctx)return;const w=R.w,cx=w/2,cy=w/2,rad=w/2-6;const sc=R.sc;
+  ctx.clearRect(0,0,w,w);
+  ctx.fillStyle='#021a10';ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.fill();
+  const px=n=>n/R.range*rad;
+  // jalur (Tahap 8)
+  if(R.lane){const L=R.lane;ctx.save();ctx.translate(cx,cy);ctx.rotate(L.dir*D2R);
+    // jalur kita: dari -halfw..+halfw di kanan sumbu? Sumbu x setelah rotasi = kanan jalur. Kita di tengah jalur kita (x=0).
+    ctx.fillStyle='#0d3a2a';ctx.fillRect(-px(L.halfw),-rad*1.5,px(2*L.halfw),rad*3); // jalur kita
+    ctx.fillStyle='#3a2a0d';ctx.fillRect(-px(L.halfw+L.sep),-rad*1.5,px(L.sep),rad*3); // zona pemisah (di kiri)
+    ctx.fillStyle='#0d2a3a';ctx.fillRect(-px(3*L.halfw+L.sep),-rad*1.5,px(2*L.halfw),rad*3); // jalur berlawanan
+    ctx.strokeStyle='#ffffff33';ctx.setLineDash([6,6]);ctx.lineWidth=1;
+    [-px(L.halfw),px(L.halfw),-px(L.halfw+L.sep),-px(3*L.halfw+L.sep)].forEach(x=>{ctx.beginPath();ctx.moveTo(x,-rad*1.5);ctx.lineTo(x,rad*1.5);ctx.stroke()});
+    ctx.setLineDash([]);
+    // panah arah lalu lintas
+    ctx.fillStyle='#ffffff55';ctx.font='12px sans-serif';ctx.textAlign='center';
+    for(let y=-rad;y<rad;y+=rad/2){ctx.save();ctx.translate(0,y);ctx.fillText('▲',0,0);ctx.restore();ctx.save();ctx.translate(-px(2*L.halfw+L.sep),y);ctx.rotate(Math.PI);ctx.fillText('▲',0,0);ctx.restore()}
+    ctx.restore();
+    // potong ke lingkaran
+    ctx.save();ctx.globalCompositeOperation='destination-in';ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  // cincin jarak
+  ctx.strokeStyle='#1f6f4a';ctx.lineWidth=1;const rings=4;
+  for(let i=1;i<=rings;i++){ctx.beginPath();ctx.arc(cx,cy,rad*i/rings,0,Math.PI*2);ctx.stroke()}
+  // skala baring
+  ctx.strokeStyle='#2f9f6a';ctx.fillStyle='#8cff6a';ctx.font='10px ui-monospace,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let a=0;a<360;a+=10){const L=a%30===0?10:5;const x1=cx+Math.sin(a*D2R)*(rad-L),y1=cy-Math.cos(a*D2R)*(rad-L),x2=cx+Math.sin(a*D2R)*rad,y2=cy-Math.cos(a*D2R)*rad;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    if(a%30===0){ctx.fillText(String(a).padStart(3,'0'),cx+Math.sin(a*D2R)*(rad-20),cy-Math.cos(a*D2R)*(rad-20))}}
+  // garis haluan
+  const hc=R.ownCrs;ctx.strokeStyle='#ffd60a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.sin(hc*D2R)*rad,cy-Math.cos(hc*D2R)*rad);ctx.stroke();
+  // EBL / VRM
+  if(R.ebl!==null){ctx.strokeStyle='#ff9f1c';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.sin(R.ebl*D2R)*rad,cy-Math.cos(R.ebl*D2R)*rad);ctx.stroke();ctx.setLineDash([])}
+  if(R.vrm!==null){ctx.strokeStyle='#ff9f1c';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(cx,cy,px(R.vrm),0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}
+  // kapal sendiri
+  ctx.fillStyle='#ffd60a';ctx.beginPath();ctx.arc(cx,cy,3,0,Math.PI*2);ctx.fill();
+  // sapuan antena (sweep) — berputar searah jarum jam seperti radar sebenarnya
+  {const sw=R.sweep;const tail=50;ctx.save();ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.clip();
+    for(let i=0;i<tail;i++){const a0=(sw-i-1)*D2R-Math.PI/2,a1=(sw-i)*D2R-Math.PI/2+0.004;ctx.fillStyle=`rgba(140,255,106,${0.28*(1-i/tail)})`;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,rad,a0,a1);ctx.closePath();ctx.fill()}
+    ctx.strokeStyle='#c8ffb8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.sin(sw*D2R)*rad,cy-Math.cos(sw*D2R)*rad);ctx.stroke();ctx.restore()}
+  // kontak — dicat saat sapuan melewatinya, lalu meredup (afterglow)
+  if(sc){sc.contacts.forEach(c=>{
+    const pl=R.plots[c.id]||[];
+    pl.forEach((p,i)=>{ctx.fillStyle=`rgba(140,255,106,${0.25+0.15*i})`;ctx.beginPath();ctx.arc(cx+px(p.x),cy-px(p.y),2.5,0,Math.PI*2);ctx.fill()});
+    const cur=contactPos(c,R.t);const bNow=brgRng(cur).brg;
+    const crossed=norm(bNow-R.prevSweep)<=norm(R.sweep-R.prevSweep)+1e-6;
+    if(!R.paint[c.id]||crossed)R.paint[c.id]={x:cur.x,y:cur.y,brg:bNow};
+    const p=R.paint[c.id];const d=Math.hypot(p.x,p.y);if(d>R.range)return;
+    const age=norm(R.sweep-p.brg)/360;const alpha=Math.max(0.18,1-age*0.95);
+    const X=cx+px(p.x),Y=cy-px(p.y);
+    if(R.showVec){const vT=vel(c.crs,c.spd),vO=R.altAt&&R.t>=R.altAt.t?vel(R.altAt.crs,R.altAt.spd):vel(sc.own.crs,sc.own.spd);const rvx=(vT.x-vO.x)/6,rvy=(vT.y-vO.y)/6; // 10 menit
+      ctx.strokeStyle='#ff6b6b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+px(rvx),Y-px(rvy));ctx.stroke()}
+    ctx.globalAlpha=alpha;ctx.fillStyle='#8cff6a';ctx.shadowColor='#8cff6a';ctx.shadowBlur=8*alpha;ctx.beginPath();ctx.ellipse(X,Y,5,3.5,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+    ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='left';ctx.fillText(c.id,X+8,Y-6);ctx.globalAlpha=1;
+  })}
+  // HUD
+  const hud=document.getElementById('hud');if(hud)hud.innerHTML=`<span>SKALA ${R.range} NM · CINCIN ${R.range/4} NM</span><span>UTARA-ATAS</span>`;
+  const hud2=document.getElementById('hud2');if(hud2)hud2.innerHTML=`<span>HALUAN ${fmtBrg(R.ownCrs)} · ${R.ownSpd} kn</span><span>T+${String(Math.round(R.t)).padStart(2,'0')} mnt</span>`;
+}
+function sweepLoop(ts){if(!R.cv||!document.body.contains(R.cv)){R.raf=0;return}const dt=R.lastFrame?Math.min(0.1,(ts-R.lastFrame)/1000):0;R.lastFrame=ts;R.prevSweep=R.sweep;R.sweep=norm(R.sweep+R.rpm*6*dt);drawRadar();R.raf=requestAnimationFrame(sweepLoop)}
+function startSweep(){if(R.raf)cancelAnimationFrame(R.raf);R.lastFrame=0;R.raf=requestAnimationFrame(sweepLoop)}
+function setScenario(sc){R.sc=sc;R.t=0;R.paint={};R.sweep=0;R.prevSweep=0;R.range=sc.range||12;R.plots={};R.ebl=null;R.vrm=null;R.lane=sc.lane||null;R.ownCrs=sc.own.crs;R.ownSpd=sc.own.spd;R.altAt=null;R.showVec=S.vec}
+function recordPlot(){R.sc.contacts.forEach(c=>{const p=contactPos(c,R.t);(R.plots[c.id]=R.plots[c.id]||[]).push({t:R.t,...p,...brgRng(p)})})}
+function animateTo(tEnd,cb){const t0=R.t;const dur=1400;const st=performance.now();function f(now){const k=Math.min(1,(now-st)/dur);R.t=t0+(tEnd-t0)*k;drawRadar();if(k<1)requestAnimationFrame(f);else{R.t=tEnd;drawRadar();cb&&cb()}}requestAnimationFrame(f)}
+
+function radarHTML(){return `<div class="ppiwrap"><canvas id="ppi"></canvas><div class="hud" id="hud"></div><div class="hud2" id="hud2"></div></div>
+<div class="legend"><span><i style="background:#ffd60a"></i>kapal sendiri / garis haluan</span><span><i style="background:#8cff6a"></i>gema kontak</span><span><i style="background:#ff9f1c"></i>EBL / VRM</span></div>`}
+function mountRadar(){const cv=document.getElementById('ppi');if(cv){initRadar(cv);startSweep()}}
+
+/* =========================================================
+   TAHAP (LEVEL)
+   ========================================================= */
+const LEVELS=[
+ {id:1,t:'Mengenal layar radar',d:'Unsur tampilan PPI: garis haluan, cincin jarak, skala baring, EBL/VRM.'},
+ {id:2,t:'Kontak tunggal: baring & jarak',d:'Mengukur baring sejati dan jarak satu kontak dengan EBL dan VRM.'},
+ {id:3,t:'Plotting & risiko tubrukan',d:'Mengamati tiap 3 menit, menilai perubahan baring (Aturan 7).'},
+ {id:4,t:'Mengenali situasi',d:'Berhadapan, bersilangan, menyusul (Aturan 13–15).'},
+ {id:5,t:'Memutuskan tindakan',d:'Memilih perubahan haluan/kecepatan (Aturan 8, 16, 17).'},
+ {id:6,t:'Banyak kontak di laut lepas',d:'Menentukan kontak paling berbahaya dan bertindak untuk semuanya.'},
+ {id:7,t:'Tampak terbatas',d:'Navigasi dengan radar saja dalam kabut (Aturan 19).'},
+ {id:8,t:'Alur sempit & bagan pemisah',d:'Lalu lintas padat bergaya Selat Singapura (Aturan 9, 10).'},
+ {id:9,t:'Lampu & sosok kapal',d:'Mengenali jenis dan arah kapal dari lampu malam hari serta sosok siang (Aturan 20–31).'},
+ {id:10,t:'Pengamatan visual & tanggung jawab',d:'Dari lampu yang terlihat ke siapa yang wajib menyimpang (Aturan 13, 15, 18).'},
+ {id:11,t:'Isyarat bunyi & cahaya',d:'Mendengar dan mengartikan isyarat olah gerak, peringatan, dan kabut (Aturan 32–37).'},
+];
+function lvlScore(id){return (S.levels[id]&&S.levels[id].best)||0}
+function lvlDone(id){return lvlScore(id)>=70}
+function lvlOpen(id){return S.free||id===1||lvlDone(id-1)}
+function renderHome(){
+  document.getElementById('homeName').textContent=S.name||'Prajurit Jalasena';
+  const n=LEVELS.filter(l=>lvlDone(l.id)).length;document.getElementById('homeBar').style.width=(n/11*100)+'%';document.getElementById('homeProg').textContent=`Kemajuan: ${n} dari 11 tahap selesai`;
+  renderCertCard();document.getElementById('lvlList').innerHTML=LEVELS.map(l=>`<div class="lvl ${lvlDone(l.id)?'done':''} ${lvlOpen(l.id)?'':'lock'}" onclick="startLevel(${l.id})"><div class="no">${lvlDone(l.id)?'✓':l.id}</div><div class="t"><b>Tahap ${l.id} — ${l.t}</b><small>${l.d}</small></div><div class="sc">${lvlOpen(l.id)?(lvlScore(l.id)?'Nilai '+lvlScore(l.id):'Belum'):'🔒'}</div></div>`).join('');
+}
+function goNext(){const l=LEVELS.find(x=>!lvlDone(x.id)&&lvlOpen(x.id))||LEVELS[0];startLevel(l.id)}
+
+let L=null; // keadaan latihan berjalan
+function startLevel(id){
+  if(!lvlOpen(id)){toast('Selesaikan tahap sebelumnya dulu (nilai ≥ 70), atau aktifkan Mode bebas di Profil.');return}
+  L={id,step:0,score:0,max:0,items:buildItems(id),results:[]};
+  showView('latihan');renderStep();
+}
+function buildItems(id){
+  const pick=(arr,n)=>shuffle(arr.slice()).slice(0,n);
+  switch(id){
+    case 1:return [{type:'tour'},...pick(Q1,3).map(q=>({type:'quiz',q}))];
+    case 2:return pick(SC.L2,2).map(sc=>({type:'measure',sc}));
+    case 3:return pick(SC.L3,3).map(sc=>({type:'risk',sc}));
+    case 4:return pick(SC.L4,4).map(sc=>({type:'situation',sc}));
+    case 5:return pick(SC.L5,4).map(sc=>({type:'action',sc,mode:'open'}));
+    case 6:return pick(SC.L6,2).map(sc=>({type:'multi',sc,mode:'open'}));
+    case 7:return pick(SC.L7,3).map(sc=>({type:'action',sc,mode:'fog'}));
+    case 8:return pick(SC.L8,3).map(sc=>({type:'multi',sc,mode:'channel'}));
+    case 9:return [0,1,2,3,4].map(()=>lightsItem());
+    case 10:return pick(RESP,5).map(r=>({type:'resp',r}));
+    case 11:return [0,1,2,3,4,5].map(()=>soundItem());
+  }
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function stepsHTML(){return `<div class="steps">${L.items.map((it,i)=>`<i class="${i<L.step?(L.results[i]?'ok':'bad'):(i===L.step?'on':'')}"></i>`).join('')}</div>`}
+function head(){const lv=LEVELS.find(l=>l.id===L.id);return `<div class="card"><h2>Tahap ${L.id} — ${lv.t}</h2>${stepsHTML()}<p class="muted">Langkah ${Math.min(L.step+1,L.items.length)} dari ${L.items.length}</p>`}
+function renderStep(){
+  const box=document.getElementById('latihanBox');
+  if(!L){box.innerHTML=`<div class="card"><h2>Latihan</h2><p>Pilih tahap di Beranda untuk mulai.</p><button class="btn" onclick="showView('home')">Ke Beranda</button></div>`;return}
+  if(L.step>=L.items.length){return finishLevel()}
+  const it=L.items[L.step];
+  ({tour:renderTour,quiz:renderQuiz,measure:renderMeasure,risk:renderRisk,situation:renderSituation,action:renderAction,multi:renderMulti,lights:renderLights,resp:renderResp,sound:renderSound})[it.type](it,box);
+  window.scrollTo(0,0);
+}
+function record(ok,pts){L.results[L.step]=ok;L.score+=ok?pts:0;L.max+=pts}
+function nextBtn(){return `<div class="row" style="margin-top:10px"><button class="btn" onclick="L.step++;renderStep()">Lanjut ▶</button></div>`}
+function finishLevel(){
+  const nilai=Math.round(L.score/L.max*100);const lulus=nilai>=70;
+  S.levels[L.id]=S.levels[L.id]||{best:0,tries:0};S.levels[L.id].tries++;S.levels[L.id].best=Math.max(S.levels[L.id].best,nilai);save();
+  document.getElementById('latihanBox').innerHTML=`<div class="card center"><h2>Hasil Tahap ${L.id}</h2><div class="big">${nilai}</div><p>${lulus?'✅ Lulus. Tahap berikutnya terbuka.':'❌ Belum lulus (batas 70). Pelajari materi lalu ulangi.'}</p>
+  <div class="row"><button class="btn sec" onclick="startLevel(${L.id})">Ulangi</button>${lulus&&L.id<11?`<button class="btn" onclick="startLevel(${L.id+1})">Tahap ${L.id+1} ▶</button>`:`<button class="btn" onclick="showView('home')">Beranda</button>`}</div></div>`;
+  renderHome();
+}
+
+/* ---------- Tahap 1: tur & kuis ---------- */
+const Q1=[
+ {q:'Garis lurus dari pusat layar ke tepi pada tampilan utara-atas menunjukkan…',o:['Arah utara sejati','Haluan kapal sendiri (garis haluan)','Baring kontak terdekat','Arah angin'],a:1,e:'Garis haluan (heading line) menunjukkan arah haluan kapal sendiri. Pada tampilan utara-atas, 000° selalu di atas, dan garis haluan berputar mengikuti haluan kapal.'},
+ {q:'Cincin jarak (range rings) berguna untuk…',o:['Menaksir jarak kontak dengan cepat','Mengukur baring kontak','Menentukan kecepatan kontak','Mengetahui kedalaman laut'],a:0,e:'Cincin jarak berjarak tetap (misalnya 3 NM pada skala 12 NM) sehingga jarak kontak dapat ditaksir sekilas; pengukuran teliti memakai VRM.'},
+ {q:'EBL (Electronic Bearing Line) dipakai untuk…',o:['Mengukur jarak','Mengukur baring','Mengubah skala','Mematikan klater hujan'],a:1,e:'EBL adalah garis baring elektronik yang diputar hingga melewati gema kontak untuk membaca baringnya; VRM (Variable Range Marker) mengukur jarak.'},
+ {q:'Pada tampilan utara-atas yang distabilkan gyro, angka 090 pada skala tepi layar berarti…',o:['Lambung kanan kapal sendiri','Baring sejati 090° (timur)','Baring relatif 90°','Jarak 90 kabel'],a:1,e:'Pada tampilan utara-atas, skala tepi adalah baring sejati. Baring relatif diperoleh dengan mengurangkan haluan dari baring sejati.'},
+ {q:'Jika skala radar diubah dari 12 NM ke 6 NM, maka…',o:['Kontak tampak lebih dekat ke pusat','Kontak tampak lebih jauh dari pusat dan lebih rinci','Baring kontak berubah','Garis haluan hilang'],a:1,e:'Skala lebih kecil memperbesar gambar: kontak yang sama tampak lebih jauh dari pusat dan lebih rinci, tetapi kontak di luar 6 NM tidak lagi terlihat.'},
+];
+function renderTour(it,box){
+  const sc={own:{crs:35,spd:12},range:12,contacts:[{id:'A',brg:80,rng:6,crs:300,spd:10},{id:'B',brg:340,rng:9,crs:150,spd:8}]};
+  box.innerHTML=head()+`<p>Kenali unsur layar radar PPI (<i>Plan Position Indicator</i>). Tekan tiap tombol untuk menyorot unsurnya.</p>${radarHTML()}
+  <div class="ctrl"><button class="btn sm sec" onclick="tourHL('hl')">Garis haluan</button><button class="btn sm sec" onclick="tourHL('ring')">Cincin jarak</button><button class="btn sm sec" onclick="tourHL('ebl')">EBL</button><button class="btn sm sec" onclick="tourHL('vrm')">VRM</button><button class="btn sm sec" onclick="tourHL('echo')">Gema kontak</button><button class="btn sm sec" onclick="tourHL('sweep')">Sapuan</button></div>
+  <div class="fb" id="tourFb">Layar menampilkan skala 12 NM dengan cincin tiap 3 NM. Pusat layar = kapal sendiri. Utara (000°) di atas; garis kuning = haluan kapal 035°. Garis hijau terang yang berputar adalah <b>sapuan antena</b> (±20 putaran/menit): gema kontak dicat setiap kali sapuan melewatinya lalu meredup sampai sapuan berikutnya.</div>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="record(true,1);L.step++;renderStep()">Paham, lanjut ke kuis ▶</button></div></div>`;
+  setScenario(sc);mountRadar();
+}
+const TOUR_TXT={hl:'<b>Garis haluan</b> (kuning): arah haluan kapal sendiri, di sini 035°. Kontak yang berada dekat garis ini ada di depan haluan kita.',ring:'<b>Cincin jarak</b>: lingkaran berjarak tetap (3 NM pada skala 12 NM). Kontak A berada sedikit di dalam cincin ke-2 → jaraknya sekitar 6 NM.',ebl:'<b>EBL</b> (garis putus-putus jingga): diputar sampai melewati gema. Sekarang EBL menunjuk 080° → itulah baring sejati kontak A.',vrm:'<b>VRM</b> (lingkaran putus-putus jingga): diperbesar/kecil sampai menyentuh gema. Sekarang VRM 6,0 NM → jarak kontak A.',sweep:'<b>Sapuan antena</b> (sweep): garis terang yang berputar searah jarum jam mewakili arah pancaran antena saat ini. Satu putaran = satu kali layar diperbarui; karena itu gema yang bergerak tampak "melompat" sedikit tiap putaran dan sisa cahayanya (afterglow) meredup perlahan.',echo:'<b>Gema kontak</b> (hijau terang): pantulan radar dari kapal lain. Huruf adalah penanda latihan. Posisi gema dari waktu ke waktu membentuk <i>plot</i>.'};
+function tourHL(k){R.ebl=k==='ebl'?80:null;R.vrm=k==='vrm'?6:null;drawRadar();document.getElementById('tourFb').innerHTML=TOUR_TXT[k]}
+function renderQuiz(it,box){const q=it.q;box.innerHTML=head()+`<p><b>${q.q}</b></p>${q.o.map((o,i)=>`<button class="opt" onclick="ansQuiz(${i})">${o}</button>`).join('')}<div id="fb"></div></div>`}
+function ansQuiz(i){const q=L.items[L.step].q;const ok=i===q.a;document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('ok');else if(j===i)b.classList.add('bad')});record(ok,1);document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✅ Benar. ':'❌ Kurang tepat. '}${q.e}</div>`+nextBtn()}
+
+/* ---------- Tahap 2: ukur baring & jarak ---------- */
+function renderMeasure(it,box){
+  const sc=it.sc;box.innerHTML=head()+`<p>Kapal sendiri haluan <b>${fmtBrg(sc.own.crs)}</b>, ${sc.own.spd} knot. Geser EBL dan VRM sampai tepat di gema kontak <b>A</b>, lalu tekan <i>Periksa</i>.</p>${radarHTML()}
+  <label class="lbl">EBL (baring sejati): <b id="eblV">000°</b></label><input type="range" min="0" max="359" value="0" id="ebl" oninput="R.ebl=+this.value;document.getElementById('eblV').textContent=fmtBrg(R.ebl);drawRadar()">
+  <label class="lbl">VRM (jarak): <b id="vrmV">0,0 NM</b></label><input type="range" min="0" max="${sc.range*10}" value="0" id="vrm" oninput="R.vrm=this.value/10;document.getElementById('vrmV').textContent=r1(R.vrm).toString().replace('.',',')+' NM';drawRadar()">
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="checkMeasure()">Periksa</button></div><div id="fb"></div></div>`;
+  setScenario(sc);R.ebl=0;R.vrm=0;mountRadar();
+}
+function checkMeasure(){
+  const c=L.items[L.step].sc.contacts[0];const eb=Math.abs(angDiff(R.ebl,c.brg)),er=Math.abs(R.vrm-c.rng);
+  const okB=eb<=3,okR=er<=0.3;const ok=okB&&okR;record(ok,2);
+  const rel=norm(c.brg-R.sc.own.crs);
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✅ Pengukuran tepat.':'❌ Belum tepat.'} Nilai sebenarnya: baring sejati <b>${fmtBrg(c.brg)}</b> (toleransi ±3°), jarak <b>${r1(c.rng)} NM</b> (toleransi ±0,3 NM).<br>Baring relatif = baring sejati − haluan = ${fmtBrg(c.brg)} − ${fmtBrg(R.sc.own.crs)} = <b>${Math.round(rel)}° ${rel<=180?'(lambung kanan / merah→hijau)':'(lambung kiri)'}</b>.<br><span class="muted">Laporan ke perwira jaga: “Kontak radar baring ${fmtBrg(c.brg)}, jarak ${r1(c.rng).toString().replace('.',',')} mil.”</span></div>`+nextBtn();
+  document.getElementById('ebl').disabled=true;document.getElementById('vrm').disabled=true;
+}
+
+/* ---------- Tahap 3: plotting & risiko ---------- */
+function renderRisk(it,box){
+  const sc=it.sc;box.innerHTML=head()+`<p>Kapal sendiri haluan <b>${fmtBrg(sc.own.crs)}</b>, ${sc.own.spd} knot. Catat baring dan jarak kontak <b>A</b> <b>tiga kali</b> dengan selang 3 menit, lalu nilai risikonya.</p>${radarHTML()}
+  <div class="ctrl"><button class="btn sec" id="btnPlot" onclick="doPlot()">📍 Catat plot (T+0)</button></div>
+  <table class="plot" id="tbl"><tr><th>Waktu</th><th>Baring</th><th>Jarak (NM)</th><th>Δ baring</th></tr></table>
+  <div id="q" style="display:none"><p><b>Apakah baring kontak berubah secara berarti?</b></p><button class="opt" onclick="ansRisk(0,false)">Baring hampir tetap, jarak mengecil → <b>ADA risiko tubrukan</b></button><button class="opt" onclick="ansRisk(0,true)">Baring berubah jelas → <b>TIDAK ada risiko tubrukan</b></button></div><div id="fb"></div></div>`;
+  setScenario(sc);mountRadar();
+}
+function doPlot(){
+  recordPlot();const c=R.sc.contacts[0];const pl=R.plots[c.id];const last=pl[pl.length-1];const prev=pl.length>1?pl[pl.length-2]:null;
+  const d=prev?angDiff(last.brg,prev.brg):null;
+  document.getElementById('tbl').insertAdjacentHTML('beforeend',`<tr><td>T+${Math.round(last.t)}</td><td>${fmtBrg(last.brg)}</td><td>${r1(last.rng)}</td><td>${d===null?'—':(d>0?'+':'')+r1(d)+'°'}</td></tr>`);
+  const b=document.getElementById('btnPlot');
+  if(pl.length>=3){b.style.display='none';document.getElementById('q').style.display='block'}
+  else{b.disabled=true;b.textContent='⏳ Menunggu 3 menit…';animateTo(R.t+3,()=>{b.disabled=false;b.textContent=`📍 Catat plot (T+${Math.round(R.t)})`})}
+}
+function ansRisk(i,changed){
+  const sc=L.items[L.step].sc;const c=sc.contacts[0];const pl=R.plots[c.id];const tot=angDiff(pl[2].brg,pl[0].brg);const k=cpa(posFromBR(c.brg,c.rng),vel(c.crs,c.spd),vel(sc.own.crs,sc.own.spd));
+  const truth=sc.ans; // true = ada risiko
+  const ok=(!changed)===truth;record(ok,2);document.querySelectorAll('#q .opt').forEach(b=>b.disabled=true);
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✅ Penilaian benar.':'❌ Penilaian keliru.'} Perubahan baring selama 6 menit: <b>${(tot>0?'+':'')+r1(tot)}°</b>; jarak dari ${r1(pl[0].rng)} ke ${r1(pl[2].rng)} NM. CPA terhitung <b>${r1(k.cpa)} NM</b>, TCPA <b>${Math.round(k.tcpa)} menit</b> (CPA aman latihan ${sc.safe} NM).<br><b>Aturan 7(d)(i):</b> risiko tubrukan dianggap ada bila baring kompas kapal yang mendekat tidak berubah secara berarti. <b>Aturan 7(d)(ii):</b> risiko kadang tetap ada walau baring berubah jelas, terutama saat mendekati kapal sangat besar, kapal tunda, atau pada jarak dekat. <b>Aturan 7(b):</b> gunakan radar dengan semestinya, termasuk plotting atau pengamatan sistematis yang setara.</div>`+nextBtn();
+}
+
+/* ---------- Tahap 4: situasi ---------- */
+function renderSituation(it,box){
+  const sc=it.sc;const c=sc.contacts[0];const cl=classify(sc.own,c,sc.safe);
+  box.innerHTML=head()+`<p>Kapal sendiri haluan <b>${fmtBrg(sc.own.crs)}</b>, ${sc.own.spd} knot. Kontak <b>A</b>: baring ${fmtBrg(c.brg)}, jarak ${r1(c.rng)} NM. Dari plotting diketahui kontak berhaluan <b>${fmtBrg(c.crs)}</b>, ${c.spd} knot. Tampak baik, kedua kapal tenaga mesin.</p>${radarHTML()}
+  <div class="ctrl"><button class="btn sm sec" onclick="animateTo(R.t+6)">⏩ Majukan 6 menit</button><button class="btn sm sec" onclick="R.showVec=!R.showVec;drawRadar()">Vektor relatif</button></div>
+  <p><b>Situasi apa ini menurut COLREG 72?</b></p>${['headon','crossing_give','crossing_stand','overtaking','overtaken'].map(k=>`<button class="opt" data-k="${k}" onclick="ansSit('${k}')">${KIND_ID[k]}</button>`).join('')}<div id="fb"></div></div>`;
+  setScenario(sc);mountRadar();
+}
+function ansSit(k){
+  const sc=L.items[L.step].sc;const c=sc.contacts[0];const cl=classify(sc.own,c,sc.safe);const ok=k===cl.kind;record(ok,2);
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.k===cl.kind)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('bad')});
+  const rel=Math.round(cl.rel);const expl={headon:`Baring relatif ${rel}° (hampir tepat di depan) dan haluan kontak ${fmtBrg(c.crs)} hampir berlawanan dengan haluan kita ${fmtBrg(sc.own.crs)}. Aturan 14: kedua kapal mengubah haluan ke kanan.`,
+   crossing_give:`Baring relatif ${rel}°: kontak di lambung KANAN kita. Aturan 15: kapal yang melihat kapal lain di lambung kanannya harus menyimpang dan, bila keadaan mengizinkan, tidak memotong di depannya.`,
+   crossing_stand:`Baring relatif ${rel}°: kontak di lambung KIRI kita. Kontak itulah yang harus menyimpang (Aturan 15); kita mempertahankan haluan dan kecepatan (Aturan 17(a)(i)) sambil terus mengawasi.`,
+   overtaking:`Kita mendekat dari sektor lebih dari 22,5° di belakang arah melintang kontak dan lebih cepat (${sc.own.spd} vs ${c.spd} kn). Aturan 13: kapal yang menyusul wajib menjauhi kapal yang disusul, apa pun ketentuan lain.`,
+   overtaken:`Kontak datang dari belakang (baring relatif ${rel}°) dan lebih cepat. Kita kapal yang disusul: pertahankan haluan dan kecepatan; kewajiban menjauh ada pada penyusul (Aturan 13).`}[cl.kind];
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✅ Benar.':'❌ Kurang tepat.'} ${expl}<br><span class="muted">CPA ${r1(cl.cpa)} NM, TCPA ${Math.round(cl.tcpa)} mnt.</span></div>`+nextBtn();
+}
+
+/* ---------- Tahap 5 & 7: tindakan ---------- */
+function renderAction(it,box){
+  const sc=it.sc;const c=sc.contacts[0];const cl=classify(sc.own,c,sc.safe);
+  box.innerHTML=head()+`<p>${it.mode==='fog'?'🌫️ <b>TAMPAK TERBATAS.</b> ':''}${sc.note||''}</p><p>Kapal sendiri haluan <b>${fmtBrg(sc.own.crs)}</b>, ${sc.own.spd} knot. Kontak <b>A</b>: baring ${fmtBrg(c.brg)}, jarak ${r1(c.rng)} NM; dari plotting: haluan ${fmtBrg(c.crs)}, ${c.spd} knot. CPA <b>${r1(cl.cpa)} NM</b>, TCPA <b>${Math.round(cl.tcpa)} mnt</b>. CPA aman latihan: ${sc.safe} NM.</p>${radarHTML()}
+  <p><b>Tindakan apa yang Anda perintahkan?</b></p>${ACTIONS.map(a=>`<button class="opt" data-k="${a.id}" onclick="ansAct('${a.id}')">${a.l}</button>`).join('')}<div id="fb"></div></div>`;
+  setScenario(sc);mountRadar();
+}
+function ansAct(id){
+  const it=L.items[L.step];const ev=evalAction(it.sc,id,it.mode);record(ev.ok,3);
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.k===id)b.classList.add(ev.ok?'ok':'bad')});
+  R.altAt={t:R.t,crs:ev.own.crs,spd:ev.own.spd};R.ownCrs=ev.own.crs;R.ownSpd=ev.own.spd;animateTo(R.t+12);
+  const cpaList=ev.res.map(r=>`${r.c.id}: CPA ${r1(r.k0.cpa)} → <b>${r1(r.k1.cpa)} NM</b>`).join(' · ');
+  document.getElementById('fb').innerHTML=`<div class="fb ${ev.ok?'ok':'bad'}">${ev.ok?'✅ Tindakan tepat.':'❌ Tindakan belum tepat.'}<br>${ev.notes.map(n=>'• '+n).join('<br>')}<br><span class="muted">Situasi: ${KIND_ID[ev.kind]}. ${cpaList}. Radar memutar 12 menit ke depan dengan haluan baru ${fmtBrg(ev.own.crs)}.</span></div>`+nextBtn();
+}
+
+/* ---------- Tahap 6 & 8: banyak kontak ---------- */
+function renderMulti(it,box){
+  const sc=it.sc;const rows=sc.contacts.map(c=>{const cl=classify(sc.own,c,sc.safe);return `<tr><td><b>${c.id}</b>${c.label?'<br><small>'+c.label+'</small>':''}</td><td>${fmtBrg(c.brg)}</td><td>${r1(c.rng)}</td><td>${fmtBrg(c.crs)}/${c.spd}</td><td>${r1(cl.cpa)}</td><td>${cl.tcpa>0?Math.round(cl.tcpa):'—'}</td></tr>`}).join('');
+  box.innerHTML=head()+`<p>${it.mode==='channel'?'⚓ <b>ALUR SEMPIT / BAGAN PEMISAH.</b> ':''}${sc.note||''}</p><p>Kapal sendiri haluan <b>${fmtBrg(sc.own.crs)}</b>, ${sc.own.spd} knot. CPA aman latihan: ${sc.safe} NM.</p>${radarHTML()}
+  <table class="plot"><tr><th>Kontak</th><th>Baring</th><th>Jarak</th><th>Hal/Kec</th><th>CPA</th><th>TCPA</th></tr>${rows}</table>
+  <div id="q1"><p><b>Langkah 1 — Kontak mana yang paling berbahaya (harus ditangani lebih dulu)?</b></p>${sc.contacts.map(c=>`<button class="opt" data-k="${c.id}" onclick="ansPrim('${c.id}')">Kontak ${c.id}${c.label?' — '+c.label:''}</button>`).join('')}</div>
+  <div id="q2" style="display:none"><p><b>Langkah 2 — Tindakan yang Anda perintahkan?</b></p>${ACTIONS.map(a=>`<button class="opt" data-k="${a.id}" onclick="ansMultiAct('${a.id}')">${a.l}</button>`).join('')}</div><div id="fb"></div></div>`;
+  setScenario(sc);mountRadar();
+}
+function ansPrim(id){
+  const sc=L.items[L.step].sc;const p=primaryContact(sc);const ok=id===p.id;L._prim=ok;
+  document.querySelectorAll('#q1 .opt').forEach(b=>{b.disabled=true;if(b.dataset.k===p.id)b.classList.add('ok');else if(b.dataset.k===id)b.classList.add('bad')});
+  const cl=classify(sc.own,p,sc.safe);
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✅ Benar.':'❌ Kurang tepat.'} Kontak <b>${p.id}</b> memiliki risiko (CPA ${r1(cl.cpa)} NM) dengan TCPA terkecil (${Math.round(cl.tcpa)} mnt): ${KIND_ID[cl.kind]}. Prioritaskan kontak yang berisiko dan paling cepat mendekat, tetapi tindakan harus aman terhadap SEMUA kontak (Aturan 8(c)).</div>`;
+  document.getElementById('q2').style.display='block';
+}
+function ansMultiAct(id){
+  const it=L.items[L.step];const ev=evalAction(it.sc,id,it.mode);const ok=ev.ok&&L._prim;record(ev.ok,3);if(L._prim)L.score+=1;L.max+=1;
+  document.querySelectorAll('#q2 .opt').forEach(b=>{b.disabled=true;if(b.dataset.k===id)b.classList.add(ev.ok?'ok':'bad')});
+  R.altAt={t:R.t,crs:ev.own.crs,spd:ev.own.spd};R.ownCrs=ev.own.crs;R.ownSpd=ev.own.spd;animateTo(R.t+12);
+  const cpaList=ev.res.map(r=>`${r.c.id}: ${r1(r.k0.cpa)} → <b>${r1(r.k1.cpa)} NM</b>`).join(' · ');
+  document.getElementById('fb').insertAdjacentHTML('beforeend',`<div class="fb ${ev.ok?'ok':'bad'}">${ev.ok?'✅ Tindakan tepat untuk semua kontak.':'❌ Tindakan belum tepat.'}<br>${ev.notes.map(n=>'• '+n).join('<br>')}<br><span class="muted">CPA setelah tindakan — ${cpaList}.</span>${it.mode==='channel'?'<br><span class="muted">Aturan 10 tidak membebaskan kapal dari kewajiban aturan lain (Aturan 10(a)); Aturan 13–15 tetap berlaku di dalam bagan pemisah.</span>':''}</div>`+nextBtn());
+}
+
+/* =========================================================
+   LAMPU & SOSOK (COLREG 72 Bagian C, Aturan 20–31)
+   Model lampu: t = mh1 (tiang depan), mh2 (tiang belakang, lebih tinggi), side (lambung),
+   stern (buritan), tow (tunda kuning), ar (keliling, lvl = urutan dari atas),
+   yard (ujung andang kiri/kanan), pairP/pairS (pasangan sisi kiri/kanan kapal, lvl 0 atas)
+   ========================================================= */
+const VESSELS=[
+ {id:'pd50',name:'Kapal tenaga ≥ 50 m sedang berlayar',rule:'Aturan 23(a)',lights:[{t:'mh1',c:'w'},{t:'mh2',c:'w'},{t:'side'},{t:'stern',c:'w'}],shapes:[],note:'Dua lampu tiang (yang belakang lebih tinggi), lampu lambung, lampu buritan. Siang hari tidak ada sosok.',underway:true},
+ {id:'pd',name:'Kapal tenaga < 50 m sedang berlayar',rule:'Aturan 23(a)',lights:[{t:'mh1',c:'w'},{t:'side'},{t:'stern',c:'w'}],shapes:[],note:'Satu lampu tiang (lampu tiang kedua boleh dipasang), lampu lambung, lampu buritan.',underway:true},
+ {id:'sail',name:'Kapal layar sedang berlayar',rule:'Aturan 25(a)',lights:[{t:'side'},{t:'stern',c:'w'}],shapes:[],note:'Hanya lampu lambung dan lampu buritan — tidak ada lampu tiang. Boleh ditambah lampu keliling merah di atas hijau di puncak tiang (25(c)). Kapal layar yang juga memakai mesin: sosok kerucut puncak ke bawah (25(e)).',underway:true,dayAlt:[{s:'cone_down'}],dayAltNote:'Berlayar sekaligus memakai mesin'},
+ {id:'tow',name:'Kapal menunda, panjang tundaan ≤ 200 m',rule:'Aturan 24(a)',lights:[{t:'mh1',c:'w',stack:2},{t:'side'},{t:'stern',c:'w'},{t:'tow',c:'y'}],shapes:[],note:'Dua lampu tiang bersusun tegak, lampu lambung, lampu buritan, dan lampu tunda kuning di atas lampu buritan.',underway:true},
+ {id:'tow200',name:'Kapal menunda, panjang tundaan > 200 m',rule:'Aturan 24(a)',lights:[{t:'mh1',c:'w',stack:3},{t:'side'},{t:'stern',c:'w'},{t:'tow',c:'y'}],shapes:['diamond'],note:'Tiga lampu tiang bersusun tegak, lampu lambung, buritan, lampu tunda kuning. Siang: sosok belah ketupat (juga pada kapal yang ditunda).',underway:true},
+ {id:'trawl',name:'Kapal menangkap ikan dengan pukat tarik (trawl)',rule:'Aturan 26(b)',lights:[{t:'ar',c:'g',lvl:0},{t:'ar',c:'w',lvl:1},{t:'side'},{t:'stern',c:'w'}],shapes:['cones_tt'],note:'Lampu keliling hijau di atas putih; kapal ≥ 50 m menambah lampu tiang di belakang dan lebih tinggi dari lampu hijau. Lampu lambung dan buritan hanya bila bergerak. Siang: dua kerucut puncak bertemu.',underway:true},
+ {id:'fish',name:'Kapal menangkap ikan selain pukat tarik',rule:'Aturan 26(c)',lights:[{t:'ar',c:'r',lvl:0},{t:'ar',c:'w',lvl:1},{t:'side'},{t:'stern',c:'w'}],shapes:['cones_tt'],note:'Lampu keliling merah di atas putih. Bila alat tangkap menjulur > 150 m: lampu keliling putih ke arah alat / siang kerucut puncak ke atas. Siang: dua kerucut puncak bertemu.',underway:true},
+ {id:'nuc',name:'Kapal tidak dapat dikendalikan (NUC)',rule:'Aturan 27(a)',lights:[{t:'ar',c:'r',lvl:0},{t:'ar',c:'r',lvl:1},{t:'side'},{t:'stern',c:'w'}],shapes:['ball','ball'],note:'Dua lampu keliling merah bersusun tegak; bila bergerak (making way) ditambah lampu lambung dan buritan. Siang: dua bola bersusun tegak.',underway:true},
+ {id:'ram',name:'Kapal terbatas kemampuan olah geraknya (RAM)',rule:'Aturan 27(b)',lights:[{t:'ar',c:'r',lvl:0},{t:'ar',c:'w',lvl:1},{t:'ar',c:'r',lvl:2},{t:'mh1',c:'w'},{t:'side'},{t:'stern',c:'w'}],shapes:['ball','diamond','ball'],note:'Lampu keliling merah–putih–merah bersusun tegak; bila bergerak ditambah lampu tiang, lambung, buritan. Siang: bola–belah ketupat–bola.',underway:true},
+ {id:'dredge',name:'Kapal keruk / kerja bawah air dengan rintangan',rule:'Aturan 27(d)',lights:[{t:'ar',c:'r',lvl:0},{t:'ar',c:'w',lvl:1},{t:'ar',c:'r',lvl:2},{t:'pairP',c:'r'},{t:'pairS',c:'g'}],shapes:['ball','diamond','ball'],pairShapes:{P:['ball','ball'],S:['diamond','diamond']},note:'Lampu RAM (merah–putih–merah) ditambah dua lampu keliling merah / dua bola di sisi yang terhalang, dan dua lampu keliling hijau / dua belah ketupat di sisi yang dapat dilewati. Pada contoh ini rintangan di sisi KIRI kapal.',underway:false},
+ {id:'mine',name:'Kapal pembersih ranjau',rule:'Aturan 27(f)',lights:[{t:'mh1',c:'w'},{t:'side'},{t:'stern',c:'w'},{t:'ar',c:'g',lvl:0,fore:true},{t:'yard',c:'g'}],shapes:['ball'],yardShapes:'ball',note:'Lampu kapal tenaga ditambah tiga lampu keliling hijau: satu di puncak tiang depan, satu di tiap ujung andang depan. Siang: tiga bola pada tempat yang sama. Kapal lain menjauh > 1.000 m.',underway:true},
+ {id:'cbd',name:'Kapal terkendala sarat (CBD)',rule:'Aturan 28',lights:[{t:'mh1',c:'w'},{t:'mh2',c:'w'},{t:'side'},{t:'stern',c:'w'},{t:'ar',c:'r',lvl:0},{t:'ar',c:'r',lvl:1},{t:'ar',c:'r',lvl:2}],shapes:['cylinder'],note:'Lampu kapal tenaga ditambah tiga lampu keliling merah bersusun tegak. Siang: silinder.',underway:true},
+ {id:'pilot',name:'Kapal pandu sedang bertugas',rule:'Aturan 29(a)',lights:[{t:'ar',c:'w',lvl:0},{t:'ar',c:'r',lvl:1},{t:'side'},{t:'stern',c:'w'}],shapes:[],note:'Lampu keliling putih di atas merah di puncak tiang; bila berlayar ditambah lampu lambung dan buritan; bila berlabuh ditambah lampu labuh. Tidak ada sosok siang dalam COLREG.',underway:true},
+ {id:'anchor',name:'Kapal berlabuh jangkar (≥ 50 m)',rule:'Aturan 30(a)',lights:[{t:'ar',c:'w',lvl:0,fore:true},{t:'ar',c:'w',lvl:1,aftlow:true}],shapes:['ball'],shapeFore:true,note:'Lampu keliling putih di haluan dan, untuk kapal ≥ 50 m, lampu keliling putih kedua di buritan yang lebih rendah. Siang: satu bola di haluan. Tidak ada lampu lambung/buritan.',underway:false},
+ {id:'aground',name:'Kapal kandas',rule:'Aturan 30(d)',lights:[{t:'ar',c:'w',lvl:0,fore:true},{t:'ar',c:'r',lvl:0},{t:'ar',c:'r',lvl:1}],shapes:['ball','ball','ball'],note:'Lampu labuh ditambah dua lampu keliling merah bersusun tegak. Siang: tiga bola bersusun tegak.',underway:false},
+];
+const ASPECTS={bow:'menghadap ke arah kita (kita melihat haluannya)',stbd:'memperlihatkan lambung KANAN-nya (bergerak ke kiri pandangan kita)',port:'memperlihatkan lambung KIRI-nya (bergerak ke kanan pandangan kita)',stern:'membelakangi kita (kita melihat buritannya)'};
+const LC={w:'#ffffff',r:'#ff3b3b',g:'#2fff6a',y:'#ffd60a'};
+// Gambar SVG satu kapal dari satu arah pandang. day=true → siang dengan sosok.
+function vesselSVG(v,aspect,day){
+  const W=320,H=190;const seaY=140;
+  let out=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;display:block;margin:0 auto;border-radius:10px;background:${day?'linear-gradient(#bfe3ff,#e8f4ff 70%,#4f8fbf 70%)':'#02030c'}">`;
+  if(!day)out+=`<rect x="0" y="${seaY}" width="${W}" height="${H-seaY}" fill="#061024"/>`;
+  else out+=`<rect x="0" y="${seaY}" width="${W}" height="${H-seaY}" fill="#3f7fb0"/>`;
+  const hull=day?'#2b2b3a':'#15172b',sup=day?'#3a3a4c':'#1b1d33';
+  const side=aspect==='stbd'||aspect==='port';const flip=aspect==='port'; // port: haluan ke kiri
+  const cx=W/2;const L=200;const x0=cx-L/2;
+  const X=x=>flip?(cx-(x-cx)):x; // cermin untuk lambung kiri
+  // siluet
+  if(side){
+    out+=`<path d="M${X(x0)} ${seaY} L${X(x0+8)} ${seaY-22} L${X(x0+L-20)} ${seaY-22} L${X(x0+L)} ${seaY-30} L${X(x0+L)} ${seaY} Z" fill="${hull}"/>`;
+    out+=`<rect x="${Math.min(X(x0+60),X(x0+130))}" y="${seaY-58}" width="70" height="36" fill="${sup}"/>`;
+    out+=`<rect x="${X(x0+78)-2}" y="${seaY-100}" width="4" height="42" fill="${sup}"/>`; // tiang depan
+    out+=`<rect x="${X(x0+128)-2}" y="${seaY-118}" width="4" height="60" fill="${sup}"/>`; // tiang belakang
+  }else{
+    const bw=aspect==='bow'?44:50;
+    out+=`<path d="M${cx-bw/2} ${seaY} Q${cx} ${seaY-34} ${cx+bw/2} ${seaY} Z" fill="${hull}"/>`;
+    out+=`<rect x="${cx-16}" y="${seaY-62}" width="32" height="38" fill="${sup}"/>`;
+    out+=`<rect x="${cx-2}" y="${seaY-118}" width="4" height="60" fill="${sup}"/>`;
+  }
+  // posisi lampu
+  const P={}; // koordinat
+  if(side){P.mh1={x:X(x0+78),y:seaY-96};P.mh2={x:X(x0+128),y:seaY-116};P.sideL={x:X(x0+100),y:seaY-40};P.stern={x:X(x0+4),y:seaY-26};P.tow={x:X(x0+4),y:seaY-40};P.ar=l=>({x:X(x0+128),y:seaY-114+l*16});P.fore=l=>({x:X(x0+78),y:seaY-96+l*16});P.aftlow={x:X(x0+20),y:seaY-32};P.yard=[{x:X(x0+60),y:seaY-84},{x:X(x0+96),y:seaY-84}];P.pair=(s,l)=>({x:X(x0+128)+(s==='S'?(flip?-1:1):(flip?1:-1))*0,y:seaY-70+l*16})}
+  else{P.mh1={x:cx,y:seaY-96};P.mh2={x:cx,y:seaY-116};P.stern={x:cx,y:seaY-26};P.tow={x:cx,y:seaY-40};P.ar=l=>({x:cx,y:seaY-114+l*16});P.fore=l=>({x:cx,y:seaY-96+l*16});P.aftlow={x:cx,y:seaY-32};P.yard=[{x:cx-22,y:seaY-84},{x:cx+22,y:seaY-84}];
+    // lambung: dari haluan, lambung KIRI kapal (merah) tampak di KANAN pandangan
+    P.red={x:aspect==='bow'?cx+24:cx-24,y:seaY-44};P.green={x:aspect==='bow'?cx-24:cx+24,y:seaY-44};
+    P.pair=(s,l)=>({x:(s==='P')?(aspect==='bow'?cx+30:cx-30):(aspect==='bow'?cx-30:cx+30),y:seaY-70+l*16})}
+  const lamp=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="9" fill="${LC[c]}" opacity=".22"/><circle cx="${x}" cy="${y}" r="4.2" fill="${LC[c]}"/>`;
+  const shape=(x,y,s)=>{const k='#111';switch(s){case 'ball':return `<circle cx="${x}" cy="${y}" r="7" fill="${k}"/>`;case 'diamond':return `<path d="M${x} ${y-9} L${x+7} ${y} L${x} ${y+9} L${x-7} ${y} Z" fill="${k}"/>`;case 'cylinder':return `<rect x="${x-5}" y="${y-10}" width="10" height="20" fill="${k}"/>`;case 'cone_down':return `<path d="M${x-7} ${y-8} L${x+7} ${y-8} L${x} ${y+8} Z" fill="${k}"/>`;case 'cone_up':return `<path d="M${x-7} ${y+8} L${x+7} ${y+8} L${x} ${y-8} Z" fill="${k}"/>`;case 'cones_tt':return `<path d="M${x-7} ${y-16} L${x+7} ${y-16} L${x} ${y-1} Z M${x-7} ${y+16} L${x+7} ${y+16} L${x} ${y+1} Z" fill="${k}"/>`}return ''};
+  if(!day){
+    v.lights.forEach(l=>{
+      switch(l.t){
+        case 'mh1':if(aspect!=='stern'){const n=l.stack||1;for(let i=0;i<n;i++)out+=lamp(P.mh1.x,P.mh1.y-(n-1-i)*14+ (n>1?6:0),l.c)}break;
+        case 'mh2':if(aspect!=='stern')out+=lamp(P.mh2.x,P.mh2.y,l.c);break;
+        case 'side':if(!v.underway)break;
+          if(side){out+=lamp(P.sideL.x,P.sideL.y,aspect==='stbd'?'g':'r')}
+          else if(aspect==='bow'){out+=lamp(P.red.x,P.red.y,'r');out+=lamp(P.green.x,P.green.y,'g')}break;
+        case 'stern':if(aspect==='stern'&&v.underway)out+=lamp(P.stern.x,P.stern.y,'w');break;
+        case 'tow':if(aspect==='stern')out+=lamp(P.tow.x,P.tow.y,'y');break;
+        case 'ar':{const p=l.aftlow?P.aftlow:l.fore?P.fore(l.lvl):P.ar(l.lvl);out+=lamp(p.x,p.y,l.c)}break;
+        case 'yard':P.yard.forEach(p=>out+=lamp(p.x,p.y,l.c));break;
+        case 'pairP':if(aspect!=='stbd'){out+=lamp(P.pair('P',0).x,P.pair('P',0).y,l.c);out+=lamp(P.pair('P',1).x,P.pair('P',1).y,l.c)}break;
+        case 'pairS':if(aspect!=='port'){out+=lamp(P.pair('S',0).x,P.pair('S',0).y,l.c);out+=lamp(P.pair('S',1).x,P.pair('S',1).y,l.c)}break;
+      }});
+  }else{
+    const sh=v.shapes;const base=v.shapeFore?P.fore(0):P.ar(0);
+    sh.forEach((s,i)=>out+=shape(base.x,base.y+i*20,s));
+    if(v.yardShapes)P.yard.forEach(p=>out+=shape(p.x,p.y,v.yardShapes));
+    if(v.pairShapes){if(aspect!=='stbd')v.pairShapes.P.forEach((s,i)=>out+=shape(P.pair('P',i).x+(side?-18:0),P.pair('P',i).y+4,s));if(aspect!=='port')v.pairShapes.S.forEach((s,i)=>out+=shape(P.pair('S',i).x+(side?18:0),P.pair('S',i).y+4,s))}
+    if(!sh.length&&!v.yardShapes)out+=`<text x="${cx}" y="${seaY+30}" fill="#fff" font-size="11" text-anchor="middle">Tidak ada sosok siang yang diwajibkan</text>`;
+  }
+  out+=`<text x="8" y="${H-8}" fill="${day?'#fff':'#8cff6a'}" font-size="10" font-family="monospace">${day?'SIANG':'MALAM'} · ${aspect==='bow'?'DARI HALUAN':aspect==='stern'?'DARI BURITAN':aspect==='stbd'?'LAMBUNG KANAN':'LAMBUNG KIRI'}</text></svg>`;
+  return out;
+}
+/* ---------- katalog interaktif (Materi) ---------- */
+const KAT={v:0,aspect:'stbd',day:false};
+function katalogHTML(){return `<div class="card" style="margin-top:8px"><h2>Katalog lampu &amp; sosok</h2><p class="muted">Pilih jenis kapal, arah pandang, dan siang/malam. Gambar adalah skema latihan; letak lampu disederhanakan.</p>
+ <select id="katSel" onchange="KAT.v=+this.value;renderKatalog()" style="width:100%;padding:10px;border-radius:8px;background:#0b0740;color:#fff;border:1px solid #ffffff33;font-size:14px">${VESSELS.map((v,i)=>`<option value="${i}">${v.name}</option>`).join('')}</select>
+ <div class="row" style="margin-top:8px"><button class="btn sm sec" onclick="KAT.aspect='bow';renderKatalog()">Haluan</button><button class="btn sm sec" onclick="KAT.aspect='stbd';renderKatalog()">Lambung kanan</button><button class="btn sm sec" onclick="KAT.aspect='port';renderKatalog()">Lambung kiri</button><button class="btn sm sec" onclick="KAT.aspect='stern';renderKatalog()">Buritan</button><button class="btn sm" onclick="KAT.day=!KAT.day;renderKatalog()">☀/☾ Siang-malam</button></div>
+ <div id="katView" style="margin-top:8px"></div></div>`}
+function renderKatalog(){const el=document.getElementById('katView');if(!el)return;const v=VESSELS[KAT.v];el.innerHTML=vesselSVG(v,KAT.aspect,KAT.day)+`<div class="fb"><b>${v.name}</b> — ${v.rule}<br>${v.note}${v.dayAlt?'<br><i>'+v.dayAltNote+':</i> '+vesselSVG(Object.assign({},v,{shapes:['cone_down']}),KAT.aspect,true):''}</div>`;const sel=document.getElementById('katSel');if(sel)sel.value=KAT.v}
+
+/* ---------- Tahap 9: kenali lampu & sosok ---------- */
+function renderLights(it,box){
+  const v=it.v,asp=it.aspect;const opts=it.opts;
+  box.innerHTML=head()+`<p>Pengamat melaporkan lampu kapal lain pada malam hari. Perhatikan susunan dan warna lampunya.</p>${vesselSVG(v,asp,false)}
+  <p><b>Langkah 1 — Kapal apa ini?</b></p><div id="q1">${opts.map(o=>`<button class="opt" data-k="${o.id}" onclick="ansLightsId('${o.id}')">${o.name}</button>`).join('')}</div>
+  <div id="q2" style="display:none"><p><b>Langkah 2 — Ke mana arah kapal itu relatif terhadap kita?</b></p>${Object.keys(ASPECTS).map(a=>`<button class="opt" data-k="${a}" onclick="ansLightsAsp('${a}')">Kapal ${ASPECTS[a]}</button>`).join('')}</div>
+  <div id="q3" style="display:none"><p><b>Langkah 3 — Sosok siang hari untuk kapal ini?</b></p><div id="q3opts"></div></div><div id="fb"></div></div>`;
+  L._pts=0;
+}
+function ansLightsId(id){const it=L.items[L.step];const ok=id===it.v.id;L._pts+=ok?1:0;
+  document.querySelectorAll('#q1 .opt').forEach(b=>{b.disabled=true;if(b.dataset.k===it.v.id)b.classList.add('ok');else if(b.dataset.k===id)b.classList.add('bad')});
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✅ Benar.':'❌ Kurang tepat.'} <b>${it.v.name}</b> (${it.v.rule}). ${it.v.note}</div>`;
+  if(it.v.underway&&it.v.lights.some(l=>l.t==='side'))document.getElementById('q2').style.display='block';else lightsQ3();
+}
+function ansLightsAsp(a){const it=L.items[L.step];const ok=a===it.aspect;L._pts+=ok?1:0;
+  document.querySelectorAll('#q2 .opt').forEach(b=>{b.disabled=true;if(b.dataset.k===it.aspect)b.classList.add('ok');else if(b.dataset.k===a)b.classList.add('bad')});
+  const expl={bow:'Kedua lampu lambung terlihat (merah di kanan pandangan, hijau di kiri) dan lampu tiang segaris → kapal menuju ke arah kita.',stbd:'Hanya lampu HIJAU (lambung kanan) yang terlihat; lampu tiang depan lebih rendah di sebelah kanan lampu belakang → kapal bergerak ke kiri pandangan kita.',port:'Hanya lampu MERAH (lambung kiri) yang terlihat → kapal bergerak ke kanan pandangan kita.',stern:'Hanya lampu buritan putih (dan lampu keliling bila ada), tanpa lampu tiang atau lambung → kapal menjauh dari kita.'}[it.aspect];
+  document.getElementById('fb').insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'bad'}">${ok?'✅ Benar.':'❌ Kurang tepat.'} ${expl} Lampu lambung tampak dari depan sampai 22,5° di belakang arah melintang; lampu buritan hanya dari belakang (Aturan 21).</div>`);
+  lightsQ3();
+}
+function lightsQ3(){const it=L.items[L.step];const v=it.v;
+  const cands=[{k:'none',l:'Tidak ada sosok yang diwajibkan'},{k:'ball',l:'Satu bola'},{k:'ball,ball',l:'Dua bola bersusun tegak'},{k:'ball,ball,ball',l:'Tiga bola bersusun tegak'},{k:'ball,diamond,ball',l:'Bola – belah ketupat – bola'},{k:'cones_tt',l:'Dua kerucut puncak bertemu'},{k:'cylinder',l:'Silinder'},{k:'diamond',l:'Belah ketupat'}];
+  const truth=v.shapes.length?v.shapes.join(','):'none';const pool=shuffle(cands.filter(c=>c.k!==truth)).slice(0,3);pool.push(cands.find(c=>c.k===truth));shuffle(pool);
+  document.getElementById('q3opts').innerHTML=pool.map(c=>`<button class="opt" data-k="${c.k}" onclick="ansLightsShape('${c.k}')">${c.l}</button>`).join('');document.getElementById('q3').style.display='block';
+}
+function ansLightsShape(k){const it=L.items[L.step];const v=it.v;const truth=v.shapes.length?v.shapes.join(','):'none';const ok=k===truth;L._pts+=ok?1:0;
+  document.querySelectorAll('#q3 .opt').forEach(b=>{b.disabled=true;if(b.dataset.k===truth)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('bad')});
+  const n=(it.v.underway&&it.v.lights.some(l=>l.t==='side'))?3:2;L.results[L.step]=L._pts>=n-0;L.score+=L._pts;L.max+=n;
+  document.getElementById('fb').insertAdjacentHTML('beforeend',`<div class="fb ${ok?'ok':'bad'}">${ok?'✅ Benar.':'❌ Kurang tepat.'} Tampilan siang:${vesselSVG(v,it.aspect,true)}</div>`+nextBtn());
+}
+/* ---------- Tahap 10: pengamatan visual & tanggung jawab (Aturan 18) ---------- */
+const RESP=[
+ {v:'sail',aspect:'port',rel:'di lambung KIRI kita, bersilangan',ans:'we',why:'Meski kapal itu di lambung kiri kita, ia kapal LAYAR. Kapal tenaga wajib menjauhi kapal layar (Aturan 18(a)(iv)); Aturan 15 tentang bersilangan tidak membalik kewajiban ini.'},
+ {v:'pd50',aspect:'port',rel:'di lambung KANAN kita, bersilangan',ans:'we',why:'Sesama kapal tenaga bersilangan: kapal yang melihat kapal lain di lambung kanannya wajib menyimpang (Aturan 15). Lampu merah yang terlihat berarti ia berhaluan memotong di depan kita.'},
+ {v:'pd',aspect:'stbd',rel:'di lambung KIRI kita, bersilangan',ans:'other',why:'Sesama kapal tenaga; kita melihat lampu HIJAU-nya di lambung kiri kita → kita berada di lambung kanannya → DIA yang wajib menyimpang (Aturan 15); kita mempertahankan haluan dan kecepatan (Aturan 17), tetap waspada.'},
+ {v:'fish',aspect:'stbd',rel:'di lambung KIRI kita, mendekat',ans:'we',why:'Merah di atas putih = kapal sedang menangkap ikan. Kapal tenaga wajib menjauhi kapal yang sedang menangkap ikan (Aturan 18(a)(iii)), di sisi mana pun ia berada.'},
+ {v:'nuc',aspect:'bow',rel:'tepat di depan haluan, hanyut',ans:'we',why:'Merah di atas merah = kapal tidak dapat dikendalikan (NUC). Semua kapal tenaga wajib menjauhinya (Aturan 18(a)(i)).'},
+ {v:'ram',aspect:'stbd',rel:'di lambung KIRI kita',ans:'we',why:'Merah–putih–merah = kapal terbatas kemampuan olah geraknya (RAM). Kapal tenaga wajib menjauhinya (Aturan 18(a)(ii)).'},
+ {v:'cbd',aspect:'port',rel:'di lambung KIRI kita, bersilangan',ans:'we',why:'Tiga lampu merah keliling = kapal terkendala sarat (CBD). Kapal selain NUC/RAM, bila keadaan mengizinkan, wajib menghindari merintangi lintasannya (Aturan 18(d)); secara praktis kita yang menjauh, meski menurut Aturan 15 kita kapal yang mempertahankan.'},
+ {v:'pd50',aspect:'stern',rel:'di depan kita, lebih lambat, kita menyusul',ans:'we',why:'Hanya lampu buritan yang terlihat → kita menyusulnya. Kapal yang menyusul wajib menjauhi kapal yang disusul (Aturan 13), apa pun jenis kapalnya.'},
+ {v:'anchor',aspect:'stbd',rel:'di haluan kanan, tidak bergerak',ans:'we',why:'Lampu keliling putih di haluan dan buritan tanpa lampu lambung = kapal berlabuh jangkar (Aturan 30). Kapal berlabuh tidak dapat menyimpang; kita yang wajib menjauhinya dengan jarak aman.'},
+ {v:'tow200',aspect:'port',rel:'di lambung KANAN kita, bersilangan',ans:'we',why:'Tiga lampu tiang bersusun + lampu tunda kuning = menunda dengan tundaan > 200 m. Ia tetap kapal tenaga; karena di lambung kanan kita, kita menyimpang (Aturan 15) — dengan jarak lebih besar karena tundaan panjang. Bila ia memasang lampu RAM (terbatas olah gerak), Aturan 18 berlaku.'},
+];
+function renderResp(it,box){const r=it.r;const v=VESSELS.find(x=>x.id===r.v);
+  box.innerHTML=head()+`<p>Malam hari, tampak baik. Kita <b>kapal tenaga sedang berlayar</b>. Pengamat melaporkan lampu kapal ${r.rel}.</p>${vesselSVG(v,r.aspect,false)}
+  <p><b>Siapa yang wajib menyimpang / menjauh?</b></p>
+  <button class="opt" data-k="we" onclick="ansResp('we')">KITA yang wajib menyimpang / menjauh</button>
+  <button class="opt" data-k="other" onclick="ansResp('other')">KAPAL LAIN yang wajib menyimpang; kita mempertahankan</button>
+  <button class="opt" data-k="both" onclick="ansResp('both')">KEDUANYA mengubah haluan ke kanan</button><div id="fb"></div></div>`}
+function ansResp(k){const it=L.items[L.step];const r=it.r;const v=VESSELS.find(x=>x.id===r.v);const ok=k===r.ans;record(ok,2);
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.k===r.ans)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('bad')});
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✅ Benar.':'❌ Kurang tepat.'} Kapal itu: <b>${v.name}</b> (${v.rule}). ${r.why}</div>`+nextBtn()}
+function lightsItem(){const v=VESSELS[Math.floor(Math.random()*VESSELS.length)];const asp=['bow','stbd','port','stern'][Math.floor(Math.random()*4)];const others=shuffle(VESSELS.filter(x=>x.id!==v.id)).slice(0,3);const opts=shuffle([v,...others]).map(x=>({id:x.id,name:x.name}));return {type:'lights',v,aspect:asp,opts}}
+
+/* =========================================================
+   ISYARAT BUNYI & CAHAYA (COLREG 72 Bagian D, Aturan 32–37)
+   Pola: S = tiup pendek (±1 dtk), P = tiup panjang (4–6 dtk), B = genta cepat ±5 dtk,
+   G = gong, b = satu pukulan genta terpisah, '.' = jeda ±1 dtk, ',' = jeda ±2 dtk
+   ========================================================= */
+const SIGNALS=[
+ {id:'s1',rule:'Aturan 34(a)',ctx:'sight',pat:'S',name:'Satu tiup pendek',mean:'Saya sedang mengubah haluan ke KANAN',flash:true},
+ {id:'s2',rule:'Aturan 34(a)',ctx:'sight',pat:'S.S',name:'Dua tiup pendek',mean:'Saya sedang mengubah haluan ke KIRI',flash:true},
+ {id:'s3',rule:'Aturan 34(a)',ctx:'sight',pat:'S.S.S',name:'Tiga tiup pendek',mean:'Saya sedang menjalankan mesin mundur',flash:true},
+ {id:'s5',rule:'Aturan 34(d)',ctx:'sight',pat:'S.S.S.S.S',name:'Sekurang-kurangnya lima tiup pendek cepat',mean:'Ragu-ragu / peringatan bahaya: tidak memahami maksud atau tindakan kapal lain',flash:true},
+ {id:'ovS',rule:'Aturan 34(c)(i)',ctx:'sight',pat:'P.P.S',name:'Dua panjang + satu pendek',mean:'Di alur sempit: saya bermaksud menyusul Anda di sisi KANAN Anda'},
+ {id:'ovP',rule:'Aturan 34(c)(i)',ctx:'sight',pat:'P.P.S.S',name:'Dua panjang + dua pendek',mean:'Di alur sempit: saya bermaksud menyusul Anda di sisi KIRI Anda'},
+ {id:'ovOK',rule:'Aturan 34(c)(ii)',ctx:'sight',pat:'P.S.P.S',name:'Panjang–pendek–panjang–pendek',mean:'Kapal yang akan disusul SETUJU disusul'},
+ {id:'bend',rule:'Aturan 34(e)',ctx:'sight',pat:'P',name:'Satu tiup panjang (mendekati tikungan)',mean:'Mendekati tikungan/penghalang alur yang menutupi pandangan; dijawab dengan satu tiup panjang oleh kapal di baliknya'},
+ {id:'f1',rule:'Aturan 35(a)',ctx:'fog',pat:'P',name:'Satu tiup panjang tiap ≤ 2 menit',mean:'Tampak terbatas: kapal tenaga sedang BERGERAK (making way)'},
+ {id:'f2',rule:'Aturan 35(b)',ctx:'fog',pat:'P,P',name:'Dua tiup panjang (jeda ±2 dtk) tiap ≤ 2 menit',mean:'Tampak terbatas: kapal tenaga berlayar tetapi BERHENTI, tidak bergerak di air'},
+ {id:'f3',rule:'Aturan 35(c)',ctx:'fog',pat:'P.S.S',name:'Satu panjang + dua pendek tiap ≤ 2 menit',mean:'Tampak terbatas: kapal NUC, RAM, terkendala sarat, kapal layar, menangkap ikan, atau menunda/mendorong'},
+ {id:'f4',rule:'Aturan 35(e)',ctx:'fog',pat:'P.S.S.S',name:'Satu panjang + tiga pendek',mean:'Tampak terbatas: kapal yang DITUNDA (berawak), dibunyikan segera setelah isyarat kapal penunda'},
+ {id:'bell',rule:'Aturan 35(g)',ctx:'fog',pat:'B',name:'Genta dibunyikan cepat ±5 dtk tiap ≤ 1 menit',mean:'Tampak terbatas: kapal BERLABUH JANGKAR (< 100 m: genta di haluan saja)'},
+ {id:'bellgong',rule:'Aturan 35(g)',ctx:'fog',pat:'B,G',name:'Genta di haluan, lalu gong di buritan',mean:'Tampak terbatas: kapal berlabuh jangkar panjang ≥ 100 m'},
+ {id:'aground',rule:'Aturan 35(h)',ctx:'fog',pat:'b.b.b,B,b.b.b',name:'Tiga pukulan genta – genta cepat – tiga pukulan genta',mean:'Tampak terbatas: kapal KANDAS (ditambah gong bila ≥ 100 m)'},
+ {id:'warn',rule:'Aturan 35(g)',ctx:'fog',pat:'S.P.S',name:'Pendek–panjang–pendek',mean:'Kapal berlabuh memperingatkan kapal yang mendekat tentang posisinya dan kemungkinan tubrukan'},
+ {id:'pilot',rule:'Aturan 35(k)',ctx:'fog',pat:'S.S.S.S',name:'Empat tiup pendek (isyarat identitas)',mean:'Kapal PANDU sedang bertugas, ditambahkan pada isyarat kabutnya'},
+];
+let AC=null;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+let SND={timers:[],playing:false};
+function stopSignal(){SND.timers.forEach(clearTimeout);SND.timers=[];SND.playing=false;const l=document.getElementById('sigLamp');if(l)l.classList.remove('on')}
+function horn(t0,dur){const c=ac();const g=c.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(0.5,t0+0.08);g.gain.setValueAtTime(0.5,t0+dur-0.12);g.gain.linearRampToValueAtTime(0,t0+dur);
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(g);g.connect(c.destination);
+  [[110,'sawtooth',1],[165,'square',0.35],[221,'sawtooth',0.25]].forEach(([f,ty,v])=>{const o=c.createOscillator();o.type=ty;o.frequency.value=f;const og=c.createGain();og.gain.value=v;o.connect(og);og.connect(lp);o.start(t0);o.stop(t0+dur+0.05)})}
+function bellStrike(t0,strength){const c=ac();[[880,1],[1320,0.5],[1760,0.3],[2640,0.15]].forEach(([f,v])=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;const g=c.createGain();g.gain.setValueAtTime(0.35*v*strength,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+1.2);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+1.3)})}
+function gongStrike(t0){const c=ac();[[196,1],[294,0.5],[392,0.3]].forEach(([f,v])=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;const g=c.createGain();g.gain.setValueAtTime(0.45*v,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+2.5);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+2.6)})}
+function lampOn(ms,at){SND.timers.push(setTimeout(()=>{const l=document.getElementById('sigLamp');if(l)l.classList.add('on')},at));SND.timers.push(setTimeout(()=>{const l=document.getElementById('sigLamp');if(l)l.classList.remove('on')},at+ms))}
+// mainkan pola; mengembalikan total durasi (dtk)
+function playSignal(sig){stopSignal();const c=ac();let t=c.currentTime+0.05;const start=t;SND.playing=true;
+  for(const ch of sig.pat){
+    if(ch==='S'){horn(t,1.0);if(sig.flash)lampOn(1000,(t-start)*1000);t+=1.0}
+    else if(ch==='P'){horn(t,4.5);if(sig.flash)lampOn(4500,(t-start)*1000);t+=4.5}
+    else if(ch==='B'){for(let i=0;i<18;i++)bellStrike(t+i*0.27,0.8);t+=5.0}
+    else if(ch==='G'){for(let i=0;i<3;i++)gongStrike(t+i*1.2);t+=4.0}
+    else if(ch==='b'){bellStrike(t,1);t+=0.8}
+    else if(ch==='.')t+=1.0;else if(ch===',')t+=2.0;
+  }
+  const total=t-start;SND.timers.push(setTimeout(()=>{SND.playing=false;const b=document.getElementById('btnPlay');if(b){b.disabled=false;b.textContent='🔊 Putar lagi'}},total*1000));return total}
+function sigPanel(sig,label){return `<div class="sigbox">${sig.flash?'<div class="lamp" id="sigLamp"></div>':''}<div class="pat">${patText(sig.pat)}</div><button class="btn" id="btnPlay" onclick="this.disabled=true;this.textContent='▶ Memutar…';playSignal(SIGNALS.find(s=>s.id==='${sig.id}'))">🔊 ${label||'Dengarkan isyarat'}</button><p class="muted" style="margin-top:6px">Nyalakan suara HP. ▬ = tiup panjang (4–6 dtk), ▪ = tiup pendek (±1 dtk), ♪ = genta, ◎ = gong.</p></div>`}
+function patText(p){return p.replace(/S/g,'▪ ').replace(/P/g,'▬ ').replace(/B/g,'♪♪♪♪♪ ').replace(/G/g,'◎◎◎ ').replace(/b/g,'♪ ').replace(/\./g,'').replace(/,/g,'  ')}
+/* ---------- Tahap 11 ---------- */
+function soundItem(){const s=SIGNALS[Math.floor(Math.random()*SIGNALS.length)];const others=shuffle(SIGNALS.filter(x=>x.id!==s.id&&x.mean!==s.mean)).slice(0,3);const opts=shuffle([s,...others]).map(x=>({id:x.id,mean:x.mean}));return {type:'sound',s,opts}}
+function renderSound(it,box){const s=it.s;
+  box.innerHTML=head()+`<p>${s.ctx==='fog'?'🌫️ <b>Tampak terbatas.</b> Terdengar isyarat kabut dari kapal lain.':'👁️ <b>Saling melihat.</b> Kapal lain membunyikan isyarat olah gerak' + (s.flash?' dan lampu isyaratnya berkedip.':'.')}</p>${sigPanel(s)}
+  <p><b>Apa arti isyarat ini?</b></p>${it.opts.map(o=>`<button class="opt" data-k="${o.id}" onclick="ansSound('${o.id}')">${o.mean}</button>`).join('')}<div id="fb"></div></div>`}
+function ansSound(id){const it=L.items[L.step];const s=it.s;const ok=id===s.id;record(ok,2);stopSignal();
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.k===s.id)b.classList.add('ok');else if(b.dataset.k===id)b.classList.add('bad')});
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✅ Benar.':'❌ Kurang tepat.'} <b>${s.name}</b> (${s.rule}): ${s.mean}.${s.ctx==='fog'?' Isyarat kabut diulang dengan selang tidak lebih dari 2 menit (genta/gong: tidak lebih dari 1 menit).':s.flash?' Isyarat ini boleh dilengkapi isyarat cahaya: tiap kedipan ±1 detik, selang antarkedipan ±1 detik, selang antarisyarat ≥ 10 detik (Aturan 34(b)).':''}</div>`+nextBtn()}
+/* ---------- pemutar isyarat (Materi) ---------- */
+function sigCatalogHTML(){const grp=(ctx,t)=>`<h3>${t}</h3>`+SIGNALS.filter(s=>s.ctx===ctx).map(s=>`<div class="sigrow"><div><b>${s.name}</b> <span class="muted">— ${s.rule}</span><br><span style="font-family:monospace;color:#ffd60a">${patText(s.pat)}</span><br><small>${s.mean}</small></div><button class="btn sm sec" onclick="stopSignal();playSignal(SIGNALS.find(x=>x.id==='${s.id}'))">🔊</button></div>`).join('');
+  return `<div class="card" style="margin-top:8px"><h2>Pemutar isyarat bunyi</h2><p class="muted">Tekan 🔊 untuk mendengar polanya (suara disintesis di HP, tanpa internet). Tekan ■ untuk berhenti.</p><div class="row"><button class="btn sm ghost" onclick="stopSignal()">■ Berhenti</button></div>${grp('sight','Saling melihat — isyarat olah gerak & peringatan (Aturan 34)')}${grp('fog','Tampak terbatas — isyarat kabut (Aturan 35)')}
+  <h3>Isyarat bahaya (Aturan 37, Lampiran IV) — contoh</h3><ul><li>Tembakan atau ledakan berselang ±1 menit; bunyi terus-menerus alat isyarat kabut.</li><li>Roket/cerawat merah; cerawat parasut merah; asap jingga; api di atas kapal.</li><li>SOS dengan radiotelegrafi/cahaya (· · · — — — · · ·); kata "MAYDAY" di radiotelefoni; DSC, EPIRB, SART/AIS-SART.</li><li>Bendera N di atas C; bendera persegi dengan bola di atas/bawahnya; menaik-turunkan lengan terentang perlahan.</li></ul><p class="muted">Aturan 36: isyarat untuk menarik perhatian tidak boleh dapat dikelirukan dengan isyarat yang ditetapkan aturan, dan hindari lampu strobo/sorot berkekuatan tinggi yang mengganggu.</p></div>`}
+
+/* =========================================================
+   UJIAN
+   ========================================================= */
+let U=null;
+function renderUjian(){
+  const box=document.getElementById('ujianBox');
+  if(!U){box.innerHTML=`<div class="card"><h2>Ujian kompetensi</h2><p>10 soal acak dari Tahap 3–11 (risiko, situasi, tindakan, banyak kontak, tampak terbatas, alur sempit, lampu & sosok, tanggung jawab antar kapal, isyarat bunyi). Tidak ada petunjuk tambahan. Batas lulus 70.</p>
+  <p class="muted">Hasil disimpan di perangkat ini sebagai rekam latihan pribadi; bukan sertifikat resmi.</p><button class="btn" onclick="startUjian()">Mulai ujian</button></div>`;return}
+}
+function startUjian(){
+  const pool=[...SC.L3.map(sc=>({type:'risk',sc})),...SC.L4.map(sc=>({type:'situation',sc})),...SC.L5.map(sc=>({type:'action',sc,mode:'open'})),...SC.L6.map(sc=>({type:'multi',sc,mode:'open'})),...SC.L7.map(sc=>({type:'action',sc,mode:'fog'})),...SC.L8.map(sc=>({type:'multi',sc,mode:'channel'})),lightsItem(),lightsItem(),lightsItem(),...shuffle(RESP.slice()).slice(0,4).map(r=>({type:'resp',r})),soundItem(),soundItem(),soundItem()];
+  U=true;L={id:'U',step:0,score:0,max:0,items:shuffle(pool).slice(0,10),results:[],exam:true};
+  // gunakan mesin latihan tetapi di kotak ujian
+  const lb=document.getElementById('latihanBox');lb.innerHTML='';
+  showView('latihan');renderStep();
+}
+// override finishLevel untuk ujian
+const _finishLevel=finishLevel;
+finishLevel=function(){
+  if(L&&L.exam){const nilai=Math.round(L.score/L.max*100);const lulus=nilai>=70;S.exam.push({t:new Date().toISOString(),nilai});save();U=null;
+    document.getElementById('latihanBox').innerHTML=`<div class="card center"><h2>Hasil ujian</h2><div class="big">${nilai}</div><p>${lulus?'✅ Lulus':'❌ Belum lulus (batas 70). Silakan ulangi — soal akan diacak ulang.'} — ${S.name||'Prajurit Jalasena'}, ${new Date().toLocaleString('id-ID')}</p><p class="muted">${lulus&&certStatus().ok?'🏅 Sertifikat pencapaian Anda sudah terbit — lihat di Beranda.':lulus?'Lengkapi materi dan tahap yang tersisa untuk menerbitkan sertifikat.':'Rekam latihan pribadi di perangkat ini.'}</p><div class="row"><button class="btn sec" onclick="startUjian()">Ulangi ujian</button><button class="btn" onclick="showView('home')">Beranda</button></div></div>`;renderProfil();return}
+  _finishLevel();
+};
+const _head=head;head=function(){if(L&&L.exam)return `<div class="card"><h2>Ujian — soal ${L.step+1} dari ${L.items.length}</h2>${stepsHTML()}`;return _head()};
+
+/* =========================================================
+   MATERI
+   ========================================================= */
+const MATERI=[
+ {t:'Alur kerja tim anjungan saat kontak radar',b:`<ol><li><b>Deteksi</b>: pengamat radar menemukan gema baru, melapor “kontak radar baring …, jarak …”.</li><li><b>Ukur</b>: baring sejati dengan EBL, jarak dengan VRM.</li><li><b>Plot</b>: amati tiap 3 menit (atau 6 menit); catat baring & jarak; tentukan haluan, kecepatan, CPA, TCPA kontak.</li><li><b>Nilai risiko</b> (Aturan 7): baring tetap + jarak mengecil = risiko.</li><li><b>Kenali situasi</b> (Aturan 13–15, 18, 19) dan siapa yang wajib menyimpang.</li><li><b>Putuskan & laksanakan</b> (Aturan 8, 16, 17): perubahan haluan/kecepatan yang dini, tegas, dan jelas.</li><li><b>Pantau sampai lewat dan bebas</b> (Aturan 8(d)).</li></ol>`},
+ {t:'Aturan 5–7: Pengamatan, kecepatan aman, risiko tubrukan',b:`<ul><li><b>Aturan 5</b>: setiap kapal menjaga pengamatan yang layak dengan penglihatan, pendengaran, dan semua sarana yang tersedia.</li><li><b>Aturan 6</b>: kecepatan aman agar dapat bertindak tepat dan berhenti dalam jarak yang sesuai; untuk kapal beradar, perhatikan keterbatasan radar, skala yang dipakai, jumlah kontak, dan pengaruh cuaca.</li><li><b>Aturan 7</b>: gunakan semua sarana untuk menentukan ada tidaknya risiko; jika ragu, anggap ada. Radar harus dimanfaatkan dengan plotting atau pengamatan sistematis setara. Jangan mengambil kesimpulan dari informasi yang tidak memadai, terutama informasi radar yang kurang. Baring kompas yang tidak berubah secara berarti = risiko ada.</li></ul>`},
+ {t:'Aturan 8: Tindakan menghindari tubrukan',b:`<ul><li>Tindakan dilakukan secara <b>positif, sedini mungkin, dan dengan kecakapan pelaut yang baik</b>.</li><li>Perubahan haluan/kecepatan harus <b>cukup besar</b> agar jelas bagi kapal lain (secara visual maupun radar); hindari rangkaian perubahan kecil.</li><li>Jika ruang cukup, perubahan haluan saja mungkin tindakan paling efektif, asal dilakukan dini, berarti, dan tidak menimbulkan situasi rapat baru.</li><li>Tindakan harus menghasilkan <b>jarak lewat yang aman</b>; pantau keefektifannya sampai kapal lain lewat dan bebas.</li><li>Bila perlu, kurangi kecepatan, berhenti, atau mundur.</li><li>Kapal yang tidak boleh merintangi kapal lain tetap wajib bertindak dini; kapal yang tidak boleh dirintangi tetap wajib mematuhi aturan bila risiko tubrukan timbul.</li></ul>`},
+ {t:'Aturan 9 & 10: Alur sempit dan bagan pemisah lalu lintas',b:`<ul><li><b>Aturan 9(a)</b>: di alur/pelayaran sempit, berlayar sedekat mungkin dengan batas luar alur di sisi <b>kanan</b> sejauh aman dan dapat dilaksanakan.</li><li><b>9(b),(c)</b>: kapal &lt; 20 m, kapal layar, dan kapal penangkap ikan tidak boleh merintangi kapal yang hanya dapat berlayar aman di dalam alur.</li><li><b>9(d)</b>: jangan memotong alur jika memotong itu merintangi kapal yang hanya dapat berlayar di dalam alur.</li><li><b>9(e)</b>: menyusul di alur sempit yang mengharuskan kapal yang disusul memberi jalan → isyarat bunyi sesuai Aturan 34(c).</li><li><b>Aturan 10</b>: ikuti jalur sesuai arah lalu lintas umum; menjauh dari garis/zona pemisah; masuk/keluar di ujung jalur, atau dengan sudut sekecil mungkin dari sisi; <b>memotong jalur dengan haluan sedekat mungkin tegak lurus</b> arah lalu lintas; hindari berlabuh di dalam bagan; kapal &lt; 20 m / kapal layar tidak boleh merintangi kapal tenaga yang mengikuti jalur. <b>Aturan 10 tidak membebaskan kapal dari kewajiban aturan lainnya.</b></li></ul><p class="muted">Tahap 8 memakai skema jalur dua arah bergaya Selat Singapura (jalur timur dan barat dipisahkan zona pemisah) sebagai alat latih, bukan peta sebenarnya. Untuk pelayaran nyata, rujuk peta laut, publikasi resmi, dan aturan setempat (termasuk sistem pelaporan dan VTIS).</p>`},
+ {t:'Aturan 13–15: Menyusul, berhadapan, bersilangan',b:`<ul><li><b>Aturan 13</b>: kapal yang menyusul (mendekat dari arah lebih dari 22,5° di belakang arah melintang kapal lain — pada malam hari hanya melihat lampu buritannya) wajib menjauhi kapal yang disusul. Bila ragu apakah menyusul, anggap menyusul. Perubahan baring berikutnya tidak mengubah statusnya sebagai penyusul.</li><li><b>Aturan 14</b>: dua kapal tenaga berhadapan dengan haluan berlawanan atau hampir berlawanan sehingga ada risiko tubrukan → <b>masing-masing mengubah haluan ke kanan</b> agar berpapasan lambung kiri. Bila ragu, anggap berhadapan.</li><li><b>Aturan 15</b>: dua kapal tenaga bersilangan → kapal yang melihat kapal lain <b>di lambung kanannya</b> menyimpang dan, bila keadaan mengizinkan, <b>tidak memotong di depan</b> kapal lain.</li></ul><p class="muted">Pedoman latihan di aplikasi ini: “hampir berlawanan” dinilai bila baring relatif dan selisih haluan masing-masing dalam ±6°. Angka itu alat bantu latihan, bukan bunyi aturan.</p>`},
+ {t:'Aturan 16–17: Kapal yang menyimpang dan yang mempertahankan',b:`<ul><li><b>Aturan 16</b>: kapal yang menyimpang bertindak <b>sedini mungkin dan tegas</b> untuk menjauh.</li><li><b>Aturan 17(a)(i)</b>: kapal yang mempertahankan menjaga haluan dan kecepatannya.</li><li><b>17(a)(ii)</b>: ia <b>boleh</b> bertindak sendiri begitu jelas bahwa kapal yang wajib menyimpang tidak bertindak sesuai aturan.</li><li><b>17(b)</b>: bila sudah sedemikian dekat sehingga tubrukan tidak dapat dihindari oleh tindakan kapal yang menyimpang saja, ia <b>wajib</b> bertindak sebaik-baiknya.</li><li><b>17(c)</b>: dalam situasi bersilangan, kapal yang mempertahankan bila bertindak <b>tidak mengubah haluan ke kiri</b> untuk kapal di lambung kirinya, jika keadaan mengizinkan.</li><li><b>17(d)</b>: aturan ini tidak membebaskan kapal yang menyimpang dari kewajibannya.</li></ul>`},
+ {t:'Aturan 18: Tanggung jawab antar kapal',b:`<p>Kecuali Aturan 9, 10, dan 13 menentukan lain, kapal tenaga yang sedang berlayar menjauhi: kapal yang tidak dapat dikendalikan (NUC), kapal yang terbatas kemampuan olah geraknya (RAM), kapal yang sedang menangkap ikan, dan kapal layar. Kapal layar menjauhi NUC, RAM, dan kapal penangkap ikan. Semua kapal, jika mungkin, menghindari merintangi kapal yang terkendala saratnya (CBD). Kapal udara WIG tinggal landas/mendarat menjauhi semua kapal lain.</p><p class="muted">Skenario aplikasi ini menganggap semua kontak adalah kapal tenaga sedang berlayar kecuali dinyatakan lain.</p>`},
+ {t:'Aturan 19: Tampak terbatas',b:`<ul><li>Berlaku bagi kapal yang <b>tidak saling melihat</b> di dalam atau dekat daerah tampak terbatas.</li><li>Kecepatan aman; kapal tenaga menyiapkan mesin untuk olah gerak segera.</li><li><b>19(d)</b>: kapal yang mendeteksi kapal lain <b>hanya dengan radar</b> menilai apakah situasi rapat/risiko tubrukan berkembang; jika ya, bertindak dini, dan sejauh mungkin <b>menghindari</b>: (i) perubahan haluan <b>ke kiri</b> untuk kapal di depan arah melintang, selain kapal yang sedang disusul; (ii) perubahan haluan <b>ke arah</b> kapal yang berada di arah melintang atau di belakangnya.</li><li><b>19(e)</b>: bila mendengar isyarat kabut dari depan arah melintang, atau tidak dapat menghindari situasi rapat dengan kapal di depan arah melintang, kurangi kecepatan sampai minimum untuk tetap pada haluan; bila perlu, hentikan laju dan berlayar dengan sangat hati-hati sampai bahaya lewat.</li><li>Dalam tampak terbatas <b>tidak ada</b> pembagian “menyimpang/mempertahankan”: kedua kapal wajib bertindak.</li></ul>`},
+ {t:'Aturan 20–31: Lampu dan sosok',b:`<ul><li><b>Aturan 20–22</b>: lampu dipasang dari matahari terbenam sampai terbit dan saat tampak terbatas; sosok dipasang siang hari. Jarak tampak lampu bergantung panjang kapal (mis. lampu tiang 6 mil untuk kapal ≥ 50 m).</li><li><b>Aturan 21 (definisi)</b>: <b>lampu tiang</b> putih 225° ke depan; <b>lampu lambung</b> hijau kanan / merah kiri masing-masing 112,5°; <b>lampu buritan</b> putih 135° ke belakang; <b>lampu tunda</b> kuning seperti lampu buritan; <b>lampu keliling</b> 360°.</li><li><b>Aturan 23</b> kapal tenaga; <b>24</b> menunda/mendorong; <b>25</b> kapal layar dan dayung; <b>26</b> kapal penangkap ikan; <b>27</b> NUC, RAM, keruk, selam, pembersih ranjau; <b>28</b> kapal terkendala sarat; <b>29</b> kapal pandu; <b>30</b> berlabuh dan kandas; <b>31</b> pesawat udara laut.</li><li><b>Membaca arah dari lampu</b>: merah + hijau + lampu tiang segaris = menuju kita; hanya hijau = kita melihat lambung kanannya; hanya merah = lambung kirinya; hanya putih buritan = menjauh. Lampu tiang depan lebih rendah dari yang belakang: posisi relatifnya menunjukkan arah haluan.</li></ul><p class="muted">Gunakan katalog di bawah daftar materi untuk melihat setiap jenis kapal dari empat arah pandang, siang dan malam.</p>`},
+ {t:'Aturan 32–37: Isyarat bunyi dan cahaya',b:`<ul><li><b>Aturan 32</b>: tiup pendek ±1 detik; tiup panjang 4–6 detik. <b>Aturan 33</b>: kapal ≥ 12 m membawa suling; ≥ 20 m juga genta; ≥ 100 m juga gong.</li><li><b>Aturan 34 (saling melihat)</b>: 1 pendek = ubah haluan ke kanan; 2 pendek = ke kiri; 3 pendek = mesin mundur; boleh dilengkapi kedipan cahaya (tiap kedipan ±1 dtk). Menyusul di alur sempit: 2 panjang + 1 pendek (sisi kanan Anda) / 2 panjang + 2 pendek (sisi kiri Anda); setuju: panjang–pendek–panjang–pendek. Ragu/bahaya: ≥ 5 pendek cepat. Tikungan: 1 panjang, dijawab 1 panjang.</li><li><b>Aturan 35 (tampak terbatas)</b>, selang ≤ 2 menit: kapal tenaga bergerak 1 panjang; berhenti 2 panjang; NUC/RAM/CBD/layar/ikan/menunda 1 panjang + 2 pendek; ditunda 1 panjang + 3 pendek; berlabuh genta cepat 5 dtk tiap ≤ 1 menit (+ gong bila ≥ 100 m), boleh ditambah pendek–panjang–pendek; kandas 3 pukulan–genta cepat–3 pukulan; pandu boleh menambah 4 pendek; kapal < 12 m cukup isyarat efisien tiap ≤ 2 menit.</li><li><b>Aturan 36</b> isyarat menarik perhatian; <b>Aturan 37</b> isyarat bahaya (Lampiran IV).</li></ul><p class="muted">Dengarkan setiap pola pada pemutar isyarat di bawah daftar materi.</p>`},
+ {t:'Dasar plotting radar: CPA & TCPA',b:`<ul><li><b>Gerak relatif</b>: gema di layar bergerak menurut selisih vektor kecepatan kontak dan kapal sendiri. Garis yang menghubungkan plot-plot berurutan menunjukkan arah gerak relatif.</li><li><b>CPA</b> (Closest Point of Approach): jarak terdekat yang akan dicapai bila kedua kapal mempertahankan haluan dan kecepatan. <b>TCPA</b>: waktu menuju CPA.</li><li>Jika garis gerak relatif mengarah ke pusat layar (baring tetap) → CPA mendekati nol.</li><li>Setelah bertindak, <b>plot ulang</b>: pastikan gerak relatif baru menghasilkan CPA aman dan tidak menimbulkan situasi rapat dengan kontak lain.</li><li>Nilai CPA aman bergantung keadaan (perairan, ukuran kapal, kepadatan). Aplikasi ini memakai angka latihan: 2 NM laut lepas, 1,5 NM jarak dekat, 0,5 NM alur sempit.</li></ul>`},
+];
+function renderMateri(){document.getElementById('materi').innerHTML=MATERI.map((m,i)=>`<details ontoggle="if(this.open){S.materi[${i}]=true;save();renderCertCard()}"><summary>${S.materi[i]?'✅ ':''}${m.t}</summary>${m.b}</details>`).join('')+katalogHTML()+sigCatalogHTML();renderKatalog()}
+/* ---------- sertifikat ---------- */
+function examBest(){return S.exam.reduce((m,e)=>Math.max(m,e.nilai),0)}
+function certStatus(){const materi=MATERI.every((m,i)=>S.materi[i]);const tahap=LEVELS.every(l=>lvlDone(l.id));const ujian=examBest()>=70;return {materi,tahap,ujian,ok:materi&&tahap&&ujian,nMateri:MATERI.filter((m,i)=>S.materi[i]).length,nTahap:LEVELS.filter(l=>lvlDone(l.id)).length}}
+function renderCertCard(){const el=document.getElementById('certCard');if(!el)return;const c=certStatus();
+  el.innerHTML=`<h2>Sertifikat pencapaian</h2><p class="muted">Terbit otomatis setelah tiga syarat terpenuhi. Yang belum lulus boleh diulang sampai berhasil.</p>
+  <div class="chk ${c.materi?'ok':''}"><div class="i">${c.materi?'✓':'1'}</div><div>Membaca semua materi <span class="muted">(${c.nMateri}/${MATERI.length} bagian dibuka)</span></div></div>
+  <div class="chk ${c.tahap?'ok':''}"><div class="i">${c.tahap?'✓':'2'}</div><div>Lulus 11 tahap latihan <span class="muted">(${c.nTahap}/11 lulus ≥ 70)</span></div></div>
+  <div class="chk ${c.ujian?'ok':''}"><div class="i">${c.ujian?'✓':'3'}</div><div>Lulus ujian kompetensi <span class="muted">(nilai terbaik ${examBest()||'—'}, batas 70)</span></div></div>
+  <div class="row" style="margin-top:10px">${c.ok?`<button class="btn" onclick="showView('sertifikat')">🏅 Lihat sertifikat</button>`:`<button class="btn sec" onclick="${!c.materi?"showView('materi')":!c.tahap?"goNext()":"showView('ujian')"}">${!c.materi?'Lanjut baca materi':!c.tahap?'Lanjut latihan':'Kerjakan ujian'}</button>`}</div>`}
+function renderCert(){const box=document.getElementById('certBox');const c=certStatus();
+  if(!c.ok){box.innerHTML=`<div class="card"><h2>Sertifikat belum terbit</h2><p>Selesaikan dulu semua materi, 11 tahap latihan, dan ujian. Kemajuan Anda ada di Beranda.</p><button class="btn" onclick="showView('home')">Ke Beranda</button></div>`;return}
+  const nama=S.name||'Prajurit Jalasena';const last=S.exam.slice().reverse().find(e=>e.nilai>=70);const tgl=new Date(last?last.t:Date.now());
+  const rata=Math.round(LEVELS.reduce((a,l)=>a+lvlScore(l.id),0)/LEVELS.length);const pred=rata>=90?'Sangat Baik':rata>=80?'Baik':'Cukup';
+  const rows=LEVELS.map(l=>`<tr><td>Tahap ${l.id}</td><td>${l.t}</td><td style="text-align:right"><b>${lvlScore(l.id)}</b></td></tr>`).join('');
+  box.innerHTML=`<div class="cert" id="certPrint">
+    <div class="ch"><small>Seri KABUZEN Bidang Kepelautan</small><img alt="KABUZEN" src="data:image/webp;base64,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"></div>
+    <h2>SERTIFIKAT PENCAPAIAN LATIHAN</h2><p>KABUZEN TIM ANJUNGAN — Latihan Radar &amp; COLREG 72</p>
+    <p style="margin-top:10px">Diberikan kepada</p><div class="nm">${nama}</div>
+    <p>yang telah membaca seluruh materi, lulus sebelas tahap latihan tim anjungan, dan lulus ujian kompetensi dengan pencapaian berikut:</p>
+    <table><tr><th>Tahap</th><th>Kompetensi</th><th style="text-align:right">Nilai</th></tr>${rows}
+    <tr><td colspan="2"><b>Rata-rata tahap</b></td><td style="text-align:right"><b>${rata}</b></td></tr>
+    <tr><td colspan="2"><b>Ujian kompetensi (nilai terbaik)</b></td><td style="text-align:right"><b>${examBest()}</b></td></tr>
+    <tr><td colspan="2"><b>Predikat</b></td><td style="text-align:right"><b>${pred}</b></td></tr></table>
+    <p>Kompetensi yang dilatih: mengukur baring dan jarak kontak radar, plotting dan penilaian risiko tubrukan (Aturan 7), pengenalan situasi (Aturan 13–15), keputusan tindakan (Aturan 8, 16, 17), banyak kontak, tampak terbatas (Aturan 19), serta alur sempit dan bagan pemisah (Aturan 9, 10), lampu dan sosok kapal (Aturan 20–31), tanggung jawab antar kapal (Aturan 18), serta isyarat bunyi dan cahaya (Aturan 32–37).</p>
+    <div class="ft"><span>Tanggal: ${tgl.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</span><span>No. rekam: KTA-${tgl.getTime().toString(36).toUpperCase()}</span></div>
+    <div class="ft" style="border:0;margin-top:4px"><span>KABUZEN Rumah AI · Laksma TNI Dr. Arif Badrudin, M.Mgt.Stud.</span><span>Rekam latihan mandiri di perangkat; bukan sertifikat resmi.</span></div>
+  </div>
+  <div class="row noprint" style="margin-top:10px"><button class="btn" onclick="try{window.print()}catch(e){toast('Gunakan tangkapan layar untuk menyimpan')}">🖨️ Cetak / simpan PDF</button><button class="btn sec" onclick="showView('home')">Beranda</button></div>
+  <p class="muted noprint">Jika tombol cetak tidak bekerja di peramban HP Anda, gunakan tangkapan layar (screenshot). Sertifikat dapat dibuka kembali kapan saja dari Beranda.</p>`}
+function closeCover(){document.getElementById('cover').classList.add('off');S.coverSeen=true;save()}
+
+/* =========================================================
+   PROFIL & NAVIGASI
+   ========================================================= */
+function renderProfil(){
+  document.getElementById('inpName').value=S.name||'';document.getElementById('chkFree').checked=!!S.free;document.getElementById('chkVec').checked=!!S.vec;
+  document.getElementById('profScores').innerHTML=LEVELS.map(l=>`<div class="pill">T${l.id}: ${lvlScore(l.id)||'—'}</div>`).join('');
+  const ex=S.exam.slice(-5).reverse();document.getElementById('profExam').innerHTML=ex.length?ex.map(e=>`<div class="pill">${new Date(e.t).toLocaleDateString('id-ID')} · ${e.nilai}</div>`).join(''):'Belum ada ujian.';
+}
+function saveName(){S.name=document.getElementById('inpName').value.trim();save();renderHome();toast('Nama disimpan')}
+function toggleFree(){S.free=document.getElementById('chkFree').checked;save();renderHome();toast(S.free?'Semua tahap terbuka':'Tahap mengikuti urutan')}
+function toggleVec(){S.vec=document.getElementById('chkVec').checked;save();R.showVec=S.vec;drawRadar()}
+function resetAll(){if(confirm('Hapus semua nilai dan pengaturan di perangkat ini?')){localStorage.removeItem(STORE_KEY);S=load();renderHome();renderProfil();toast('Data dihapus')}}
+function showView(v){if(typeof stopSignal==='function')stopSignal();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='home')renderHome();if(v==='profil')renderProfil();if(v==='sertifikat')renderCert();if(v==='ujian'){U=null;renderUjian()}if(v==='latihan'&&!L)renderStep();window.scrollTo(0,0)}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
+window.addEventListener('resize',()=>{if(R.cv&&document.getElementById('ppi'))initRadar(document.getElementById('ppi'))});
+renderMateri();renderHome();renderProfil();
+</script>
+</body>
+</html>
