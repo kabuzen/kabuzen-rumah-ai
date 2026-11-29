@@ -6,6 +6,31 @@
       "source": "/buku/kabuzen-ai-magazine-edisi-01",
       "destination": "/majalah",
       "permanent": false
+    },
+    {
+      "source": "/aplikasi/kabuzen-7-langkah-ai",
+      "destination": "/aplikasi/kabuzen-6-langkah-ai",
+      "permanent": true
+    },
+    {
+      "source": "/apps/kabuzen-7-langkah-ai",
+      "destination": "/apps/kabuzen-6-langkah-ai",
+      "permanent": true
+    },
+    {
+      "source": "/buku/7-langkah-menguasai-ai",
+      "destination": "/buku/6-langkah-menguasai-ai",
+      "permanent": true
+    },
+    {
+      "source": "/buku/kabuzen-7-langkah-ai-bahan-ajar",
+      "destination": "/buku/kabuzen-6-langkah-ai-bahan-ajar",
+      "permanent": true
+    },
+    {
+      "source": "/buku/kabuzen-7-langkah-ai-panduan-penggunaan",
+      "destination": "/buku/kabuzen-6-langkah-ai-panduan-penggunaan",
+      "permanent": true
     }
   ]
 }
