@@ -55,3 +55,10 @@ ubah nilai itu lalu jalankan ulang `tools/build.py`.
 ```
 
 Animasi interaktif cukup diisi `app` tanpa `versions`; halamannya menampilkan tombol untuk membuka versi demo.
+
+## Harga dan pembayaran
+
+- `price`: teks harga yang tampil (mis. `Rp 79.000`, atau `Rp 249.000 · Institusi Rp 4,9 jt/tahun`).
+- `priceIdr`: angka harga individu (atau lisensi bila individu gratis), dipakai untuk data terstruktur `offers` di halaman produk.
+- `checkout`: tautan pembayaran (Mayar/Midtrans, harus `https://`). Bila diisi, tombol menjadi **Bayar sekarang** dan WhatsApp jadi tombol kedua; bila kosong, tombol tetap **Beli via WhatsApp**.
+- Daftar harga sumber: Sheet "Usulan Harga Produk KABUZEN".

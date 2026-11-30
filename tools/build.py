@@ -139,6 +139,18 @@ def wa_link(data, text):
     return f'https://wa.me/{wa}?text=' + urllib.parse.quote(text) if wa else '/#kontak'
 
 
+def buy_btns(x, wa):
+    co = x.get('checkout') or ''
+    if co.startswith('https://'):
+        return f'<a class="btn btn-bolt" href="{E(co)}" target="_blank" rel="noopener">Bayar sekarang</a><a class="btn btn-ghost" href="{E(wa)}" target="_blank" rel="noopener">Tanya via WhatsApp</a>'
+    return f'<a class="btn btn-bolt" href="{E(wa)}" target="_blank" rel="noopener">Beli via WhatsApp</a>'
+
+
+def offer(x, url):
+    if x.get('free'): return {'@type': 'Offer', 'price': 0, 'priceCurrency': 'IDR', 'url': url}
+    if x.get('priceIdr'): return {'@type': 'Offer', 'price': x['priceIdr'], 'priceCurrency': 'IDR', 'url': url, 'availability': 'https://schema.org/InStock'}
+
+
 def app_page(a, data):
     slug = a['id'].removeprefix('app-'); url = a.get('url') or ''
     buy = wa_link(data, f'Halo Kabuzen, saya ingin membeli aplikasi “{a["name"]}”' + (f' ({a["price"]})' if a.get('price') else '') + '. Mohon info harga, cara pembayaran, dan pemasangannya.')
@@ -147,7 +159,7 @@ def app_page(a, data):
         acts = f'<a class="btn btn-bolt" href="{E(url)}">Buka aplikasi →</a>' if url else ''
     else:
         price = f'<div class="price">{E(a.get("price") or "Harga via WhatsApp")}</div>'
-        acts = f'<a class="btn btn-bolt" href="{E(buy)}" target="_blank" rel="noopener">Beli via WhatsApp</a>' + (f'<a class="btn btn-ghost" href="{E(url)}">Coba demo →</a>' if url and a.get('status') != 'soon' else '')
+        acts = buy_btns(a, buy) + (f'<a class="btn btn-ghost" href="{E(url)}">Coba demo →</a>' if url and a.get('status') != 'soon' else '')
     pic = a.get('shot') or a.get('image')
     feats = ''.join(f'<li>{E(f)}</li>' for f in a.get('features', []))
     steps = ''.join(f'<li>{E(f)}</li>' for f in a.get('steps', []))
@@ -167,6 +179,7 @@ def app_page(a, data):
     ld = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': a['name'], 'description': a.get('desc', ''), 'applicationCategory': a.get('cat', ''),
           'operatingSystem': 'Web', 'url': f'{SITE}/aplikasi/{slug}', 'author': {'@type': 'Organization', 'name': 'Kabuzen Rumah AI'}}
     if pic and pic.startswith('/'): ld['image'] = SITE + pic
+    if offer(a, ld['url']): ld['offers'] = offer(a, ld['url'])
     return slug, page(a['name'], a.get('desc', ''), f'{SITE}/aplikasi/{slug}', pic, body, data, ld)
 
 
@@ -179,7 +192,7 @@ def book_page(b, data):
         acts = f'<a class="btn btn-bolt" href="{E(pdf)}" target="_blank" rel="noopener">Baca PDF</a><a class="btn btn-ghost" href="{E(pdf)}" download>Unduh</a>' if pdf else ''
     else:
         price = f'<div class="price">{E(b.get("price") or "Harga via WhatsApp")}</div>'
-        acts = f'<a class="btn btn-bolt" href="{E(order)}" target="_blank" rel="noopener">Beli via WhatsApp</a>' + (f'<a class="btn btn-ghost" href="{E(sample)}" target="_blank" rel="noopener">Baca contoh</a>' if sample else '')
+        acts = buy_btns(b, order) + (f'<a class="btn btn-ghost" href="{E(sample)}" target="_blank" rel="noopener">Baca contoh</a>' if sample else '')
     rel = [x for x in data['books'] if x['id'] != b['id'] and x.get('cat') == b.get('cat')][:4]
     rels = ''.join(f'<a class="bk" href="/buku/{E(x["id"].removeprefix("b-"))}">' + (f'<img src="{E(x["cover"])}" alt="" loading="lazy">' if x.get('cover') else '') + f'<b>{E(x["title"])}</b><span>{E(x.get("kind", ""))}</span></a>' for x in rel)
     trs = b.get('trailers') or []
@@ -198,6 +211,7 @@ def book_page(b, data):
     ld = {'@context': 'https://schema.org', '@type': 'Book', 'name': b['title'], 'description': b.get('desc', ''), 'author': {'@type': 'Person', 'name': b.get('author', '')},
           'numberOfPages': b.get('pages'), 'bookFormat': 'https://schema.org/EBook', 'inLanguage': 'id', 'url': f'{SITE}/buku/{slug}'}
     if b.get('cover', '').startswith('/'): ld['image'] = SITE + b['cover']
+    if offer(b, ld['url']): ld['offers'] = offer(b, ld['url'])
     return slug, page(b['title'], b.get('desc', ''), f'{SITE}/buku/{slug}', b.get('cover'), body, data, ld)
 
 
