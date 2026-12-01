@@ -473,6 +473,42 @@ function vSampul(){
   </section>`;
 }
 
+function stDrive(k){
+  const l=Array.isArray(k.lampiran)?k.lampiran:[], sal=Array.isArray(k.salinanDrive)?k.salinanDrive:[];
+  const tersimpan=l.filter(x=>x&&x.url).length+sal.length, besar=l.filter(x=>x&&x.besar).length;
+  if(tersimpan&&!besar) return {kode:"ok",teks:"Tersimpan di Drive"};
+  if(tersimpan&&besar) return {kode:"sebagian",teks:"Sebagian di Drive"};
+  if(besar) return {kode:"besar",teks:"Lampiran besar, menunggu tautan"};
+  if(k.tautan) return {kode:"tautan",teks:"Tautan produk"};
+  return {kode:"kosong",teks:"Tanpa lampiran"};
+}
+function vPengiriman(){
+  const ks=Object.entries(S.karya).filter(([,k])=>k&&k.emailId);
+  if(!ks.length) return "";
+  const n=f=>ks.filter(([,k])=>f(k)).length;
+  const terus=n(k=>k.kirimJuri), belum=ks.filter(([,k])=>!k.kirimJuri), telat=n(k=>k.terlambat);
+  const pengirimArahan=new Set(ks.filter(([,k])=>k.arahan).map(([,k])=>String(k.pengirim||"").toLowerCase())).size;
+  const sd={ok:0,sebagian:0,besar:0,tautan:0,kosong:0}; ks.forEach(([,k])=>sd[stDrive(k).kode]++);
+  const perKat=KATEGORI.map(c=>`<span class="cip netral">${esc(c.nama)}: <b class="num">${ks.filter(([,k])=>k.kategori===c.id).length}</b></span>`).join(" ");
+  const angka=(v,t,c)=>`<div class="kolom" style="gap:2px;min-width:140px"><span class="num" style="font-size:1.8rem;font-weight:700;line-height:1${c?`;color:var(--${c})`:""}">${v}</span><span class="kecil redup">${t}</span></div>`;
+  const tgl=t=>t?new Date(t).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB":"";
+  const daftar=panitia&&belum.length?`<details><summary class="kecil">${belum.length} kiriman belum diteruskan ke juri</summary><div class="gulir"><table><thead><tr><th>Karya</th><th>Satuan</th><th>Diterima</th><th>Drive</th></tr></thead><tbody>${belum.slice().sort((a,b)=>String(b[1].emailTgl||"").localeCompare(String(a[1].emailTgl||""))).map(([,k])=>`<tr><td><b>${esc(k.judul||"")}</b><br><span class="kecil redup">${esc((KATEGORI.find(c=>c.id===k.kategori)||{}).nama||"")}</span></td><td>${esc(k.satuan||"")}</td><td class="kecil num">${esc(tgl(k.emailTgl))}</td><td class="kecil">${esc(stDrive(k).teks)}</td></tr>`).join("")}</tbody></table></div></details>`:"";
+  return `<section class="panel kolom">
+      <div class="baris antara"><h2>Hasil pengiriman</h2><span class="redup kecil">Kiriman email peserta yang sudah tercatat di aplikasi</span></div>
+      <div class="baris" style="flex-wrap:wrap;gap:18px">
+        ${angka(ks.length,"kiriman tercatat")}
+        ${angka(terus,"diteruskan ke juri","good")}
+        ${angka(belum.length,"belum diteruskan ke juri",belum.length?"warn":"")}
+        ${angka(n(k=>k.balasan==="terkirim"),"balasan otomatis terkirim")}
+        ${angka(pengirimArahan,"pengirim menerima arahan")}
+        ${angka(telat,"terlambat",telat?"bad":"")}
+      </div>
+      <div class="baris" style="flex-wrap:wrap;gap:6px">${perKat}</div>
+      <div class="baris" style="flex-wrap:wrap;gap:6px"><span class="kecil redup">Penyimpanan Google Drive:</span>
+        <span class="cip good">Tersimpan ${sd.ok}</span><span class="cip netral">Sebagian ${sd.sebagian}</span><span class="cip warn">Lampiran besar ${sd.besar}</span><span class="cip netral">Hanya tautan ${sd.tautan}</span><span class="cip netral">Tanpa lampiran ${sd.kosong}</span></div>
+      ${daftar}
+    </section>`;
+}
 function vRingkasan(){
   const now=new Date(), hari=864e5, total=Math.round((SELESAI-MULAI)/hari);
   let teks, pct;
@@ -547,6 +583,7 @@ Panitia Kompetisi Inovasi Digital Koarmada I`;
       <div class="rel" aria-hidden="true"><i style="width:${pct}%"></i></div>
     </section>
     <section class="kartu-kat">${kartu}</section>
+    ${vPengiriman()}
     <section class="panel kolom">
       <div class="baris antara"><h2>Dewan juri</h2><span class="redup kecil">Nilai akhir karya adalah rata-rata nilai seluruh juri.</span></div>
       <div class="gulir"><table><thead><tr><th>Juri</th><th>Kategori yang dinilai</th><th class="kanan">Karya dinilai</th><th></th></tr></thead><tbody>${juri||'<tr><td colspan="4" class="redup">Belum ada juri terdaftar.</td></tr>'}</tbody></table></div>
