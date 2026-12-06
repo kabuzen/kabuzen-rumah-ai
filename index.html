@@ -945,6 +945,7 @@ function renderAppDetail(a){
         ${safeUrl(a.checkout)?`<a class="btn btn-bolt" href="${esc(safeUrl(a.checkout))}" target="_blank" rel="noopener">Bayar sekarang</a><a class="btn btn-ghost" href="${esc(buy)}"${ext}>Tanya via WhatsApp</a>`:`<a class="btn btn-bolt" href="${esc(buy)}"${ext}${bayarAttr(a,"aplikasi \u201c"+a.name+"\u201d")}>${bayarAttr(a,"")?"Beli sekarang":"Beli via WhatsApp"}</a>${bayarAttr(a,"")?`<a class="btn btn-ghost" href="${esc(buy)}"${ext}>Tanya via WhatsApp</a>`:""}`}
         ${url&&a.status!=="soon"?`<a class="btn btn-ghost" href="${esc(url)}" target="_blank" rel="noopener">Coba demo →</a>`:""}`}</div>
       ${a.free&&a.license?`<p class="lic">${esc(a.license)}</p>`:""}
+      ${!a.free&&!safeUrl(a.checkout)&&bayarAttr(a,"")?`<div data-bayar-qr="${esc("aplikasi \u201c"+a.name+"\u201d")}" data-harga="${esc(a.price||"")}" data-harga-idr="${esc(a.priceIdr||"")}"></div>`:""}
     </div>${a.shot||a.image?`<div class="ad-shot"><img src="${esc(a.shot||a.image)}" alt="Tampilan ${esc(a.name)}"></div>`:""}</div>
     <div class="ad-grid">
       <div class="ad-card"><h2>Fitur utama</h2>${feats.length?`<ul class="feat">${feats.map(f=>`<li><span>${esc(f)}</span></li>`).join("")}</ul>`:`<p style="color:var(--muted)">${esc(a.desc)}</p>`}</div>

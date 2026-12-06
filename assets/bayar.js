@@ -89,8 +89,8 @@
       (PAY.qris ? '<div class="qr"><img src="' + PAY.qris + '" alt="Kode QRIS pembayaran"><p class="n">Atau pindai QRIS ini dari aplikasi bank atau dompet digital.</p></div>' : "") +
       '<p class="n">Transfer tepat <b id="kzb-amt2"></b>. <button type="button" class="cp" data-cp="amt" style="padding:3px 9px;font-size:12px">Salin nominal</button></p></li>' +
       '<li><b>Tulis nomor HP-mu</b><input id="kzb-hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 0812 3456 7890"><div class="err" id="kzb-err" aria-live="polite"></div>' +
-      '<div class="qi" id="kzb-qi" hidden><canvas id="kzb-qc" width="168" height="168" role="img" aria-label="Kode QR keterangan pembayaran"></canvas>' +
-      '<p class="n">Pindai kode QR ini dengan kamera HP untuk membuka WhatsApp ' + PAY.waLabel + ' dengan pesan terisi: produk, harga, rekening ' + PAY.bank + ', dan nomor HP-mu. Simpan sebagai catatan pembayaran.</p>' +
+      '<div class="qi" id="kzb-qi"><canvas id="kzb-qc" width="168" height="168" role="img" aria-label="Kode QR keterangan pembayaran"></canvas>' +
+      '<p class="n">Pindai kode QR ini dengan kamera HP untuk membuka WhatsApp ' + PAY.waLabel + ' dengan pesan terisi: produk, harga, rekening ' + PAY.bank + ', dan nomor HP-mu (terisi setelah kamu menulisnya). Simpan sebagai catatan pembayaran.</p>' +
       '<button type="button" class="cp" id="kzb-dl">Simpan kode QR</button></div></li>' +
       '<li><b>Kirim bukti transfer</b><p class="n" style="margin-top:0">WhatsApp terbuka dengan pesan terisi. Lampirkan tangkapan layar bukti transfer, lalu kirim ke ' + PAY.waLabel + '.</p>' +
       '<a class="go" id="kzb-go" target="_blank" rel="noopener">Kirim bukti via WhatsApp</a></li>' +
@@ -99,7 +99,7 @@
     root.addEventListener("click", function (e) { if (e.target === root || e.target.closest(".x")) close(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !root.hidden) close(); });
     el("#kzb-hp").addEventListener("input", function () { el("#kzb-err").textContent = ""; link(); });
-    el("#kzb-dl").addEventListener("click", save);
+    el("#kzb-dl").addEventListener("click", function () { save(ctx()); });
     el("#kzb-go").addEventListener("click", function (e) {
       if (el("#kzb-hp").value.replace(/\D/g, "").length < 9) {
         e.preventDefault(); el("#kzb-err").textContent = "Tulis nomor HP-mu dulu, supaya kami bisa membalas."; el("#kzb-hp").focus();
@@ -114,91 +114,132 @@
     });
   }
 
-  /* Pesan WhatsApp yang sama dipakai tombol "Kirim bukti" dan kode QR (format sama dengan portal Kota Rezeki). */
-  function prod() {
-    var o = cur.opts[cur.i] || { l: "" }, n = cur.name.replace(/[“”"]/g, "");
-    return n.charAt(0).toUpperCase() + n.slice(1) + (o.l ? " (" + o.l + ")" : "");
+  /* Pesan WhatsApp yang sama dipakai tombol "Kirim bukti" dan kode QR (format sama dengan portal Kota Rezeki).
+     ctx = {name, o: {l, n}, hp} */
+  function prod(c) {
+    var n = c.name.replace(/[“”"]/g, "");
+    return n.charAt(0).toUpperCase() + n.slice(1) + (c.o && c.o.l ? " (" + c.o.l + ")" : "");
   }
-  function lines() {
-    var o = cur.opts[cur.i] || { n: 0 };
+  function lines(c) {
     return [
-      "Produk: " + prod(),
-      "Harga: " + (o.n ? fmt(o.n) : "sesuai harga tertera"),
+      "Produk: " + prod(c),
+      "Harga: " + (c.o && c.o.n ? fmt(c.o.n) : "sesuai harga tertera"),
       "Sudah transfer ke: " + PAY.bank + " " + PAY.rek + " a.n. " + PAY.an,
-      "No. HP pembeli: " + el("#kzb-hp").value.trim()
+      "No. HP pembeli: " + (c.hp || "")
     ];
   }
-  function waUrl() {
-    var msg = "Halo KABUZEN, saya ingin membeli:\n" + lines().join("\n") + "\n(Bukti transfer saya lampirkan)";
+  function waUrl(c) {
+    var msg = "Halo KABUZEN, saya ingin membeli:\n" + lines(c).join("\n") + "\n(Bukti transfer saya lampirkan)";
     return "https://wa.me/" + PAY.wa + "?text=" + encodeURIComponent(msg);
   }
+  function ctx() { return { name: cur.name, o: cur.opts[cur.i] || { l: "", n: 0 }, hp: el("#kzb-hp").value.trim() }; }
   function link() {
-    el("#kzb-go").href = waUrl();
-    qr();
+    el("#kzb-go").href = waUrl(ctx());
+    draw(el("#kzb-qc"), ctx(), 168);
   }
 
-  /* ---- kode QR keterangan pembayaran (dibuat di browser dengan assets/qrcode.js, tanpa layanan luar) ---- */
-  var qrLib = null, qrWait = false;
+  /* ---- kode QR (dibuat di browser dengan assets/qrcode.js, tanpa layanan luar; dimuat saat dibutuhkan) ---- */
+  var qrLib = null, qrQueue = [];
   function lib(cb) {
-    if (window.qrcode) return cb(window.qrcode);
-    if (qrWait) return;
-    qrWait = true;
+    if (qrLib) return cb(qrLib);
+    qrQueue.push(cb);
+    if (qrQueue.length > 1) return;
+    var done = function () {
+      if (!window.qrcode) return;
+      qrLib = window.qrcode; qrLib.stringToBytes = qrLib.stringToBytesFuncs["UTF-8"];
+      var q = qrQueue; qrQueue = []; q.forEach(function (f) { f(qrLib); });
+    };
+    if (window.qrcode) return done();
     var sc = document.createElement("script");
-    sc.src = "/assets/qrcode.js";
-    sc.onload = function () { qrWait = false; if (window.qrcode) cb(window.qrcode); };
-    sc.onerror = function () { qrWait = false; };
+    sc.src = "/assets/qrcode.js"; sc.onload = done; sc.onerror = function () { qrQueue = []; };
     document.head.appendChild(sc);
   }
-  function matrix() {
+  function matrix(c) {
     var q = qrLib(0, "M");
-    q.addData(waUrl(), "Byte");
+    q.addData(waUrl(c), "Byte");
     q.make();
     return q;
   }
-  function qr() {
-    var box = el("#kzb-qi"), ok = el("#kzb-hp").value.replace(/\D/g, "").length >= 9;
-    if (!ok) { box.hidden = true; return; }
-    lib(function (Q) {
-      Q.stringToBytes = Q.stringToBytesFuncs["UTF-8"];
-      qrLib = Q;
-      var q = matrix(), n = q.getModuleCount(), c = el("#kzb-qc"), s = Math.max(2, Math.floor(168 / n));
-      c.width = c.height = n * s;
-      var g = c.getContext("2d");
-      g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#0A0624";
+  function draw(cv, c, px) {
+    if (!cv) return;
+    lib(function () {
+      var q = matrix(c), n = q.getModuleCount(), s = Math.max(2, Math.floor(px / n));
+      cv.width = cv.height = n * s;
+      var g = cv.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = "#0A0624";
       for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(k * s, r * s, s, s);
-      box.hidden = false;
     });
   }
-  function save() {
-    if (!qrLib) return;
-    var q = matrix(), n = q.getModuleCount(), s = 8, pad = 32, W = 720, lh = 30, top = 96, qs = n * s;
-    var c = document.createElement("canvas"), g = c.getContext("2d");
-    var font = "20px system-ui,sans-serif", rows = [];
-    g.font = font;
-    lines().concat(["Hubungi (WhatsApp): " + PAY.waLabel, "Pindai kode QR untuk membuka WhatsApp dengan pesan terisi."]).forEach(function (t) {
-      var words = t.split(" "), line = "";
-      words.forEach(function (w) {
-        var tryL = line ? line + " " + w : w;
-        if (line && g.measureText(tryL).width > W - pad * 2) { rows.push(line); line = "   " + w; } else line = tryL;
+  function save(c) {
+    lib(function () {
+      var q = matrix(c), n = q.getModuleCount(), s = 8, pad = 32, W = 720, lh = 30, top = 96, qs = n * s;
+      var cv = document.createElement("canvas"), g = cv.getContext("2d");
+      var font = "20px system-ui,sans-serif", rows = [];
+      g.font = font;
+      var info = lines(c);
+      if (!c.hp) info.pop();
+      info.concat(["Hubungi (WhatsApp): " + PAY.waLabel, "Pindai kode QR untuk membuka WhatsApp dengan pesan terisi."]).forEach(function (t) {
+        var words = t.split(" "), line = "";
+        words.forEach(function (w) {
+          var tryL = line ? line + " " + w : w;
+          if (line && g.measureText(tryL).width > W - pad * 2) { rows.push(line); line = "   " + w; } else line = tryL;
+        });
+        rows.push(line);
       });
-      rows.push(line);
+      cv.width = W; cv.height = top + qs + 40 + rows.length * lh + 36;
+      g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+      g.fillStyle = "#130C3E"; g.fillRect(0, 0, W, 72);
+      g.fillStyle = "#FFD233"; g.font = "bold 26px system-ui,sans-serif"; g.textBaseline = "middle";
+      g.fillText("KABUZEN Rumah AI · Pembayaran", pad, 36);
+      var x0 = (W - qs) / 2;
+      g.fillStyle = "#0A0624";
+      for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(x0 + k * s, top + r * s, s, s);
+      g.fillStyle = "#1A1640"; g.font = font; g.textBaseline = "top";
+      rows.forEach(function (t, i) { g.fillText(t, pad, top + qs + 40 + i * lh); });
+      var name = "pembayaran-kabuzen-" + c.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase().slice(0, 40).replace(/^-+|-+$/g, "") + ".png";
+      var go = function (url) {
+        var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      };
+      if (cv.toBlob) cv.toBlob(function (b) { var u = URL.createObjectURL(b); go(u); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }, "image/png");
+      else go(cv.toDataURL("image/png"));
     });
-    c.width = W; c.height = top + qs + 40 + rows.length * lh + 36;
-    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
-    g.fillStyle = "#130C3E"; g.fillRect(0, 0, W, 72);
-    g.fillStyle = "#FFD233"; g.font = "bold 26px system-ui,sans-serif"; g.textBaseline = "middle";
-    g.fillText("KABUZEN Rumah AI · Pembayaran", pad, 36);
-    var x0 = (W - qs) / 2;
-    g.fillStyle = "#0A0624";
-    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(x0 + k * s, top + r * s, s, s);
-    g.fillStyle = "#1A1640"; g.font = font; g.textBaseline = "top";
-    rows.forEach(function (t, i) { g.fillText(t, pad, top + qs + 40 + i * lh); });
-    var name = "pembayaran-kabuzen-" + cur.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase().slice(0, 40).replace(/^-+|-+$/g, "") + ".png";
-    var go = function (url) {
-      var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    };
-    if (c.toBlob) c.toBlob(function (b) { var u = URL.createObjectURL(b); go(u); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }, "image/png");
-    else go(c.toDataURL("image/png"));
+  }
+
+  /* ---- kartu kode QR di halaman produk: <div data-bayar-qr="aplikasi “X”" data-harga="Rp 99.000" data-harga-idr="99000"></div> ---- */
+  var CARD_CSS =
+    ".kzq{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px;background:#130C3E;border:1px solid rgba(150,140,255,.22);border-left:4px solid #25D366;border-radius:16px;padding:16px;color:#EEEFFF;font-size:14px;line-height:1.5;max-width:560px}" +
+    ".kzq canvas{width:150px;height:150px;background:#fff;border-radius:10px;padding:10px;image-rendering:pixelated;flex:none}" +
+    ".kzq .t{flex:1 1 220px;min-width:0}.kzq b{display:block;font-size:15px;margin-bottom:4px}.kzq p{margin:0 0 6px;color:#A7A3D4}" +
+    ".kzq .rk{font-family:'JetBrains Mono',ui-monospace,monospace;color:#EEEFFF}" +
+    ".kzq .os{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.kzq .os button{font-family:inherit;font-size:12px;font-weight:700;background:#0A0624;color:#EEEFFF;border:1px solid rgba(150,140,255,.3);border-radius:999px;padding:4px 10px;cursor:pointer}.kzq .os button[aria-pressed=true]{border-color:#FFD233;color:#FFD233}" +
+    ".kzq .sv{font-family:inherit;font-weight:700;font-size:13px;background:#1B1257;color:#55EEFF;border:1px solid rgba(85,238,255,.4);border-radius:999px;padding:7px 12px;cursor:pointer}";
+  function cards() {
+    var list = document.querySelectorAll("[data-bayar-qr]:not([data-kzq])");
+    if (!list.length) return;
+    if (!document.getElementById("kzq-css")) { var st = document.createElement("style"); st.id = "kzq-css"; st.textContent = CARD_CSS; document.head.appendChild(st); }
+    list.forEach(function (box) {
+      box.setAttribute("data-kzq", "1");
+      var opts = options(box.dataset.harga, box.dataset.hargaIdr);
+      if (!opts.length) return;
+      var c = { name: box.dataset.bayarQr, o: opts[0], hp: "" };
+      box.className = (box.className + " kzq").trim();
+      box.innerHTML = '<canvas role="img" aria-label="Kode QR pembayaran via WhatsApp"></canvas><div class="t"><b>Bayar cepat dengan kode QR</b>' +
+        '<div class="os"></div><p>Transfer <span class="am"></span> ke ' + PAY.bank + ' <span class="rk">' + PAY.rek + '</span> a.n. ' + PAY.an +
+        ', lalu pindai kode QR ini. WhatsApp ' + PAY.waLabel + ' terbuka dengan pesan terisi; tulis nomor HP-mu dan lampirkan bukti transfer.</p>' +
+        '<button type="button" class="sv">Simpan kode QR</button></div>';
+      var cv = box.querySelector("canvas"), os = box.querySelector(".os");
+      var set = function (o) {
+        c.o = o; box.querySelector(".am").textContent = fmt(o.n);
+        os.querySelectorAll("button").forEach(function (b, j) { b.setAttribute("aria-pressed", opts[j] === o ? "true" : "false"); });
+        draw(cv, c, 150);
+      };
+      if (opts.length > 1) opts.forEach(function (o) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = o.l + " · " + fmt(o.n);
+        b.addEventListener("click", function () { set(o); }); os.appendChild(b);
+      }); else os.remove();
+      box.querySelector(".sv").addEventListener("click", function () { save(c); });
+      set(opts[0]);
+    });
   }
 
   function pick(i) {
@@ -250,7 +291,10 @@
     var t = document.querySelector("[data-bayar]");
     if (t) fromEl(t);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto); else auto();
+  function ready() { auto(); cards(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+  /* beranda menggambar ulang isinya sendiri: pasang kartu QR baru yang muncul kemudian */
+  if (window.MutationObserver) new MutationObserver(function () { cards(); }).observe(document.documentElement, { childList: true, subtree: true });
 
-  window.KZBayar = { open: open, options: options, PAY: PAY };
+  window.KZBayar = { open: open, options: options, cards: cards, PAY: PAY };
 })();
