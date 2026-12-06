@@ -145,6 +145,13 @@ def bayar_attrs(x, label):
     return f' data-bayar="{E(label)}" data-harga="{E(x.get("price") or "")}" data-harga-idr="{E(str(x.get("priceIdr") or ""))}"'
 
 
+def qr_card(x, label):
+    """Kartu kode QR pembayaran (tautan WhatsApp berpesan terisi), digambar oleh assets/bayar.js."""
+    if x.get('free') or x.get('pdf') or (x.get('checkout') or '').startswith('https://') or not (x.get('price') or x.get('priceIdr')):
+        return ''
+    return f'<div data-bayar-qr="{E(label)}" data-harga="{E(x.get("price") or "")}" data-harga-idr="{E(str(x.get("priceIdr") or ""))}"></div>'
+
+
 def buy_btns(x, wa, label=''):
     co = x.get('checkout') or ''
     if co.startswith('https://'):
@@ -178,7 +185,7 @@ def app_page(a, data):
     rels = ''.join(relcard(x) for x in rel)
     body = f"""<div class="crumb"><a href="/">Beranda</a> / <a href="/#aplikasi">Aplikasi</a> / {E(a['name'])}</div>
 <section class="hero"><div><div class="kick">{E(a.get('cat', ''))}<span class="st">{'LIVE' if a.get('status', 'live') == 'live' else 'SEGERA'}</span></div>
-<h1>{E(a['name'])}</h1><p class="lead">{E(a.get('desc', ''))}</p>{price}<div class="acts">{acts}</div></div>
+<h1>{E(a['name'])}</h1><p class="lead">{E(a.get('desc', ''))}</p>{price}<div class="acts">{acts}</div>{qr_card(a, f'aplikasi “{a["name"]}”')}</div>
 {f'<div class="pic"><img src="{E(pic)}" alt="Tampilan {E(a["name"])}"></div>' if pic else ''}</section>
 <section class="grid2"><div class="card">{f'<h2>Fitur utama</h2><ul>{feats}</ul>' if feats else ''}{f'<h2 style="margin-top:22px">Cara memakai</h2><ol>{steps}</ol>' if steps else ''}</div>
 <div><div class="card">{f'<h2>Cocok untuk</h2><p style="margin:0;color:var(--muted)">{E(a["audience"])}</p>' if a.get('audience') else ''}</div>
@@ -211,7 +218,7 @@ def book_page(b, data):
     body = f"""<div class="crumb"><a href="/">Beranda</a> / <a href="/#buku">Buku</a> / {E(b['title'])}</div>
 <section class="hero"><div><div class="kick">{E(b.get('cat', ''))}{f'<span>{E(b["kind"])}</span>' if b.get('kind') else ''}</div>
 <h1>{E(b['title'])}</h1>{f'<p class="sub">{E(b["subtitle"])}</p>' if b.get('subtitle') else ''}<p class="lead">{E(b.get('desc', ''))}</p>
-{f'<p style="color:var(--muted);margin:0">Oleh {E(b["author"])}</p>' if b.get('author') else ''}{price}<div class="acts">{acts}</div></div>
+{f'<p style="color:var(--muted);margin:0">Oleh {E(b["author"])}</p>' if b.get('author') else ''}{price}<div class="acts">{acts}</div>{qr_card(b, f'buku “{b["title"]}”')}</div>
 {f'<div class="pic book"><img src="{E(b["cover"])}" alt="Sampul {E(b["title"])}"></div>' if b.get('cover') else ''}</section>
 {trailers}{gallery}<section class="grid2"><div class="card"><h2>Tentang buku ini</h2><p style="margin:0;color:var(--muted)">{E(b.get('desc', ''))}</p>{'<p style="margin:14px 0 0;color:var(--muted)">Baca halaman contohnya dulu, lalu beli versi lengkap dalam format PDF: transfer, tulis nomor HP, dan kirim bukti lewat WhatsApp.</p>' if sample and not pdf else ''}</div>
 <div class="card"><h2>Info buku</h2><table class="info"><tr><td>Penulis</td><td>{E(b.get('author', ''))}</td></tr><tr><td>Jenis</td><td>{E(b.get('kind', ''))}</td></tr><tr><td>Tahun</td><td>{E(str(b.get('year', '')))}</td></tr><tr><td>Tebal</td><td>{E(str(b.get('pages', '')))} halaman</td></tr><tr><td>Format</td><td>PDF</td></tr></table></div></section>
