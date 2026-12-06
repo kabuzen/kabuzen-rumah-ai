@@ -14,7 +14,7 @@
   "use strict";
   var PAY = {
     bank: "BCA",
-    rek: "2710696945",
+    rek: "2710738699",
     an: "Mustikasari Damajanti",
     wa: "628118102019",
     waLabel: "0811 810 2019",
