@@ -1069,7 +1069,7 @@ function viewAuth(){
       <label class="f">Ulangi password<input type="password" id="au-pass2" autocomplete="new-password"></label>
       <div class="row"><button class="btn pri" data-act="auth-activate">Simpan dan masuk</button><button class="link small" data-act="auth-mode" data-m="login">Kembali ke halaman masuk</button></div>`}
     </div>
-    <p class="small muted">Belum punya lisensi? Satu lisensi Rp1.000.000 untuk satu tim (1 koordinator dan 5 anggota), berlaku 1 tahun. <a href="${wa}" target="_blank" rel="noopener">Beli lewat WhatsApp</a></p>
+    <p class="small muted">Belum punya lisensi? Satu lisensi Rp1.000.000 untuk satu tim (1 koordinator dan 5 anggota), berlaku 1 tahun. <a href="${wa}" target="_blank" rel="noopener" data-bayar="lisensi SIGMA Tim Enam Tahap" data-harga="Rp1.000.000">Beli lisensi</a></p>
   </section>`;
 }
 async function authLogin(btn){
@@ -1343,4 +1343,5 @@ init();
 })();
 </script>
 
+<script src="/assets/bayar.js" defer></script>
 </body></html>

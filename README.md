@@ -60,5 +60,8 @@ Animasi interaktif cukup diisi `app` tanpa `versions`; halamannya menampilkan to
 
 - `price`: teks harga yang tampil (mis. `Rp 79.000`, atau `Rp 249.000 · Institusi Rp 4,9 jt/tahun`).
 - `priceIdr`: angka harga individu (atau lisensi bila individu gratis), dipakai untuk data terstruktur `offers` di halaman produk.
-- `checkout`: tautan pembayaran (Mayar/Midtrans, harus `https://`). Bila diisi, tombol menjadi **Bayar sekarang** dan WhatsApp jadi tombol kedua; bila kosong, tombol tetap **Beli via WhatsApp**.
+- `checkout`: tautan pembayaran (Mayar/Midtrans, harus `https://`). Bila diisi, tombol menjadi **Bayar sekarang** dan WhatsApp jadi tombol kedua; bila kosong, tombol **Beli sekarang** membuka jendela pembayaran (lihat di bawah).
+- Jendela pembayaran ada di `assets/bayar.js` (dimuat di beranda, halaman produk, dan SIGMA Pro). Alurnya: transfer ke BCA 2710696945 a.n. Mustikasari Damajanti, tulis nomor HP, lalu tombol membuka WhatsApp 0811 810 2019 dengan pesan terisi (produk, nominal, nomor HP) dan pembeli melampirkan bukti transfer.
+  Nominal diambil dari teks `price`: `Rp 199.000 · Institusi Rp 3,5 jt/tahun` menjadi dua pilihan (Individu, Institusi per tahun). Tombol apa pun bisa memakai jendela ini dengan atribut `data-bayar="aplikasi “Nama”" data-harga="Rp 99.000"`; alamat yang diakhiri `#beli` membukanya langsung (dipakai tombol beli di versi demo).
+  Rekening dan nomor WhatsApp ada di `PAY` di awal `assets/bayar.js`. Untuk QRIS, simpan gambar QR di `img/site/qris.webp` lalu isi `PAY.qris`.
 - Daftar harga sumber: Sheet "Usulan Harga Produk KABUZEN".
