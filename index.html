@@ -902,6 +902,7 @@ function renderFilters(){
   if(!cats.includes(curCat)) curCat="Semua";
   $("#filters").innerHTML = cats.map(c=>`<button type="button" aria-pressed="${c===curCat}">${esc(c)}</button>`).join("");
 }
+const bayarAttr=(x,label)=>(x.price||x.priceIdr)?` data-bayar="${esc(label)}" data-harga="${esc(x.price||"")}" data-harga-idr="${esc(x.priceIdr||"")}"`:"";
 function appCard(a){
     const [cls,lbl] = STATUS[a.status]||STATUS.live;
     const ini = (a.name||"?").split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
@@ -919,7 +920,7 @@ function appCard(a){
       <p>${esc(a.desc)}</p>
       <div class="tags">${(a.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
       <div class="app-foot"><a class="det" href="/aplikasi/${esc(appSlug(a))}">Lihat fitur</a>${link}</div>
-      ${a.free?`<div class="app-buy"><span class="price free">Gratis · Lisensi CC BY-NC-SA 4.0</span></div>`:`<div class="app-buy"><span class="price">${a.price?esc(a.price):"Harga via WhatsApp"}</span>${safeUrl(a.checkout)?`<a class="btn btn-bolt" href="${esc(safeUrl(a.checkout))}" target="_blank" rel="noopener">Bayar sekarang</a>`:`<a class="btn btn-bolt" href="${esc(buyHref)}"${wa?' target="_blank" rel="noopener"':""}>Beli via WhatsApp</a>`}</div>`}
+      ${a.free?`<div class="app-buy"><span class="price free">Gratis · Lisensi CC BY-NC-SA 4.0</span></div>`:`<div class="app-buy"><span class="price">${a.price?esc(a.price):"Harga via WhatsApp"}</span>${safeUrl(a.checkout)?`<a class="btn btn-bolt" href="${esc(safeUrl(a.checkout))}" target="_blank" rel="noopener">Bayar sekarang</a>`:`<a class="btn btn-bolt" href="${esc(buyHref)}"${wa?' target="_blank" rel="noopener"':""}${bayarAttr(a,"aplikasi \u201c"+a.name+"\u201d")}>${bayarAttr(a,"")?"Beli sekarang":"Beli via WhatsApp"}</a>`}</div>`}
     </article>`;
 }
 
@@ -941,7 +942,7 @@ function renderAppDetail(a){
       <h1>${esc(a.name)}</h1>
       <p class="lead">${esc(a.desc)}</p>
       <div class="ad-act">${a.free?`<span class="price">Gratis</span>${url?`<a class="btn btn-bolt" href="${esc(url)}" target="_blank" rel="noopener">Buka aplikasi →</a>`:""}`:`<span class="price">${a.price?esc(a.price):"Harga via WhatsApp"}</span>
-        ${safeUrl(a.checkout)?`<a class="btn btn-bolt" href="${esc(safeUrl(a.checkout))}" target="_blank" rel="noopener">Bayar sekarang</a><a class="btn btn-ghost" href="${esc(buy)}"${ext}>Tanya via WhatsApp</a>`:`<a class="btn btn-bolt" href="${esc(buy)}"${ext}>Beli via WhatsApp</a>`}
+        ${safeUrl(a.checkout)?`<a class="btn btn-bolt" href="${esc(safeUrl(a.checkout))}" target="_blank" rel="noopener">Bayar sekarang</a><a class="btn btn-ghost" href="${esc(buy)}"${ext}>Tanya via WhatsApp</a>`:`<a class="btn btn-bolt" href="${esc(buy)}"${ext}${bayarAttr(a,"aplikasi \u201c"+a.name+"\u201d")}>${bayarAttr(a,"")?"Beli sekarang":"Beli via WhatsApp"}</a>${bayarAttr(a,"")?`<a class="btn btn-ghost" href="${esc(buy)}"${ext}>Tanya via WhatsApp</a>`:""}`}
         ${url&&a.status!=="soon"?`<a class="btn btn-ghost" href="${esc(url)}" target="_blank" rel="noopener">Coba demo →</a>`:""}`}</div>
       ${a.free&&a.license?`<p class="lic">${esc(a.license)}</p>`:""}
     </div>${a.shot||a.image?`<div class="ad-shot"><img src="${esc(a.shot||a.image)}" alt="Tampilan ${esc(a.name)}"></div>`:""}</div>
@@ -954,7 +955,7 @@ function renderAppDetail(a){
       </div>
     </div>
     ${steps.length?`<div class="ad-card" style="margin-top:22px"><h2>Cara menggunakan</h2><ol class="steps">${steps.map(s=>`<li><span>${esc(s)}</span></li>`).join("")}</ol></div>`:""}
-    ${a.free?`<div class="ad-band"><p>Ingin aplikasi serupa untuk instansi atau usaha Anda?</p><div class="ad-act" style="margin:0"><a class="btn btn-bolt" href="#kontak">Pesan versi khusus</a></div></div>`:`<div class="ad-band"><p>Ingin aplikasi ini, atau versi khusus untuk usaha Anda?</p><div class="ad-act" style="margin:0"><a class="btn btn-bolt" href="${esc(buy)}"${ext}>Beli via WhatsApp</a><a class="btn btn-ghost" href="#kontak">Pesan versi khusus</a></div></div>`}
+    ${a.free?`<div class="ad-band"><p>Ingin aplikasi serupa untuk instansi atau usaha Anda?</p><div class="ad-act" style="margin:0"><a class="btn btn-bolt" href="#kontak">Pesan versi khusus</a></div></div>`:`<div class="ad-band"><p>Ingin aplikasi ini, atau versi khusus untuk usaha Anda?</p><div class="ad-act" style="margin:0"><a class="btn btn-bolt" href="${esc(buy)}"${ext}${safeUrl(a.checkout)?"":bayarAttr(a,"aplikasi \u201c"+a.name+"\u201d")}>${!safeUrl(a.checkout)&&bayarAttr(a,"")?"Beli sekarang":"Beli via WhatsApp"}</a><a class="btn btn-ghost" href="#kontak">Pesan versi khusus</a></div></div>`}
     ${others.concat(fill).length?`<div class="ad-more"><h2>Aplikasi lainnya</h2><div class="apps">${others.concat(fill).map(appCard).join("")}</div></div>`:""}`;
 }
 function renderApps(){
@@ -1037,7 +1038,7 @@ function renderBooks(){
       <p class="desc">${esc(b.desc)}</p>
       ${b.author?`<div class="by">Oleh ${esc(b.author)}</div>`:""}
       ${b.free?`<div class="price-tag" style="color:var(--ok)">Gratis${b.license?" · "+esc(b.license):""}</div>`:(pdf?"":`<div class="price-tag">${b.price?esc(b.price):"Harga via WhatsApp"}</div>`)}
-      <div class="bk-act">${pdf?`<a class="btn btn-bolt" href="${esc(pdf)}" target="_blank" rel="noopener">Baca PDF</a><a class="btn btn-ghost" href="${esc(pdf)}" download>Unduh</a>`:`${safeUrl(b.checkout)?`<a class="btn btn-bolt" href="${esc(safeUrl(b.checkout))}" target="_blank" rel="noopener">Bayar sekarang</a>`:`<a class="btn btn-bolt" href="${esc(order)}" target="_blank" rel="noopener">Beli via WhatsApp</a>`}${safeUrl(b.sample)?`<a class="btn btn-ghost" href="${esc(safeUrl(b.sample))}" target="_blank" rel="noopener">Baca contoh</a>`:""}`}</div>
+      <div class="bk-act">${pdf?`<a class="btn btn-bolt" href="${esc(pdf)}" target="_blank" rel="noopener">Baca PDF</a><a class="btn btn-ghost" href="${esc(pdf)}" download>Unduh</a>`:`${safeUrl(b.checkout)?`<a class="btn btn-bolt" href="${esc(safeUrl(b.checkout))}" target="_blank" rel="noopener">Bayar sekarang</a>`:`<a class="btn btn-bolt" href="${esc(order)}" target="_blank" rel="noopener"${bayarAttr(b,"buku \u201c"+b.title+"\u201d")}>${bayarAttr(b,"")?"Beli sekarang":"Beli via WhatsApp"}</a>`}${safeUrl(b.sample)?`<a class="btn btn-ghost" href="${esc(safeUrl(b.sample))}" target="_blank" rel="noopener">Baca contoh</a>`:""}`}</div>
     </article>`;
   }).join("") : `<div class="empty">Buku pertama akan segera hadir di sini.</div>`;
   paintCovers($("#books"));
@@ -1130,10 +1131,10 @@ const FIELDS = {
     {k:"tags", l:"Tag", ph:"Chatbot, Web, Android", hint:"Pisahkan dengan koma."},
     {k:"url", l:"Link aplikasi", ph:"https://…", hint:"Link web, Play Store, App Store, atau Google Drive (untuk file APK)."},
     {k:"year", l:"Tahun rilis", type:"number", ph:"2026"},
-    {k:"free", l:"Jenis", type:"select", opts:[["","Dijual (tombol Beli via WhatsApp)"],["1","Gratis (tanpa tombol beli)"]]},
+    {k:"free", l:"Jenis", type:"select", opts:[["","Dijual (tombol Beli sekarang: transfer BCA lalu bukti via WhatsApp)"],["1","Gratis (tanpa tombol beli)"]]},
     {k:"license", l:"Catatan lisensi (untuk aplikasi gratis)", ph:"mis. Materi diadaptasi dari … · CC BY-NC-SA 4.0"},
     {k:"price", l:"Harga", ph:"Rp 150.000", hint:"Kosongkan bila harga diinformasikan lewat WhatsApp. Tampil di kartu dan ikut masuk ke pesan pembelian."},
-    {k:"checkout", l:"Link pembayaran (Mayar/Midtrans)", ph:"https://….myr.id/…", hint:"Isi dengan link checkout produk ini. Bila diisi, tombol berubah menjadi Bayar sekarang; bila kosong, tetap Beli via WhatsApp."},
+    {k:"checkout", l:"Link pembayaran (Mayar/Midtrans)", ph:"https://….myr.id/…", hint:"Isi dengan link checkout produk ini. Bila diisi, tombol berubah menjadi Bayar sekarang; bila kosong, tombol Beli sekarang membuka petunjuk transfer BCA dan kirim bukti via WhatsApp."},
     {k:"audience", l:"Cocok untuk", type:"textarea", ph:"Siapa pengguna yang paling cocok?"},
     {k:"features", l:"Fitur utama", type:"textarea", lines:true, ph:"Satu fitur per baris", hint:"Tampil sebagai daftar di halaman detail aplikasi. Tulis satu fitur per baris."},
     {k:"steps", l:"Cara menggunakan", type:"textarea", lines:true, ph:"Satu langkah per baris", hint:"Tampil sebagai langkah bernomor di halaman detail."},
@@ -1158,10 +1159,10 @@ const FIELDS = {
     {k:"pages", l:"Jumlah halaman", type:"number"},
     {k:"desc", l:"Ringkasan", type:"textarea", ph:"Dua sampai tiga kalimat tentang isi buku."},
     {k:"price", l:"Harga", ph:"Rp 75.000", hint:"Kosongkan bila harga diinformasikan lewat WhatsApp."},
-    {k:"checkout", l:"Link pembayaran (Mayar/Midtrans)", ph:"https://….myr.id/…", hint:"Isi dengan link checkout produk ini. Bila diisi, tombol berubah menjadi Bayar sekarang; bila kosong, tetap Beli via WhatsApp."},
+    {k:"checkout", l:"Link pembayaran (Mayar/Midtrans)", ph:"https://….myr.id/…", hint:"Isi dengan link checkout produk ini. Bila diisi, tombol berubah menjadi Bayar sekarang; bila kosong, tombol Beli sekarang membuka petunjuk transfer BCA dan kirim bukti via WhatsApp."},
     {k:"sample", l:"Link PDF contoh", ph:"https://… atau /buku/contoh/nama-file.pdf", hint:"Beberapa halaman awal bertanda CONTOH. Tampil sebagai tombol Baca contoh."},
     {k:"cover", l:"Sampul buku", type:"image", max:600, hint:"Gambar tegak (potret), misalnya tangkapan halaman pertama PDF."},
-    {k:"pdf", l:"Link PDF", ph:"https://… atau /buku/nama-file.pdf", hint:"Kosongkan bila buku dijual: tombol menjadi Beli via WhatsApp dan file PDF tidak bisa diakses pengunjung. Isi hanya untuk buku gratis. Untuk file PDF baru, unggah ke folder buku di GitHub atau ke Google Drive (akses: siapa saja yang memiliki link), lalu tempel link-nya di sini."}
+    {k:"pdf", l:"Link PDF", ph:"https://… atau /buku/nama-file.pdf", hint:"Kosongkan bila buku dijual: tombol menjadi Beli sekarang dan file PDF tidak bisa diakses pengunjung. Isi hanya untuk buku gratis. Untuk file PDF baru, unggah ke folder buku di GitHub atau ke Google Drive (akses: siapa saja yang memiliki link), lalu tempel link-nya di sini."}
   ],
   gallery: [
     {k:"image", l:"Foto", type:"image", req:true, max:1600},
@@ -1461,5 +1462,6 @@ async function publishSite(){
 })();
 </script>
 
+<script src="/assets/bayar.js" defer></script>
 </body>
 </html>

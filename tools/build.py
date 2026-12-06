@@ -131,6 +131,7 @@ def page(title, desc, canon, image, body, data, ld):
 <main>{body}</main>
 <footer>© {date.today().year} Kabuzen Rumah AI · Batam, Kepulauan Riau · WhatsApp {E(data['config'].get('whatsappLabel', ''))}</footer>
 <script src="/assets/kz.js" defer></script>
+<script src="/assets/bayar.js" defer></script>
 </body></html>"""
 
 
@@ -139,10 +140,17 @@ def wa_link(data, text):
     return f'https://wa.me/{wa}?text=' + urllib.parse.quote(text) if wa else '/#kontak'
 
 
-def buy_btns(x, wa):
+def bayar_attrs(x, label):
+    """Atribut untuk jendela pembayaran di assets/bayar.js (transfer BCA, nomor HP, bukti via WhatsApp)."""
+    return f' data-bayar="{E(label)}" data-harga="{E(x.get("price") or "")}" data-harga-idr="{E(str(x.get("priceIdr") or ""))}"'
+
+
+def buy_btns(x, wa, label=''):
     co = x.get('checkout') or ''
     if co.startswith('https://'):
         return f'<a class="btn btn-bolt" href="{E(co)}" target="_blank" rel="noopener">Bayar sekarang</a><a class="btn btn-ghost" href="{E(wa)}" target="_blank" rel="noopener">Tanya via WhatsApp</a>'
+    if x.get('price') or x.get('priceIdr'):
+        return f'<a class="btn btn-bolt" href="{E(wa)}" target="_blank" rel="noopener"{bayar_attrs(x, label)}>Beli sekarang</a><a class="btn btn-ghost" href="{E(wa)}" target="_blank" rel="noopener">Tanya via WhatsApp</a>'
     return f'<a class="btn btn-bolt" href="{E(wa)}" target="_blank" rel="noopener">Beli via WhatsApp</a>'
 
 
@@ -159,7 +167,7 @@ def app_page(a, data):
         acts = f'<a class="btn btn-bolt" href="{E(url)}">Buka aplikasi →</a>' if url else ''
     else:
         price = f'<div class="price">{E(a.get("price") or "Harga via WhatsApp")}</div>'
-        acts = buy_btns(a, buy) + (f'<a class="btn btn-ghost" href="{E(url)}">Coba demo →</a>' if url and a.get('status') != 'soon' else '')
+        acts = buy_btns(a, buy, f'aplikasi “{a["name"]}”') + (f'<a class="btn btn-ghost" href="{E(url)}">Coba demo →</a>' if url and a.get('status') != 'soon' else '')
     pic = a.get('shot') or a.get('image')
     feats = ''.join(f'<li>{E(f)}</li>' for f in a.get('features', []))
     steps = ''.join(f'<li>{E(f)}</li>' for f in a.get('steps', []))
@@ -192,7 +200,7 @@ def book_page(b, data):
         acts = f'<a class="btn btn-bolt" href="{E(pdf)}" target="_blank" rel="noopener">Baca PDF</a><a class="btn btn-ghost" href="{E(pdf)}" download>Unduh</a>' if pdf else ''
     else:
         price = f'<div class="price">{E(b.get("price") or "Harga via WhatsApp")}</div>'
-        acts = buy_btns(b, order) + (f'<a class="btn btn-ghost" href="{E(sample)}" target="_blank" rel="noopener">Baca contoh</a>' if sample else '')
+        acts = buy_btns(b, order, f'buku “{b["title"]}”') + (f'<a class="btn btn-ghost" href="{E(sample)}" target="_blank" rel="noopener">Baca contoh</a>' if sample else '')
     rel = [x for x in data['books'] if x['id'] != b['id'] and x.get('cat') == b.get('cat')][:4]
     rels = ''.join(f'<a class="bk" href="/buku/{E(x["id"].removeprefix("b-"))}">' + (f'<img src="{E(x["cover"])}" alt="" loading="lazy">' if x.get('cover') else '') + f'<b>{E(x["title"])}</b><span>{E(x.get("kind", ""))}</span></a>' for x in rel)
     trs = b.get('trailers') or []
@@ -205,7 +213,7 @@ def book_page(b, data):
 <h1>{E(b['title'])}</h1>{f'<p class="sub">{E(b["subtitle"])}</p>' if b.get('subtitle') else ''}<p class="lead">{E(b.get('desc', ''))}</p>
 {f'<p style="color:var(--muted);margin:0">Oleh {E(b["author"])}</p>' if b.get('author') else ''}{price}<div class="acts">{acts}</div></div>
 {f'<div class="pic book"><img src="{E(b["cover"])}" alt="Sampul {E(b["title"])}"></div>' if b.get('cover') else ''}</section>
-{trailers}{gallery}<section class="grid2"><div class="card"><h2>Tentang buku ini</h2><p style="margin:0;color:var(--muted)">{E(b.get('desc', ''))}</p>{'<p style="margin:14px 0 0;color:var(--muted)">Baca halaman contohnya dulu, lalu pesan versi lengkap dalam format PDF lewat WhatsApp.</p>' if sample and not pdf else ''}</div>
+{trailers}{gallery}<section class="grid2"><div class="card"><h2>Tentang buku ini</h2><p style="margin:0;color:var(--muted)">{E(b.get('desc', ''))}</p>{'<p style="margin:14px 0 0;color:var(--muted)">Baca halaman contohnya dulu, lalu beli versi lengkap dalam format PDF: transfer, tulis nomor HP, dan kirim bukti lewat WhatsApp.</p>' if sample and not pdf else ''}</div>
 <div class="card"><h2>Info buku</h2><table class="info"><tr><td>Penulis</td><td>{E(b.get('author', ''))}</td></tr><tr><td>Jenis</td><td>{E(b.get('kind', ''))}</td></tr><tr><td>Tahun</td><td>{E(str(b.get('year', '')))}</td></tr><tr><td>Tebal</td><td>{E(str(b.get('pages', '')))} halaman</td></tr><tr><td>Format</td><td>PDF</td></tr></table></div></section>
 {f'<section class="rel"><h2>Buku lain di {E(b.get("cat", ""))}</h2><div class="rels">{rels}</div></section>' if rels else ''}"""
     ld = {'@context': 'https://schema.org', '@type': 'Book', 'name': b['title'], 'description': b.get('desc', ''), 'author': {'@type': 'Person', 'name': b.get('author', '')},
@@ -239,8 +247,7 @@ def anim_page(x, data):
     if app:
         acts += f'<a class="btn btn-ghost" href="{E(app.get("url", ""))}">{"Buka versi interaktif" if vs else "Coba animasi (demo)"} →</a>'
         if not app.get('free'):
-            buy = wa_link(data, f'Halo Kabuzen, saya ingin membeli animasi interaktif “{app["name"]}”. Mohon info harga dan cara pemasangannya.')
-            acts += f'<a class="btn btn-ghost" href="{E(buy)}" target="_blank" rel="noopener">Beli versi lengkap</a>'
+            acts += f'<a class="btn btn-ghost" href="/aplikasi/{E(app["id"].removeprefix("app-"))}#beli">Beli versi lengkap</a>'
     hl = ''.join(f'<li>{E(h)}</li>' for h in x.get('highlights', []))
     def relcard(rid):
         if rid in books:

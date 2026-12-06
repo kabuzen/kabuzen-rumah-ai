@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <!-- KABUZEN-DEMO -->
 <script id="kzd-script">(function(){
-var NAME="Akademi SAR Laut Kepri",WA="https://wa.me/628118102019?text="+encodeURIComponent("Halo Kabuzen, saya sudah mencoba versi demo “"+NAME+"” dan ingin membeli versi lengkapnya. Mohon info harga dan cara pembayarannya.");
+var NAME="Akademi SAR Laut Kepri",WA="/aplikasi/akademi-sar-kepri#beli";
 var css="#kzd-rib{position:fixed;right:-42px;bottom:14px;transform:rotate(-45deg);z-index:2147483600;background:#ffd60a;color:#1d0b78;font:800 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.16em;padding:5px 44px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;opacity:.94}"+
 "#kzd-bar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483601;width:min(560px,calc(100% - 24px));display:flex;gap:10px;align-items:center;background:#1d0b78;color:#fff;border:2px solid #ffd60a;border-radius:14px;padding:10px 12px;font:14px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.4)}"+
 "#kzd-bar b{color:#ffd60a}#kzd-bar span{flex:1}#kzd-bar a,#kzd-mod a{background:#ffd60a;color:#1d0b78;font-weight:800;text-decoration:none;border-radius:999px;padding:8px 12px;white-space:nowrap;font-size:13px}"+
@@ -17,7 +17,7 @@ var css="#kzd-rib{position:fixed;right:-42px;bottom:14px;transform:rotate(-45deg
 function el(t,h){var e=document.createElement(t);if(h)e.innerHTML=h;return e;}
 function modal(what){
   if(document.getElementById("kzd-mod"))return;
-  var m=el("div",'<div role="dialog" aria-modal="true"><h3>Fitur ini ada di versi lengkap</h3><p>'+(what||"Ekspor, unduh, cetak, dan cadangan data")+' tidak tersedia di versi demo <b></b>. Beli versi lengkap untuk memakai semua fitur dan menyimpan data Anda.</p><div class="r"><a target="_blank" rel="noopener">Beli via WhatsApp</a><button type="button">Tutup</button></div></div>');
+  var m=el("div",'<div role="dialog" aria-modal="true"><h3>Fitur ini ada di versi lengkap</h3><p>'+(what||"Ekspor, unduh, cetak, dan cadangan data")+' tidak tersedia di versi demo <b></b>. Beli versi lengkap untuk memakai semua fitur dan menyimpan data Anda.</p><div class="r"><a target="_blank" rel="noopener">Beli sekarang</a><button type="button">Tutup</button></div></div>');
   m.id="kzd-mod";m.querySelector("b").textContent=NAME;m.querySelector("a").href=WA;
   m.onclick=function(e){if(e.target===m||e.target.tagName==="BUTTON")m.remove();};
   (document.body||document.documentElement).appendChild(m);
