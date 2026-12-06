@@ -65,6 +65,9 @@
     "#kzb input:focus{outline:2px solid #FFD233;border-color:transparent}" +
     "#kzb .err{color:#ff9a8a;font-size:13px;min-height:1em;margin-top:6px}" +
     "#kzb .go{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;box-sizing:border-box;margin-top:8px;background:#25D366;color:#06301A;font-family:inherit;font-weight:800;font-size:15px;line-height:1;text-decoration:none;padding:14px 18px;border-radius:999px}" +
+    "#kzb .qi{margin-top:10px;background:#0A0624;border:1px solid rgba(150,140,255,.22);border-radius:12px;padding:12px;text-align:center}" +
+    "#kzb .qi[hidden]{display:none}#kzb .qi canvas{width:168px;height:168px;background:#fff;border-radius:8px;padding:12px;image-rendering:pixelated}" +
+    "#kzb .qi .n{text-align:left}#kzb .qi .cp{margin-top:8px}" +
     "#kzb .ft{color:#A7A3D4;font-size:12.5px;margin:4px 0 0;text-align:center}";
 
   var root, cur = { name: "", opts: [], i: 0 };
@@ -85,7 +88,10 @@
       '<div class="acct"><div><small>Bank ' + PAY.bank + '</small><strong>' + PAY.rek + '</strong><small>a.n. ' + PAY.an + '</small></div><button type="button" class="cp" data-cp="rek">Salin</button></div>' +
       (PAY.qris ? '<div class="qr"><img src="' + PAY.qris + '" alt="Kode QRIS pembayaran"><p class="n">Atau pindai QRIS ini dari aplikasi bank atau dompet digital.</p></div>' : "") +
       '<p class="n">Transfer tepat <b id="kzb-amt2"></b>. <button type="button" class="cp" data-cp="amt" style="padding:3px 9px;font-size:12px">Salin nominal</button></p></li>' +
-      '<li><b>Tulis nomor HP-mu</b><input id="kzb-hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 0812 3456 7890"><div class="err" id="kzb-err" aria-live="polite"></div></li>' +
+      '<li><b>Tulis nomor HP-mu</b><input id="kzb-hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 0812 3456 7890"><div class="err" id="kzb-err" aria-live="polite"></div>' +
+      '<div class="qi" id="kzb-qi" hidden><canvas id="kzb-qc" width="168" height="168" role="img" aria-label="Kode QR keterangan pembayaran"></canvas>' +
+      '<p class="n">Pindai kode QR ini dengan kamera HP untuk membuka WhatsApp ' + PAY.waLabel + ' dengan pesan terisi: produk, harga, rekening ' + PAY.bank + ', dan nomor HP-mu. Simpan sebagai catatan pembayaran.</p>' +
+      '<button type="button" class="cp" id="kzb-dl">Simpan kode QR</button></div></li>' +
       '<li><b>Kirim bukti transfer</b><p class="n" style="margin-top:0">WhatsApp terbuka dengan pesan terisi. Lampirkan tangkapan layar bukti transfer, lalu kirim ke ' + PAY.waLabel + '.</p>' +
       '<a class="go" id="kzb-go" target="_blank" rel="noopener">Kirim bukti via WhatsApp</a></li>' +
       '</ol><p class="ft">Tim KABUZEN memeriksa pembayaran dan mengirim produk lewat WhatsApp.</p></div>';
@@ -93,6 +99,7 @@
     root.addEventListener("click", function (e) { if (e.target === root || e.target.closest(".x")) close(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !root.hidden) close(); });
     el("#kzb-hp").addEventListener("input", function () { el("#kzb-err").textContent = ""; link(); });
+    el("#kzb-dl").addEventListener("click", save);
     el("#kzb-go").addEventListener("click", function (e) {
       if (el("#kzb-hp").value.replace(/\D/g, "").length < 9) {
         e.preventDefault(); el("#kzb-err").textContent = "Tulis nomor HP-mu dulu, supaya kami bisa membalas."; el("#kzb-hp").focus();
@@ -107,12 +114,91 @@
     });
   }
 
+  /* Pesan WhatsApp yang sama dipakai tombol "Kirim bukti" dan kode QR (format sama dengan portal Kota Rezeki). */
+  function prod() {
+    var o = cur.opts[cur.i] || { l: "" }, n = cur.name.replace(/[“”"]/g, "");
+    return n.charAt(0).toUpperCase() + n.slice(1) + (o.l ? " (" + o.l + ")" : "");
+  }
+  function lines() {
+    var o = cur.opts[cur.i] || { n: 0 };
+    return [
+      "Produk: " + prod(),
+      "Harga: " + (o.n ? fmt(o.n) : "sesuai harga tertera"),
+      "Sudah transfer ke: " + PAY.bank + " " + PAY.rek + " a.n. " + PAY.an,
+      "No. HP pembeli: " + el("#kzb-hp").value.trim()
+    ];
+  }
+  function waUrl() {
+    var msg = "Halo KABUZEN, saya ingin membeli:\n" + lines().join("\n") + "\n(Bukti transfer saya lampirkan)";
+    return "https://wa.me/" + PAY.wa + "?text=" + encodeURIComponent(msg);
+  }
   function link() {
-    var o = cur.opts[cur.i] || { l: "", n: 0 };
-    var hp = el("#kzb-hp").value.trim();
-    var msg = "Halo KABUZEN, saya sudah transfer " + (o.n ? fmt(o.n) : "") + " ke " + PAY.bank + " " + PAY.rek + " a.n. " + PAY.an +
-      " untuk membeli " + cur.name + (o.l ? " (" + o.l + ")" : "") + ".\nNomor HP saya: " + (hp || "-") + "\nBukti transfer saya lampirkan.";
-    el("#kzb-go").href = "https://wa.me/" + PAY.wa + "?text=" + encodeURIComponent(msg);
+    el("#kzb-go").href = waUrl();
+    qr();
+  }
+
+  /* ---- kode QR keterangan pembayaran (dibuat di browser dengan assets/qrcode.js, tanpa layanan luar) ---- */
+  var qrLib = null, qrWait = false;
+  function lib(cb) {
+    if (window.qrcode) return cb(window.qrcode);
+    if (qrWait) return;
+    qrWait = true;
+    var sc = document.createElement("script");
+    sc.src = "/assets/qrcode.js";
+    sc.onload = function () { qrWait = false; if (window.qrcode) cb(window.qrcode); };
+    sc.onerror = function () { qrWait = false; };
+    document.head.appendChild(sc);
+  }
+  function matrix() {
+    var q = qrLib(0, "M");
+    q.addData(waUrl(), "Byte");
+    q.make();
+    return q;
+  }
+  function qr() {
+    var box = el("#kzb-qi"), ok = el("#kzb-hp").value.replace(/\D/g, "").length >= 9;
+    if (!ok) { box.hidden = true; return; }
+    lib(function (Q) {
+      Q.stringToBytes = Q.stringToBytesFuncs["UTF-8"];
+      qrLib = Q;
+      var q = matrix(), n = q.getModuleCount(), c = el("#kzb-qc"), s = Math.max(2, Math.floor(168 / n));
+      c.width = c.height = n * s;
+      var g = c.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#0A0624";
+      for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(k * s, r * s, s, s);
+      box.hidden = false;
+    });
+  }
+  function save() {
+    if (!qrLib) return;
+    var q = matrix(), n = q.getModuleCount(), s = 8, pad = 32, W = 720, lh = 30, top = 96, qs = n * s;
+    var c = document.createElement("canvas"), g = c.getContext("2d");
+    var font = "20px system-ui,sans-serif", rows = [];
+    g.font = font;
+    lines().concat(["Hubungi (WhatsApp): " + PAY.waLabel, "Pindai kode QR untuk membuka WhatsApp dengan pesan terisi."]).forEach(function (t) {
+      var words = t.split(" "), line = "";
+      words.forEach(function (w) {
+        var tryL = line ? line + " " + w : w;
+        if (line && g.measureText(tryL).width > W - pad * 2) { rows.push(line); line = "   " + w; } else line = tryL;
+      });
+      rows.push(line);
+    });
+    c.width = W; c.height = top + qs + 40 + rows.length * lh + 36;
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "#130C3E"; g.fillRect(0, 0, W, 72);
+    g.fillStyle = "#FFD233"; g.font = "bold 26px system-ui,sans-serif"; g.textBaseline = "middle";
+    g.fillText("KABUZEN Rumah AI · Pembayaran", pad, 36);
+    var x0 = (W - qs) / 2;
+    g.fillStyle = "#0A0624";
+    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(x0 + k * s, top + r * s, s, s);
+    g.fillStyle = "#1A1640"; g.font = font; g.textBaseline = "top";
+    rows.forEach(function (t, i) { g.fillText(t, pad, top + qs + 40 + i * lh); });
+    var name = "pembayaran-kabuzen-" + cur.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase().slice(0, 40).replace(/^-+|-+$/g, "") + ".png";
+    var go = function (url) {
+      var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    };
+    if (c.toBlob) c.toBlob(function (b) { var u = URL.createObjectURL(b); go(u); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }, "image/png");
+    else go(c.toDataURL("image/png"));
   }
 
   function pick(i) {
