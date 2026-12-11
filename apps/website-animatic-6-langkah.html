@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 Langkah Menguasai AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: percaya diri, hangat, mengajak naik kelas
+   IDEA: sebuah tangga yang didaki dari kabut ke cahaya; tiap bagian = satu teknik animasi
+   PICTURE: kanvas hidup penuh layar di setiap bagian, tidak ada gambar stok
+   COLOUR and TYPE: navy KABUZEN #0b1d3a, emas #d4a937, kuning #ffd34d; Lora judul, Inter isi
+   LAYOUT: pita penuh layar bergantian, bagian lengket untuk adegan yang digerakkan guliran */
+:root{--navy:#0b1d3a;--deep:#06112a;--gold:#d4a937;--yel:#ffd34d;--ink:#f4f1e8;--mut:#b9c2d6;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lora,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(32px,5vw,52px)}
+p{max-width:60ch;margin:0 0 1em;color:var(--mut)}
+a{color:var(--yel)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--deep);background:var(--gold);padding:4px 10px;border-radius:99px;margin-bottom:14px}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);background:linear-gradient(#06112ae6,#06112a00)}
+nav b{font-weight:900;letter-spacing:.02em}nav b span{color:var(--gold)}
+nav .links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+nav .links a{color:var(--ink);text-decoration:none;opacity:.8}
+nav .links a:hover,nav .links a:focus-visible{opacity:1;color:var(--yel)}
+.full{position:relative;min-height:100vh;overflow:hidden}
+.full>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.over{position:relative;z-index:2;padding:clamp(80px,12vh,140px) max(5vw,16px) 48px;pointer-events:none}
+.over a,.over button{pointer-events:auto}
+.tall{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#hero .over{position:absolute;left:0;right:0;bottom:0}
+#hero h1{font-size:clamp(20px,3vw,30px);font-family:Inter;font-weight:600;color:var(--mut)}
+.hint{font-size:14px;color:var(--gold)}
+/* 3 kabut */
+#fogS{height:260vh}#fogS svg{position:absolute;inset:0;width:100%;height:100%}
+#fogS .over{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(#06112a00,#06112ad9 40%)}
+/* 2 fisika */
+#phys{min-height:90vh;background:var(--navy)}
+/* 5 dolly */
+#dolly{height:600vh}
+.cam{position:absolute;inset:0;perspective:700px;perspective-origin:50% 45%}
+.world{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.card{position:absolute;width:min(78vw,460px);transform:translate(-50%,-50%);padding:28px;border-radius:18px;background:linear-gradient(160deg,#13305ee6,#0b1d3af2);border:1px solid #d4a93766;box-shadow:0 30px 80px #000a}
+.card .n{font:900 64px/1 Inter;color:var(--gold)}
+.card h3{font:700 28px/1.1 Lora,serif;margin:.2em 0 .3em}.card p{margin:0}
+#dolly .over{position:absolute;top:0}
+/* 4 portal */
+#portal{height:300vh}
+.win{position:absolute;inset:0;clip-path:inset(var(--i,30%) round var(--r,28px));background:#020814}
+.win canvas{width:100%;height:100%;display:block}
+.ptext{position:absolute;inset:auto 0 0;z-index:3;padding:0 max(5vw,16px) 56px;pointer-events:none}
+/* 7 cerita */
+#story{height:500vh}
+#story svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:max(5vw,16px);top:clamp(80px,14vh,130px);z-index:3;max-width:min(520px,90vw)}
+.cap h2{transition:opacity .3s}
+/* 8 kinetik */
+#kin{background:var(--yel);color:var(--navy);padding:clamp(80px,12vh,120px) max(5vw,16px);overflow:hidden}
+#kin p{color:#33405a}
+.big{display:flex;flex-wrap:wrap;font:900 clamp(64px,17vw,230px)/.9 Inter;letter-spacing:-.03em;margin:.1em 0 .25em;user-select:none;touch-action:pan-y}
+.big span{display:inline-block;transform-origin:50% 100%;will-change:transform}
+/* 10 neon */
+#neon{background:#02060f}
+.buy{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;border-radius:99px;background:var(--gold);color:var(--deep);font-weight:800;text-decoration:none;margin:8px 12px 8px 0}
+.buy:hover,.buy:focus-visible{background:var(--yel);outline:3px solid #fff3;outline-offset:3px}
+.price{font:900 clamp(40px,7vw,72px)/1 Inter;color:var(--yel);margin:.2em 0}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid #ffffff1a;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.legend{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:600px){nav .links{display:none}.card{padding:20px}.card .n{font-size:48px}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigasi utama"><b>KABUZEN <span>Rumah AI</span></b>
+<div class="links"><a href="#fogS">Kabut</a><a href="#phys">Anak tangga</a><a href="#dolly">Perjalanan</a><a href="#story">Cerita</a><a href="#neon">Miliki bukunya</a></div></nav>
+
+<section id="hero" class="full"><canvas id="cHero" aria-hidden="true"></canvas>
+<div class="over"><span class="tag">Teknik 1 · Simulasi partikel</span>
+<h1>Buku dan kelas <i>Menguasai AI</i> oleh Dr. Arif Badrudin</h1>
+<p class="hint">Gerakkan tetikus atau jari di atas tulisan. Ribuan butir akan berputar lalu kembali ke tempatnya.</p></div></section>
+
+<section id="fogS" class="tall"><div class="stick" id="fogStick">
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a6b"/><stop offset=".6" stop-color="#e7b75a"/><stop offset="1" stop-color="#f6dc93"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16305a"/><stop offset="1" stop-color="#0b1d3a"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#sky)"/><circle cx="820" cy="300" r="70" fill="#ffe9a8"/>
+<path d="M0 520 L220 330 L380 450 L560 250 L760 470 L940 300 L1200 500 V800 H0Z" fill="#2b4a7a" opacity=".7"/>
+<path d="M0 600 L180 470 L420 600 L640 400 L900 620 L1200 450 V800 H0Z" fill="url(#mt)"/>
+<g id="steps" fill="#d4a937" stroke="#06112a" stroke-width="3"></g></svg>
+<canvas id="cFog" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+<div class="over"><span class="tag">Teknik 3 · Kabut volumetrik</span><h2>Kabut tersingkap, tangga terlihat</h2>
+<p>Banyak orang berhenti karena AI terasa berkabut. Gulir pelan-pelan: kabut menipis dan enam anak tangga muncul satu per satu.</p></div></div></section>
+
+<section id="phys" class="full"><canvas id="cPhys" aria-label="Enam anak tangga sebagai bola yang jatuh dan bisa didorong"></canvas>
+<div class="over"><span class="tag">Teknik 2 · Simulasi fisika</span><h2>Enam anak tangga, satu tumpukan</h2>
+<p>Bola-bola jatuh dan bertumpuk. Dorong dengan tetikus atau jari: tidak ada yang bisa dilewati, semuanya saling menopang.</p></div></section>
+
+<section id="dolly" class="tall"><div class="stick"><div class="cam"><div class="world" id="world"></div></div>
+<div class="over"><span class="tag">Teknik 5 · Kamera maju sumbu Z</span></div></div></section>
+
+<section id="portal" class="tall"><div class="stick"><div class="win" id="win"><canvas id="cFlow" aria-hidden="true"></canvas></div>
+<div class="ptext"><span class="tag">Teknik 4 dan 9 · Jendela portal + medan aliran generatif</span><h2>Langkah 4: Rancang &amp; Jalankan</h2>
+<p>Satu jendela kecil membesar sampai memenuhi layar. Di dalamnya, ribuan garis mengikuti arus: begitulah alur kerja yang dirancang, rapi dan bergerak sendiri.</p></div></div></section>
+
+<section id="shader" class="full"><canvas id="cGl" aria-label="Tulisan Percayakan yang beriak saat disentuh"></canvas>
+<div class="over"><span class="tag">Teknik 6 · Distorsi shader</span><h2>Langkah 5: Percayakan</h2>
+<p>Sentuh tulisannya: pikselnya beriak seperti air. Mempercayakan tugas ke AI berarti memahami di mana hasilnya bisa melenceng.</p></div></section>
+
+<section id="story" class="tall"><div class="stick">
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect id="sSky" width="1200" height="800" fill="#0b1d3a"/><circle id="sSun" cx="1000" cy="700" r="60" fill="#ffd34d"/>
+<g id="sStairs"></g>
+<g id="walker"><circle cx="0" cy="-74" r="14" fill="#f4f1e8"/><rect x="-11" y="-60" width="22" height="38" rx="8" fill="#d4a937"/><rect id="lg1" x="-9" y="-24" width="7" height="24" rx="3" fill="#f4f1e8"/><rect id="lg2" x="2" y="-24" width="7" height="24" rx="3" fill="#f4f1e8"/></g></svg>
+<div class="cap"><span class="tag">Teknik 7 · Cerita bergambar</span><h2 id="capT">Langkah 1: Tekad</h2><p id="capP"></p></div></div></section>
+
+<section id="kin"><span class="tag" style="background:var(--navy);color:var(--yel)">Teknik 8 · Huruf kinetik elastis</span>
+<div class="big" id="big" aria-label="PIMPIN"></div>
+<h2>Langkah 6: Pimpin</h2><p>Huruf meregang dan memantul mengikuti guliran dan sentuhan Anda. Di anak tangga terakhir, Anda tidak lagi sekadar memakai AI: Anda memimpin tim yang memakainya.</p></section>
+
+<section id="neon" class="full"><canvas id="cNeon" aria-hidden="true"></canvas>
+<div class="over"><span class="tag">Teknik 10 · Jejak cahaya neon</span><h2>Siap naik tangga pertama?</h2>
+<p>Buku <b>6 Langkah Menguasai AI</b>: enam anak tangga, 32 JP, dari tekad sampai memimpin.</p>
+<div class="price">Rp94.000</div>
+<a class="buy" href="https://wa.me/628118102019?text=Saya%20ingin%20memesan%20buku%206%20Langkah%20Menguasai%20AI">Pesan lewat WhatsApp</a>
+<a class="buy" style="background:transparent;color:var(--yel);border:2px solid var(--gold)" href="/buku/6-langkah-menguasai-ai">Lihat halaman buku</a>
+<p class="legend">WhatsApp 0811 810 2019 · YouTube @MasterKabuzen</p></div></section>
+
+<footer><span>© KABUZEN · Dr. Arif Badrudin</span><span>Contoh website animatic: 10 teknik animasi web, semua dari kode, tanpa aset luar.</span></footer>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=Math.min(devicePixelRatio||1,2);
+const $=id=>document.getElementById(id);
+const STEPS=[['Tekad','Memutuskan mulai, dengan alasan yang jelas dan waktu belajar yang dijadwalkan.'],['Kenali','Memahami apa itu AI, apa yang bisa dan tidak bisa dilakukannya.'],['Bekali','Membekali diri dengan alat, prompt, dan kebiasaan memeriksa hasil.'],['Rancang & Jalankan','Merancang alur kerja nyata dan menjalankannya di pekerjaan sehari-hari.'],['Percayakan','Menyerahkan tugas berulang ke AI, dengan batas dan pemeriksaan.'],['Pimpin','Memimpin tim dan lembaga memakai AI secara bertanggung jawab.']];
+// helper kanvas
+function fit(c){const r=c.getBoundingClientRect();const w=Math.max(1,r.width),h=Math.max(1,r.height);if(c.width!==Math.round(w*DPR)||c.height!==Math.round(h*DPR)){c.width=Math.round(w*DPR);c.height=Math.round(h*DPR);return true}return false}
+function prog(el){const r=el.getBoundingClientRect();const span=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/(span||1)))}
+const vis=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id)),{rootMargin:'100px'});
+['hero','fogS','phys','dolly','portal','shader','story','kin','neon'].forEach(i=>io.observe($(i)));
+// pointer bersama per kanvas
+function ptr(el){const p={x:-9999,y:-9999,on:false};const mv=e=>{const r=el.getBoundingClientRect();p.x=(e.clientX-r.left)*DPR;p.y=(e.clientY-r.top)*DPR;p.on=true};el.addEventListener('pointermove',mv);el.addEventListener('pointerdown',mv);el.addEventListener('pointerleave',()=>{p.on=false;p.x=p.y=-9999});return p}
+
+/* 1 partikel */
+const cH=$('cHero'),xH=cH.getContext('2d'),pH=ptr($('hero'));let parts=[];
+function buildHero(){fit(cH);const W=cH.width,H=cH.height,o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');
+let fs=Math.min(W*0.16,H*0.3);g.fillStyle='#fff';g.textAlign='center';g.font=`900 ${fs}px Inter,sans-serif`;fs*=Math.min(1,W*.9/g.measureText('6 LANGKAH').width);g.font=`900 ${fs}px Inter,sans-serif`;g.fillText('6 LANGKAH',W/2,H*0.36);g.font=`700 ${fs*0.42}px Lora,serif`;g.fillText('Menguasai AI',W/2,H*0.36+fs*0.62);
+const d=g.getImageData(0,0,W,H).data,st=Math.max(3,Math.round(W/260));const old=parts;parts=[];
+for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st)if(d[(y*W+x)*4+3]>128){const q=old[parts.length]||{x:Math.random()*W,y:Math.random()*H,vx:0,vy:0};parts.push({x:q.x,y:q.y,vx:q.vx,vy:q.vy,tx:x,ty:y,c:Math.random()<.18?'#ffd34d':(Math.random()<.5?'#d4a937':'#f4f1e8')})}}
+function drawHero(){if(fit(cH))buildHero();const W=cH.width,H=cH.height;xH.fillStyle='rgba(6,17,42,.35)';xH.fillRect(0,0,W,H);const R=90*DPR;
+for(const p of parts){let ax=(p.tx-p.x)*.02,ay=(p.ty-p.y)*.02;const dx=p.x-pH.x,dy=p.y-pH.y,d2=dx*dx+dy*dy;if(d2<R*R){const d=Math.sqrt(d2)||1,f=(1-d/R)*3;ax+=dx/d*f-dy/d*f*1.6;ay+=dy/d*f+dx/d*f*1.6}
+p.vx=(p.vx+ax)*.86;p.vy=(p.vy+ay)*.86;p.x+=p.vx;p.y+=p.vy;xH.fillStyle=p.c;xH.fillRect(p.x,p.y,2*DPR,2*DPR)}}
+
+/* 3 kabut */
+const gS=$('steps');gS.innerHTML=STEPS.map((s,i)=>`<rect x="${330+i*95}" y="${640-i*48}" width="95" height="${160+i*48}" opacity="0"/>`).join('');
+const cF=$('cFog'),xF=cF.getContext('2d');const fogs=Array.from({length:26},()=>({x:Math.random(),y:.2+Math.random()*.8,r:.18+Math.random()*.25,v:(Math.random()-.5)*.0006}));
+function drawFog(t){fit(cF);const W=cF.width,H=cF.height,pr=prog($('fogS'));xF.clearRect(0,0,W,H);const a=Math.max(0,1-pr*1.35);
+[...gS.children].forEach((r,i)=>r.setAttribute('opacity',Math.min(1,Math.max(0,(pr-.15-i*.09)*6))));
+for(const f of fogs){f.x+=f.v;if(f.x<-.3)f.x=1.3;if(f.x>1.3)f.x=-.3;const x=(f.x+(f.y-.5)*pr*.6*(f.x<.5?-1:1))*W,y=f.y*H,r=f.r*Math.max(W,H);
+const g=xF.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(230,236,245,${.55*a})`);g.addColorStop(1,'rgba(230,236,245,0)');xF.fillStyle=g;xF.fillRect(0,0,W,H)}}
+
+/* 2 fisika */
+const cP=$('cPhys'),xP=cP.getContext('2d'),pP=ptr(cP);let balls=[],started=false;
+function initPhys(){fit(cP);const W=cP.width,u=Math.min(W,cP.height)/14;balls=[];
+STEPS.forEach((s,i)=>balls.push({x:W*(.3+.08*i),y:-u*(2+i*2.2),r:u*1.55,vx:(Math.random()-.5)*4,vy:0,t:s[0].split(' ')[0],n:i+1,c:'#d4a937'}));
+for(let i=0;i<22;i++)balls.push({x:Math.random()*W,y:-u*(14+Math.random()*12),r:u*(.4+Math.random()*.5),vx:0,vy:0,c:Math.random()<.5?'#ffd34d':'#2c5aa0'})}
+function drawPhys(){if(fit(cP)||!started){started=true;initPhys()}const W=cP.width,H=cP.height;xP.clearRect(0,0,W,H);
+for(let k=0;k<2;k++){for(const b of balls){b.vy+=.35*DPR;b.x+=b.vx;b.y+=b.vy;b.vx*=.995;
+if(b.y+b.r>H){b.y=H-b.r;b.vy*=-.35;b.vx*=.9}if(b.x-b.r<0){b.x=b.r;b.vx*=-.5}if(b.x+b.r>W){b.x=W-b.r;b.vx*=-.5}
+if(pP.on){const dx=b.x-pP.x,dy=b.y-pP.y,d=Math.hypot(dx,dy),m=b.r+40*DPR;if(d<m&&d>0){const o=(m-d);b.x+=dx/d*o*.5;b.y+=dy/d*o*.5;b.vx+=dx/d*2;b.vy+=dy/d*2}}}
+for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],b=balls[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=a.r+b.r;
+if(d<m&&d>0){const nx=dx/d,ny=dy/d,o=(m-d)/2,ma=a.r*a.r,mb=b.r*b.r;a.x-=nx*o*mb/(ma+mb)*2;a.y-=ny*o*mb/(ma+mb)*2;b.x+=nx*o*ma/(ma+mb)*2;b.y+=ny*o*ma/(ma+mb)*2;
+const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){const jv=-1.3*rv/(1/ma+1/mb);a.vx-=jv*nx/ma;a.vy-=jv*ny/ma;b.vx+=jv*nx/mb;b.vy+=jv*ny/mb}}}}
+for(const b of balls){xP.beginPath();xP.arc(b.x,b.y,b.r,0,7);xP.fillStyle=b.c;xP.fill();if(b.t){xP.fillStyle='#06112a';xP.textAlign='center';xP.font=`900 ${b.r*.55}px Inter`;xP.fillText(b.n,b.x,b.y-b.r*.05);xP.font=`700 ${b.r*.28}px Inter`;xP.fillText(b.t,b.x,b.y+b.r*.38)}}}
+
+/* 5 dolly */
+const world=$('world'),GAP=1100;world.innerHTML=STEPS.map((s,i)=>`<div class="card" style="transform:translate(-50%,-50%) translate3d(${(i%2?1:-1)*Math.min(innerWidth*.12,140)}px,0,${-i*GAP}px)"><div class="n">${i+1}</div><h3>${s[0].replace('&','&amp;')}</h3><p>${s[1]}</p></div>`).join('');
+function drawDolly(){const z=prog($('dolly'))*(STEPS.length-1)*GAP+300;world.style.transform=`translateZ(${z}px)`;[...world.children].forEach((c,i)=>{const d=z-i*GAP;c.style.opacity=d>650?0:Math.max(0,Math.min(1,1-(-d-300)/2600))})}
+
+/* 4 portal + 9 medan aliran */
+const cW=$('cFlow'),xW=cW.getContext('2d');let flow=[];
+function drawFlow(t){const pr=prog($('portal'));const win=$('win');win.style.setProperty('--i',`${Math.max(0,30-pr*55)}% ${Math.max(0,22-pr*40)}%`);win.style.setProperty('--r',`${Math.max(0,28-pr*50)}px`);
+if(fit(cW)){flow=[];xW.fillStyle='#020814';xW.fillRect(0,0,cW.width,cW.height)}const W=cW.width,H=cW.height;if(!flow.length)for(let i=0;i<900;i++)flow.push({x:Math.random()*W,y:Math.random()*H,l:Math.random()*200});
+xW.fillStyle='rgba(2,8,20,.06)';xW.fillRect(0,0,W,H);xW.lineWidth=1.2*DPR;
+for(const p of flow){const s=.0022/DPR,a=(Math.sin(p.x*s+t*.0003)+Math.cos(p.y*s*1.3-t*.0002)+Math.sin((p.x+p.y)*s*.7))*Math.PI*.9;
+const nx=p.x+Math.cos(a)*1.6*DPR,ny=p.y+Math.sin(a)*1.6*DPR;xW.strokeStyle=p.l%60<8?'#ffd34d':'rgba(212,169,55,.55)';xW.beginPath();xW.moveTo(p.x,p.y);xW.lineTo(nx,ny);xW.stroke();p.x=nx;p.y=ny;
+if(--p.l<0||p.x<0||p.x>W||p.y<0||p.y>H){p.x=Math.random()*W;p.y=Math.random()*H;p.l=100+Math.random()*200}}}
+
+/* 6 shader */
+const cG=$('cGl'),pG=ptr(cG);let gl=cG.getContext('webgl'),glp,tex,src=document.createElement('canvas'),ripples=[];
+function paintSrc(){src.width=cG.width;src.height=cG.height;const g=src.getContext('2d'),W=src.width,H=src.height;const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#0b1d3a');gr.addColorStop(1,'#1d3f78');g.fillStyle=gr;g.fillRect(0,0,W,H);
+g.strokeStyle='rgba(212,169,55,.25)';g.lineWidth=DPR;for(let x=0;x<W;x+=40*DPR){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=40*DPR){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+g.fillStyle='#ffd34d';g.textAlign='center';g.textBaseline='middle';let f=Math.min(W*.14,H*.22);g.font=`900 ${f}px Inter,sans-serif`;f*=Math.min(1,W*.9/g.measureText('PERCAYAKAN').width);g.font=`900 ${f}px Inter,sans-serif`;g.fillText('PERCAYAKAN',W/2,H*.6)}
+if(gl){const vs='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
+const fs='precision mediump float;varying vec2 v;uniform sampler2D s;uniform vec2 m;uniform float t,a,k;void main(){vec2 d=v-m;d.x*=a;float r=length(d);float w=sin(r*60.-t*6.)*exp(-r*7.)*.035*k;vec2 o=v+normalize(d+1e-4)*w*vec2(1./a,1.)+vec2(sin(v.y*14.+t)*.003,cos(v.x*12.+t*.8)*.003);vec4 c;c.r=texture2D(s,o+w*.3).r;c.g=texture2D(s,o).g;c.b=texture2D(s,o-w*.3).b;c.a=1.;gl_FragColor=c;}';
+const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o};glp=gl.createProgram();gl.attachShader(glp,sh(gl.VERTEX_SHADER,vs));gl.attachShader(glp,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(glp);gl.useProgram(glp);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(glp,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)}
+let gk=0,gm=[.5,.4];
+function drawGl(t){const rs=fit(cG);if(!gl){if(rs){paintSrc();cG.getContext('2d').drawImage(src,0,0)}return}
+if(rs||!src.width){paintSrc();gl.viewport(0,0,cG.width,cG.height);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)}
+if(pG.on){gm=[pG.x/cG.width,pG.y/cG.height];gk=Math.min(1,gk+.08)}else gk*=.97;const k=Math.max(gk,.25);
+gl.uniform2f(gl.getUniformLocation(glp,'m'),gm[0],gm[1]);gl.uniform1f(gl.getUniformLocation(glp,'t'),t/1000);gl.uniform1f(gl.getUniformLocation(glp,'a'),cG.width/cG.height);gl.uniform1f(gl.getUniformLocation(glp,'k'),k);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+
+/* 7 cerita */
+$('sStairs').innerHTML=STEPS.map((s,i)=>`<rect x="${170+i*150}" y="${700-i*80}" width="150" height="${100+i*80}" fill="${i%2?'#13305e':'#1d4580'}"/><text x="${245+i*150}" y="${735-i*80}" fill="#d4a937" font-family="Inter" font-weight="800" font-size="22" text-anchor="middle">${i+1}</text>`).join('');
+let lastCap=-1;const mix=(a,b,f)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i+1,2),16)*(1-f)+parseInt(b.substr(i+1,2),16)*f).toString(16).padStart(2,'0')).join('');
+function drawStory(){const pr=prog($('story')),f=pr*5,i=Math.min(5,Math.floor(f+.5)),fr=f-Math.floor(f);
+const x=245+f*150;const sv=$('story').querySelector('svg'),asp=sv.clientWidth/sv.clientHeight;if(asp<1.2){const vw=800*asp;sv.setAttribute('viewBox',`${Math.max(0,Math.min(1200-vw,x-vw*.45)).toFixed(0)} 0 1200 800`);sv.setAttribute('preserveAspectRatio','xMinYMid slice')}else{sv.setAttribute('viewBox','0 0 1200 800');sv.setAttribute('preserveAspectRatio','xMidYMid slice')}const y=700-Math.floor(f)*80-(fr>.6?(fr-.6)/.4*80:0);$('walker').setAttribute('transform',`translate(${x} ${y})`);
+const sw=Math.sin(fr*Math.PI*6)*6;$('lg1').setAttribute('transform',`rotate(${sw} -5 -24)`);$('lg2').setAttribute('transform',`rotate(${-sw} 5 -24)`);
+$('sSky').setAttribute('fill',mix('#0b1d3a','#f2c766',pr));$('sSun').setAttribute('cy',700-pr*560);
+if(i!==lastCap){lastCap=i;$('capT').textContent=`Langkah ${i+1}: ${STEPS[i][0]}`;$('capP').textContent=STEPS[i][1]}}
+
+/* 8 kinetik */
+const big=$('big');big.innerHTML=[...'PIMPIN'].map(c=>`<span>${c}</span>`).join('');const L=[...big.children].map(e=>({e,s:1,v:0,k:0,kv:0}));let lastY=scrollY,sv=0,kp={x:-1e4,y:-1e4};
+big.addEventListener('pointermove',e=>{kp={x:e.clientX,y:e.clientY}});big.addEventListener('pointerleave',()=>kp={x:-1e4,y:-1e4});
+function drawKin(){const dy=scrollY-lastY;lastY=scrollY;sv+=(Math.max(-40,Math.min(40,dy))-sv)*.2;
+L.forEach((l,i)=>{const r=l.e.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-kp.x,r.top+r.height/2-kp.y),tg=1+Math.max(0,1-d/220)*.45;
+l.v=(l.v+(tg-l.s)*.18)*.78;l.s+=l.v;const tk=sv*.6*(i%2?1:-1);l.kv=(l.kv+(tk-l.k)*.15)*.8;l.k+=l.kv;l.e.style.transform=`skewX(${(l.k*.5).toFixed(2)}deg) scale(${(2-l.s).toFixed(3)},${l.s.toFixed(3)})`})}
+
+/* 10 neon */
+const cN=$('cNeon'),xN=cN.getContext('2d'),pN=ptr($('neon'));const trails=[0,1,2,3,4].map(i=>({pts:[],h:[45,200,48,190,52][i],ph:i*1.3}));
+function drawNeon(t){fit(cN);const W=cN.width,H=cN.height;xN.globalCompositeOperation='source-over';xN.fillStyle='rgba(2,6,15,.18)';xN.fillRect(0,0,W,H);xN.globalCompositeOperation='lighter';
+trails.forEach((tr,i)=>{const s=t*.0005;let x=W*(.5+.42*Math.sin(s*(1+i*.17)+tr.ph)),y=H*(.5+.38*Math.sin(s*(1.6+i*.11)+tr.ph*2));
+if(pN.on&&i===0){x=pN.x;y=pN.y}tr.pts.push([x,y]);if(tr.pts.length>40)tr.pts.shift();
+xN.lineCap='round';for(const [w,a] of [[20,.08],[8,.25],[3,1]]){xN.beginPath();tr.pts.forEach((p,j)=>j?xN.lineTo(p[0],p[1]):xN.moveTo(p[0],p[1]));xN.strokeStyle=`hsla(${tr.h},100%,${a===1?80:60}%,${a})`;xN.lineWidth=w*DPR;xN.stroke()}})}
+
+/* satu loop untuk semua */
+const T=[['hero',drawHero],['fogS',drawFog],['phys',drawPhys],['dolly',drawDolly],['portal',drawFlow],['shader',drawGl],['story',drawStory],['kin',drawKin],['neon',drawNeon]];
+let t0=0;function loop(now){const t=RM?t0:now;for(const [id,f] of T)if(vis.has(id))try{f(t)}catch(e){console.error(id,e)}requestAnimationFrame(loop)}
+document.fonts.ready.then(()=>{buildHero();requestAnimationFrame(loop)});
+addEventListener('resize',()=>{started=false});
+}
+</script>
+</body>
+</html>
