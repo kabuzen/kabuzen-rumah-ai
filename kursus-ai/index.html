@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kursus AI KABUZEN: Dari Prompt ke Produk</title>
+<meta name="claude:search" content="Website kursus sinematik berbahasa Indonesia untuk kursus membuat webapp dan produk digital dengan AI bagi pemula. Saat digulir, seseorang di depan laptop mengetik prompt dan kata-katanya berubah menjadi partikel cahaya lalu menjadi video aplikasi yang bergerak. Berisi lima langkah dari ide ke tautan live, enam modul, galeri hasil dengan kuis yang bisa dicoba, profil penyusun, paket kelas, dan pendaftaran lewat WhatsApp. Gaya gelap indigo dan kuning seperti cuplikan film.">
+<link rel="icon" href="/kursus-ai/assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07031f;--deep:#0a0533;--ind:#1d0b78;--ind2:#3b2bc4;--gold:#ffd60a;--ink:#f3f1ff;--mute:#b9b3e6;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,50px)}
+h3{font-size:20px}
+p{margin:0 0 1em}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;font:700 16px Inter,sans-serif}
+.btn.solid{background:var(--gold);color:#140a4d}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+header.solid{background:rgba(7,3,31,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:64px}
+.brand{font:800 17px Sora,sans-serif;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--gold)}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:10px 12px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;border-radius:8px}
+nav a:hover{color:#fff}
+.logo{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:#1d0b78}
+.bar .btn{min-height:42px;padding:0 16px;font-size:15px;white-space:nowrap}
+@media(max-width:420px){.brand{font-size:15px}.bar{gap:10px}.bar .btn{padding:0 12px}}
+@media(max-width:900px){nav{display:none}.bar .btn{margin-left:auto}}
+
+/* film */
+#film{position:relative;height:640vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 55% 30%,#1d0b78 0%,#0d0640 45%,#05021a 100%)}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+.pbar{position:absolute;right:clamp(16px,5vw,70px);bottom:clamp(110px,18svh,170px);width:min(460px,90vw);z-index:4;border-radius:16px;background:#0d0840d9;border:1px solid #ffd60a55;backdrop-filter:blur(8px);box-shadow:0 20px 60px #000a,0 0 40px #ffd60a22;font-size:15px;overflow:hidden}
+.pbar .top{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #ffffff14;color:#cfc8ff;font-weight:600;font-size:13px}
+.pbar .dot{width:9px;height:9px;border-radius:50%;background:#ffffff33}
+.pbar .top span:last-child{margin-left:auto;color:var(--gold);font-weight:700}
+.pbar .msg{padding:12px 14px;line-height:1.5;color:#fff;min-height:3.2em}
+.msg .u1{color:#b8adff}.msg .u2{color:#7fe3ff}.msg .u3{color:#9dffb5}.msg .u4{color:#ffd60a}.msg .u5{color:#ffb38a}.msg .u6{color:#ff9fd0}
+.reply{margin:0 14px 12px;background:#ffffff10;border-radius:10px;padding:8px 12px;color:#ddd8ff;opacity:0;font-size:14px}
+.reply i{display:block;height:4px;border-radius:4px;background:#ffffff1a;margin-top:6px;overflow:hidden}
+.reply i b{display:block;height:100%;width:0;background:var(--gold)}
+.caret{display:inline-block;width:.5em;height:1.1em;vertical-align:-.2em;background:var(--gold);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.load{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:9;background:#ffffff14;transition:opacity .6s}.load i{display:block;height:100%;width:0;background:#ffffff88}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.prod{position:absolute;left:0;top:0;opacity:0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 2px var(--gold),0 30px 120px rgba(255,214,10,.25),0 0 200px rgba(110,90,255,.4);will-change:transform,opacity}
+.prod video{width:100%;height:100%;object-fit:cover}
+.prod .url{position:absolute;left:12px;top:10px;display:flex;align-items:center;gap:8px;background:#000a;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.prod .url i{width:8px;height:8px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 10px #ff3b5c}
+.ch{position:absolute;left:clamp(16px,6vw,80px);bottom:clamp(90px,15svh,150px);max-width:min(520px,88vw);opacity:0;z-index:5}
+.ch small{display:block;color:var(--gold);font-weight:700;margin-bottom:10px}
+.ch h1,.ch h2{font-size:clamp(30px,4.2vw,52px);text-shadow:0 4px 30px #000}
+.ch p{color:#ddd8ff;font-size:clamp(16px,1.5vw,19px);text-shadow:0 2px 14px #000}
+.ch.end{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);text-align:center;max-width:860px;width:92vw}
+.ch.end .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.lb{position:absolute;left:0;right:0;height:0;background:#000;z-index:8}
+.lb.t{top:0}.lb.b{bottom:0}
+.vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 180px 40px #000c;z-index:6}
+.grain{position:absolute;inset:-50%;pointer-events:none;z-index:7;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.prog{position:absolute;left:0;top:0;height:3px;background:var(--gold);z-index:9;width:0}
+.hint{position:absolute;left:50%;bottom:calc(6svh + 22px);transform:translateX(-50%);z-index:9;color:#ddd8ff;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hint::after{content:"";width:2px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drop 1.6s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:700px){
+ .pbar{left:16px;right:16px;width:auto;top:76px;bottom:auto;font-size:14px}
+ .ch{left:16px;right:16px;bottom:calc(6svh + 16px);padding:18px;border-radius:14px;background:linear-gradient(transparent,#05021ae6 30%)}
+ .ch.end{background:none}
+ .hint{display:none}
+}
+
+/* sections */
+section.band{padding:clamp(72px,11vw,140px) 0;position:relative}
+.kicker{color:var(--gold);font-weight:700;margin-bottom:12px;display:block}
+.journey{background:linear-gradient(#07031f,#0d0640)}
+.steps{position:relative;margin-top:48px;display:grid;gap:18px;padding-left:44px}
+.steps::before,.steps .fill{content:"";position:absolute;left:15px;top:0;bottom:0;width:3px;border-radius:3px;background:#ffffff1a}
+.steps .fill{background:linear-gradient(var(--gold),#ffb800);bottom:auto;height:0;box-shadow:0 0 18px var(--gold)}
+.step{position:relative;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:start;padding:26px 28px;border-radius:18px;background:#ffffff08;border:1px solid var(--line);transition:background .5s,border-color .5s,transform .5s;opacity:.55}
+.step::before{content:"";position:absolute;left:-37px;top:32px;width:17px;height:17px;border-radius:50%;background:#1d0b78;border:3px solid #ffffff44;transition:.5s}
+.step.on{opacity:1;background:linear-gradient(110deg,#1d0b78,#120858);border-color:#ffd60a66;transform:translateX(6px)}
+.step.on::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px #ffd60a33,0 0 24px var(--gold)}
+.step h3{font-size:clamp(24px,2.6vw,32px);margin:0}
+.step.on h3{color:var(--gold)}
+.step .tag{color:var(--mute);font-weight:600;font-size:14px;margin-top:6px}
+.step p{margin:0;color:#ddd8ff}
+.step ul{margin:.6em 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.step li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ffffff12;color:#e8e4ff}
+@media(max-width:700px){.step{grid-template-columns:1fr;gap:8px;padding:20px}.steps{padding-left:36px}.steps::before,.steps .fill{left:10px}.step::before{left:-34px}}
+
+.mods{background:#0d0640;perspective:1400px}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+@media(max-width:980px){.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid6{grid-template-columns:1fr}}
+.card{position:relative;border-radius:20px;background:linear-gradient(160deg,#21128a,#120858 70%);border:1px solid var(--line);padding:16px;transform-style:preserve-3d;animation:float 7s ease-in-out infinite;transition:box-shadow .4s}
+.card:nth-child(2n){animation-delay:-2.3s}.card:nth-child(3n){animation-delay:-4.6s}
+@keyframes float{50%{transform:translateY(-10px) rotateX(2deg) rotateY(-3deg)}}
+.card:hover{box-shadow:0 20px 60px #0009,0 0 0 1px #ffd60a88}
+.thumb{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0a0533;position:relative}
+.thumb video,.thumb svg{width:100%;height:100%;object-fit:cover}
+.card .n{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 6px;font-weight:700;font-size:14px;color:var(--mute)}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#ffffff14}
+.pill.live{background:var(--gold);color:#140a4d}
+.card h3{margin:0 4px 8px;font-size:20px}
+.card p{margin:0 4px 14px;color:#cfc9f5;font-size:15px}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px 4px}
+.card .btn{min-height:44px;font-size:14px;padding:0 16px}
+
+.wall{background:radial-gradient(80% 60% at 50% 40%,#1d0b78,#07031f 75%)}
+.monitors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:44px;align-items:center}
+.mon{border-radius:14px;background:#05021a;padding:10px;border:1px solid #ffffff22;box-shadow:0 30px 80px #000a}
+.mon .scrn{border-radius:8px;overflow:hidden;background:#0a0533;aspect-ratio:16/10;position:relative}
+.mon .scrn img,.mon .scrn video{width:100%;height:100%;object-fit:cover}
+.mon figcaption{font-size:14px;color:var(--mute);padding:10px 4px 2px;font-weight:600}
+.col{display:grid;gap:18px}
+.main .scrn{aspect-ratio:auto;background:#fff;color:#1d0b78;padding:clamp(16px,2.4vw,28px)}
+.empty .scrn{display:grid;place-items:center;border:2px dashed #ffffff2e;background:transparent;color:var(--mute);font-weight:600;text-align:center;padding:16px}
+.quiz h4{font:800 20px Sora,sans-serif;margin:0 0 2px;color:#1d0b78}
+.quiz .meta{font-size:13px;color:#6b63a8;margin-bottom:12px;display:flex;justify-content:space-between}
+.quiz .q{font-weight:700;font-size:18px;margin-bottom:12px;color:#1a1240}
+.quiz button.opt{display:block;width:100%;text-align:left;min-height:46px;margin-bottom:8px;padding:10px 14px;border-radius:10px;border:2px solid #e3dffb;background:#f6f4ff;font:600 16px Inter,sans-serif;color:#1a1240;cursor:pointer}
+.quiz button.opt.ok{border-color:#16a34a;background:#e7f8ee}
+.quiz button.opt.no{border-color:#e11d48;background:#fdecef}
+.quiz .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-weight:600;font-size:15px;color:#4a4380}
+.quiz .next{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#1d0b78;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+.note{font-size:14px;color:var(--mute);margin-top:20px}
+@media(max-width:900px){.monitors{grid-template-columns:1fr}.main{order:-1}}
+
+.author{background:#07031f}
+.au{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:24px;position:relative;overflow:hidden;background:radial-gradient(70% 55% at 60% 35%,#ffd60a40,transparent 60%),radial-gradient(90% 80% at 40% 70%,#3b2bc4,#0a0533 75%);display:grid;place-items:center;border:1px solid var(--line)}
+.portrait .mono{width:56%;aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;font:800 clamp(48px,7vw,92px) Sora,sans-serif;color:var(--gold);background:#1d0b78cc;box-shadow:0 0 80px #ffd60a44}
+.portrait .ray{position:absolute;inset:-20%;background:conic-gradient(from 200deg at 70% 10%,transparent,#ffd60a22 8%,transparent 16%);animation:ray 9s ease-in-out infinite alternate}
+@keyframes ray{to{transform:rotate(12deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;padding:0;list-style:none}
+.chips li{padding:8px 14px;border-radius:999px;border:1px solid #ffd60a55;color:#fff4bf;font-weight:600;font-size:14px}
+@media(max-width:800px){.au{grid-template-columns:1fr}.portrait{max-width:360px;aspect-ratio:1}}
+
+.price{background:linear-gradient(#07031f,#120858)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px;align-items:stretch}
+@media(max-width:1060px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.plans{grid-template-columns:1fr}}
+.plan{display:flex;flex-direction:column;border-radius:20px;padding:26px 22px;background:#ffffff0a;border:1px solid var(--line)}
+.plan.hot{background:linear-gradient(170deg,#2a17a8,#1d0b78);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 30px 80px #ffd60a22}
+.plan .who{color:var(--mute);font-size:14px;font-weight:600;min-height:2.6em}
+.plan .amt{font:800 clamp(28px,2.8vw,36px) Sora,sans-serif;margin:14px 0 2px;color:#fff}
+.plan .amt.tbd{color:var(--gold);font-size:22px}
+.plan .per{font-size:14px;color:var(--mute);margin-bottom:16px}
+.plan ul{padding:0;margin:0 0 22px;list-style:none;display:grid;gap:9px;flex:1}
+.plan li{padding-left:24px;position:relative;font-size:15px;color:#e6e2ff}
+.plan li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+.plan .btn{justify-content:center}
+
+.join{background:#120858}
+.jg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.jg{grid-template-columns:1fr}}
+form{display:grid;gap:14px;padding:26px;border-radius:20px;background:#0a0533;border:1px solid var(--line)}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select{min-height:48px;border-radius:12px;border:1.5px solid #ffffff2e;background:#140b4c;color:#fff;font:16px Inter,sans-serif;padding:0 14px}
+.wa{position:relative}
+.wa.pulse::before{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid var(--gold);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.12)}}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
+details p{margin:10px 0 0;color:#d6d0fb}
+footer{padding:40px 0 60px;background:#05021a;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+dialog{border:0;padding:0;background:#000;border-radius:14px;width:min(960px,94vw);color:#fff}
+dialog::backdrop{background:#05021ae6}
+dialog .x{position:absolute;right:8px;top:8px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font:700 22px Inter;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap bar">
+ <a class="brand" href="#film">Kursus AI <b>KABUZEN</b></a>
+ <nav><a href="#langkah">Perjalanan</a><a href="#modul">Modul</a><a href="#hasil">Hasil</a><a href="#penulis">Penyusun</a><a href="#paket">Paket</a></nav>
+ <a class="btn solid" href="#daftar">Daftar gratis</a>
+ <img class="logo" src="/kursus-ai/assets/logo.webp" alt="Logo KABUZEN" width="40" height="40">
+</div></header>
+
+<section id="film" aria-label="Film pembuka: dari prompt ke produk">
+ <div class="stage" id="stage">
+  <canvas id="bg"></canvas>
+  <div class="pbar" id="pbar"><div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>&nbsp;Prompt ke AI</span><span id="st">Mengetik…</span></div><div class="msg" id="msg"><span id="typed"></span><span class="caret"></span></div><div class="reply" id="reply">Siap. Sedang membangun Kuis Kilat…<i><b id="rb"></b></i></div></div>
+  <div class="load" id="load"><i id="lm"></i></div>
+  <div class="prod" id="prod"><video id="pv" src="/kursus-ai/assets/produk.mp4" poster="/kursus-ai/assets/poster.jpg" muted loop playsinline preload="auto"></video><div class="url"><i></i>kuis-kilat · live</div></div>
+  <canvas id="fx"></canvas>
+  <div class="ch" data-r="-1,-1,.09,.13"><small>Kursus AI KABUZEN untuk pemula</small><h1>Semua produk digital dimulai dari satu kalimat.</h1><p>Duduk di depan laptop, lalu ketik ide Anda dengan bahasa sehari-hari.</p></div>
+  <div class="ch" data-r=".13,.16,.24,.28"><small>Langkah yang Anda pelajari</small><h2>Tulis prompt, bukan kode.</h2><p>Peran, tujuan, pengguna, fitur, tampilan, dan batasan. Enam unsur ini membuat AI paham maksud Anda.</p></div>
+  <div class="ch" data-r=".3,.34,.5,.55"><small>Lalu terjadi sesuatu</small><h2>Kata-kata Anda masuk, aplikasi keluar.</h2><p>AI menyusun kodenya. Anda cukup melihat, menguji, dan meminta perbaikan.</p></div>
+  <div class="ch" data-r=".66,.7,.82,.86"><small>Hasilnya</small><h2>Ide itu hidup dan bergerak.</h2><p>Aplikasi, website, video, dan produk digital lain yang bisa dibuka siapa saja lewat satu tautan.</p></div>
+  <div class="ch end" data-r=".88,.93,2,2"><small>Kursus 6 modul · Modul 1 gratis</small><h2>Membuat Webapp dan Produk Digital dengan AI untuk Pemula</h2><p>Untuk guru, dosen, mahasiswa, pelaku UMKM, dan kreator konten. Tanpa latar pemrograman.</p><div class="acts"><a class="btn solid" href="#daftar">Mulai Modul 1 gratis</a><a class="btn" href="#modul">Lihat 6 modul</a></div></div>
+  <div class="lb t" id="lbt"></div><div class="lb b" id="lbb"></div>
+  <div class="vig"></div><div class="grain"></div>
+  <div class="prog" id="prog"></div>
+  <div class="hint" id="hint">Gulir untuk memutar</div>
+ </div>
+</section>
+
+<section class="band journey" id="langkah">
+ <div class="wrap">
+  <span class="kicker">Perjalanan lima langkah</span>
+  <h2>Dari ide di kepala sampai tautan yang bisa dibagikan.</h2>
+  <p class="lead">Setiap modul mengikuti alur yang sama. Setelah beberapa kali, alur ini menjadi kebiasaan kerja Anda.</p>
+  <div class="steps" id="steps"><div class="fill" id="sfill"></div></div>
+ </div>
+</section>
+
+<section class="band mods" id="modul">
+ <div class="wrap">
+  <span class="kicker">Etalase modul</span>
+  <h2>Enam modul, enam produk yang Anda bangun sendiri.</h2>
+  <p class="lead">Modul 1 sudah bisa dipelajari hari ini. Modul berikutnya dibuka bertahap.</p>
+  <div class="grid6" id="grid6"></div>
+ </div>
+</section>
+
+<section class="band wall" id="hasil">
+ <div class="wrap">
+  <span class="kicker">Galeri hasil</span>
+  <h2>Ini yang dihasilkan Modul 1. Silakan dicoba.</h2>
+  <p class="lead">Kuis di tengah adalah contoh aplikasi praktik Modul 1, dibuat dari satu prompt tanpa menulis kode.</p>
+  <div class="monitors">
+   <div class="col">
+    <figure class="mon" style="margin:0"><div class="scrn"><video src="/kursus-ai/assets/produk.mp4" poster="/kursus-ai/assets/poster.jpg" muted loop playsinline autoplay preload="none" data-lazy></video></div><figcaption>Video penjelasan Modul 1</figcaption></figure>
+    <figure class="mon" style="margin:0"><div class="scrn"><img src="/kursus-ai/assets/lms.webp" alt="Halaman LMS Modul 1" loading="lazy"></div><figcaption>Halaman belajar daring (LMS)</figcaption></figure>
+   </div>
+   <figure class="mon main" style="margin:0"><div class="scrn quiz" id="quiz"></div><figcaption>Kuis Kilat, aplikasi praktik Modul 1</figcaption></figure>
+   <div class="col">
+    <figure class="mon" style="margin:0"><div class="scrn" style="background:#1d0b78"><img src="/kursus-ai/assets/sampul.webp" alt="Sampul buku panduan Modul 1" loading="lazy" style="object-fit:contain;padding:8px"></div><figcaption>Buku panduan PDF</figcaption></figure>
+    <figure class="mon empty" style="margin:0"><div class="scrn">Karya peserta angkatan pertama akan dipajang di sini</div><figcaption>Karya Anda berikutnya</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band author" id="penulis">
+ <div class="wrap au">
+  <div class="portrait"><div class="ray"></div><div class="mono">AB</div></div>
+  <div>
+   <span class="kicker">Penyusun kursus</span>
+   <h2>Dr. Arif Badrudin</h2>
+   <p class="lead">Menyusun kursus ini dengan pendekatan teknologi pendidikan dan perancangan pembelajaran (ISD), sehingga setiap modul berujung pada produk nyata yang bisa langsung dipakai.</p>
+   <ul class="chips"><li>Kecerdasan artifisial</li><li>Teknologi pendidikan dan ISD</li><li>Manajemen risiko</li><li>Sejarah kemaritiman</li><li>Maritime Domain Awareness</li></ul>
+   <a class="btn" href="https://www.youtube.com/@MasterKabuzen">Kanal YouTube @MasterKabuzen</a>
+  </div>
+ </div>
+</section>
+
+<section class="band price" id="paket">
+ <div class="wrap">
+  <span class="kicker">Paket belajar</span>
+  <h2>Mulai gratis, lanjutkan dengan cara yang paling cocok.</h2>
+  <div class="plans" id="plans"></div>
+ </div>
+</section>
+
+<section class="band join" id="daftar">
+ <div class="wrap jg">
+  <div>
+   <span class="kicker">Daftar</span>
+   <h2>Ambil Modul 1 gratis lewat WhatsApp.</h2>
+   <p class="lead">Isi nama dan pilihan paket, lalu tekan tombol. WhatsApp akan terbuka dengan pesan yang sudah tersusun, tinggal dikirim.</p>
+   <form id="fm">
+    <label>Nama<input id="nm" name="nama" autocomplete="name" placeholder="Nama lengkap" required></label>
+    <label>Saya dari<select id="pr" name="peran"><option>Guru</option><option>Dosen</option><option>Mahasiswa</option><option>Pelaku UMKM</option><option>Kreator konten</option><option>Lainnya</option></select></label>
+    <label>Paket yang diminati<select id="pk" name="paket"></select></label>
+    <a class="btn solid wa pulse" id="wa" href="https://wa.me/628118102019">Kirim lewat WhatsApp</a>
+    <p class="note" style="margin:0">Nomor WhatsApp: 0811 810 2019</p>
+   </form>
+  </div>
+  <div>
+   <h3 style="font-size:24px;margin-bottom:6px">Pertanyaan yang sering muncul</h3>
+   <div id="faq"></div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><img class="logo" src="/kursus-ai/assets/logo.webp" alt="" width="40" height="40"><span>© 2026 KABUZEN · Dr. Arif Badrudin</span><span>WhatsApp 0811 810 2019</span><a href="https://www.youtube.com/@MasterKabuzen">YouTube @MasterKabuzen</a></div></footer>
+
+<dialog id="dlg"><button class="x" id="dx" aria-label="Tutup">×</button><video id="dv" src="/kursus-ai/assets/modul1.mp4" poster="/kursus-ai/assets/poster.jpg" controls playsinline preload="none" style="width:100%"></video></dialog>
+
+<script>
+{
+const WA='628118102019', LMS='https://claude.ai/artifact/EshKnUEUNe3XAmXKAWd47W';
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)}, lr=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- data ---------- */
+const STEPS=[
+ ['Ide','Masalah nyata','Mulai dari masalah kecil yang Anda temui sehari-hari: rekap nilai yang merepotkan, kuis yang ingin dibuat cepat, profil usaha yang belum punya halaman.',['Masalah','Siapa penggunanya']],
+ ['Brief','Brief 6 Kotak','Rumuskan ide dalam enam kotak. Paling banyak tiga fitur inti, karena versi kecil yang jalan lebih berharga daripada rancangan besar yang tak pernah selesai.',['Masalah','Pengguna','Fitur inti','Data','Tampilan','Ukuran berhasil']],
+ ['Prompt','6 unsur prompt','Ubah brief menjadi pesan untuk AI. Unsur yang dilewati akan diisi AI dengan tebakannya sendiri.',['Peran','Tujuan','Pengguna','Fitur','Tampilan','Batasan']],
+ ['Bangun','Siklus MLUP','Minta, lihat, uji, perbaiki. Satu perubahan per pesan, dan laporkan masalah dengan pola X-Y-Z.',['Minta','Lihat','Uji','Perbaiki']],
+ ['Live','Uji 7 butir, lalu terbit','Periksa jalur utama, layar HP, data kosong, muat ulang, masukan aneh, bahasa, dan coba oleh orang lain. Setelah lolos, bagikan tautannya.',['Uji 7 butir','Terbitkan','Bagikan tautan']]
+];
+const ART={
+ web:'<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#0a0533"/><rect x="10" y="10" width="140" height="8" rx="2" fill="#ffffff22"/><rect x="10" y="26" width="70" height="10" rx="2" fill="#ffd60a"/><rect x="10" y="42" width="56" height="5" rx="2" fill="#ffffff44"/><rect x="10" y="52" width="44" height="5" rx="2" fill="#ffffff33"/><rect x="10" y="64" width="34" height="11" rx="5.5" fill="#ffd60a"/><rect x="92" y="26" width="58" height="50" rx="4" fill="#3b2bc4"><animate attributeName="height" values="50;44;50" dur="4s" repeatCount="indefinite"/></rect></svg>',
+ sim:'<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#0a0533"/><path d="M14 70 Q50 10 80 45 T146 30" fill="none" stroke="#ffd60a" stroke-width="3"/><circle r="6" fill="#7fe3ff"><animateMotion dur="4s" repeatCount="indefinite" path="M14 70 Q50 10 80 45 T146 30"/></circle><rect x="14" y="78" width="132" height="4" rx="2" fill="#ffffff22"/><circle cx="60" cy="80" r="5" fill="#ffd60a"/></svg>',
+ data:'<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#0a0533"/><g fill="#3b2bc4"><rect x="20" y="40" width="16" height="40"><animate attributeName="y" values="40;30;40" dur="3s" repeatCount="indefinite"/><animate attributeName="height" values="40;50;40" dur="3s" repeatCount="indefinite"/></rect><rect x="46" y="25" width="16" height="55"/><rect x="72" y="50" width="16" height="30"/></g><rect x="98" y="15" width="16" height="65" fill="#ffd60a"/><rect x="124" y="35" width="16" height="45" fill="#3b2bc4"/></svg>',
+ media:'<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#0a0533"/><rect x="16" y="14" width="44" height="62" rx="3" fill="#3b2bc4"/><rect x="22" y="22" width="30" height="5" fill="#ffd60a"/><rect x="72" y="20" width="72" height="44" rx="4" fill="#1d0b78" stroke="#ffffff33"/><path d="M102 32 l16 10 -16 10z" fill="#ffd60a"><animate attributeName="opacity" values="1;.4;1" dur="2s" repeatCount="indefinite"/></path><g fill="#ffffff33"><rect x="72" y="70" width="20" height="8" rx="2"/><rect x="98" y="70" width="20" height="8" rx="2"/><rect x="124" y="70" width="20" height="8" rx="2"/></g></svg>',
+ final:'<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#0a0533"/><rect x="34" y="12" width="92" height="52" rx="3" fill="#1d0b78" stroke="#ffd60a"/><rect x="44" y="22" width="40" height="6" fill="#ffd60a"/><rect x="44" y="34" width="70" height="4" fill="#ffffff44"/><rect x="44" y="42" width="56" height="4" fill="#ffffff33"/><rect x="78" y="64" width="4" height="14" fill="#ffffff44"/><circle cx="40" cy="82" r="5" fill="#ffffff55"/><circle cx="120" cy="82" r="5" fill="#ffffff55"/><circle cx="80" cy="84" r="5" fill="#ffd60a"><animate attributeName="r" values="5;6.5;5" dur="2s" repeatCount="indefinite"/></circle></svg>'
+};
+const MODS=[
+ [1,'Dari ide ke webapp live dengan AI','Merumuskan ide, menulis prompt, membangun aplikasi kuis bersama AI, menguji, lalu membagikan tautannya. 4 JP, 6 pelajaran, kuis 10 soal.',null,true],
+ [2,'Website profil dan landing page','Halaman untuk diri sendiri atau usaha: profil, layanan, dan tombol kontak yang benar-benar bekerja.','web'],
+ [3,'Media ajar interaktif','Simulasi, kuis, dan LKPD digital yang bisa dikerjakan siswa langsung dari HP.','sim'],
+ [4,'Aplikasi dengan data','Formulir, rekap otomatis, dan dasbor sederhana untuk kelas, kantor, atau usaha.','data'],
+ [5,'Produk digital pendamping','E-book, video, dan carousel yang dibuat bersama AI untuk melengkapi aplikasi Anda.','media'],
+ [6,'Proyek akhir','Bangun, uji, terbitkan, lalu presentasikan satu produk digital milik Anda sendiri.','final']
+];
+const PLANS=[
+ ['Modul 1 Gratis','Untuk mencoba dulu sebelum memutuskan','Rp0','',['Halaman belajar daring Modul 1','Buku panduan PDF','Video penjelasan','Kuis dan sertifikat penyelesaian'],'Ambil gratis',0],
+ ['Belajar Mandiri','Belajar sendiri sesuai waktu Anda','Rp150.000','6 modul',['Semua 6 modul di LMS','6 buku panduan PDF','Video tiap modul','Kuis dan sertifikat tiap modul'],'Tanya harga',0],
+ ['Kelas Daring 6 Minggu','Belajar bersama, dibimbing tiap pekan','Hubungi WhatsApp 0811 810 2019','6 pekan · harga lewat WhatsApp',['Semua isi paket Mandiri','Sesi tanya jawab daring tiap pekan','Umpan balik untuk proyek akhir','Grup diskusi peserta'],'Hubungi WhatsApp',1],
+ ['Bootcamp Institusi','Sekolah, kampus, atau instansi','Hubungi WhatsApp 0811 810 2019','2 hari · harga lewat WhatsApp',['Pelatihan tatap muka atau daring','Disesuaikan dengan kebutuhan lembaga','Setiap peserta pulang membawa produk','Bahan ajar untuk semua peserta'],'Hubungi WhatsApp',0]
+];
+const FAQ=[
+ ['Apakah saya harus bisa coding?','Tidak. Kursus ini untuk pemula tanpa latar pemrograman. Peran Anda adalah merancang dan menguji, sedangkan AI yang menulis kodenya.'],
+ ['Apa yang perlu disiapkan?','HP atau laptop dengan peramban, dan akun gratis Claude atau Gemini.'],
+ ['Berapa lama Modul 1?','Sekitar 4 JP (±3 jam), terdiri dari 6 pelajaran, 1 praktik membangun Kuis Kilat, dan kuis 10 soal.'],
+ ['Apakah ada sertifikat?','Ada sertifikat penyelesaian setelah lulus kuis modul.'],
+ ['Bisa untuk pelatihan kelompok?','Bisa. Pilih paket Bootcamp Institusi atau hubungi WhatsApp 0811 810 2019.']
+];
+const PROMPT=[['u1','Kamu pengembang web media ajar. '],['u2','Buatkan webapp Kuis Kilat untuk latihan cepat. '],['u3','Penggunanya guru dan siswa SMP, dibuka di HP. '],['u4','Fitur: mode guru menulis soal, mode siswa menjawab, skor di akhir. '],['u5','Tampilan ceria indigo-kuning, tombol besar. '],['u6','Batasan: satu berkas HTML, tanpa server.']];
+const PLEN=PROMPT.reduce((n,s)=>n+s[1].length,0);
+
+/* ---------- film ---------- */
+const film=$('#film'),stage=$('#stage'),typed=$('#typed'),msg=$('#msg'),pbar=$('#pbar'),reply=$('#reply'),rb=$('#rb'),st=$('#st'),prod=$('#prod'),pv=$('#pv'),cv=$('#fx'),ctx=cv.getContext('2d'),bg=$('#bg'),bx=bg.getContext('2d'),lbt=$('#lbt'),lbb=$('#lbb'),prog=$('#prog'),hint=$('#hint'),hd=$('#hd'),lm=$('#lm'),load=$('#load');
+const chs=$$('.ch').map(el=>({el,r:el.dataset.r.split(',').map(Number)}));
+let W=0,H=0,dpr=1,lastF=-1;
+const resize=()=>{dpr=Math.min(2,devicePixelRatio||1);W=stage.clientWidth;H=stage.clientHeight;for(const c of[cv,bg]){c.width=W*dpr;c.height=H*dpr}ctx.setTransform(dpr,0,0,dpr,0,0);bx.setTransform(dpr,0,0,dpr,0,0);lastF=-1};
+const roStage=new ResizeObserver(resize);roStage.observe(stage);resize();
+// frames of the AI clip, coarse first then filled in
+const NF=120,FR=new Array(NF);let got=0;
+const loadF=i=>new Promise(r=>{if(FR[i])return r();const im=new Image();im.onload=()=>{FR[i]=im;got++;lm.style.width=(got/NF*100)+'%';if(got===NF)load.style.opacity=0;r()};im.onerror=r;im.src=`/kursus-ai/assets/f/${String(i+1).padStart(3,'0')}.webp`});
+(async()=>{await loadF(0);const order=[],seen=new Set();for(const s of[32,16,8,4,2,1])for(let i=0;i<NF;i+=s)if(!seen.has(i)){seen.add(i);order.push(i)}for(let i=0;i<order.length;i+=6)await Promise.all(order.slice(i,i+6).map(loadF))})();
+const fit=()=>{const fw=1344,fh=768;if(W<700&&H>W){const w=W*1.8,h=w*fh/fw;return{x:cl(W/2-w*.44,W-w,0),y:H*.48-h/2,w,h}}const s=Math.max(W/fw,H/fh),w=fw*s,h=fh*s;return{x:(W-w)/2,y:(H-h)/2,w,h}};
+const toStage=(r,f)=>({x:f.x+r[0]*f.w,y:f.y+r[1]*f.h,w:r[2]*f.w,h:r[3]*f.h});
+const SCREEN=[.42,.42,.32,.33],HOLO=[.36,.15,.49,.48];
+const drawBg=(k,dim)=>{const i=Math.round(k*(NF-1));let j=i;while(j>0&&!FR[j])j--;if(!FR[j]){j=i;while(j<NF-1&&!FR[j])j++}const im=FR[j];if(!im)return;const key=j*1000+Math.round(dim*100);if(key===lastF)return;lastF=key;const f=fit();bx.fillStyle='#05021a';bx.fillRect(0,0,W,H);bx.drawImage(im,f.x,f.y,f.w,f.h);if(f.h<H){for(const[y0,y1]of[[f.y,f.y+60],[f.y+f.h,f.y+f.h-60]]){const g=bx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#05021a');g.addColorStop(1,'rgba(5,2,26,0)');bx.fillStyle=g;bx.fillRect(0,Math.min(y0,y1),W,60)}}if(dim>0){bx.fillStyle=`rgba(5,2,26,${dim})`;bx.fillRect(0,0,W,H)}};
+
+let shown=-1;
+const render=n=>{if(n===shown)return;shown=n;let out='',left=n;for(const[c,t]of PROMPT){if(left<=0)break;const s=t.slice(0,left);left-=s.length;out+=`<span class="${c}">${s}</span>`}typed.innerHTML=out};
+const t0=performance.now();
+const N=innerWidth<700?220:440;
+const P=Array.from({length:N},()=>({sx:Math.random(),sy:Math.random(),tx:Math.random(),ty:Math.random(),d:Math.random()*.45,a:(Math.random()-.5)*2,s:Math.random()*1.8+.8,g:Math.random()<.65}));
+const endRect=()=>{const m=W<700,w=m?W*.92:Math.min(W*.66,940),h=w*9/16;return{x:(W-w)/2,y:m?H*.2:(H-h)/2-H*.04,w,h}};
+let cur=0;
+function tick(){
+ const r=film.getBoundingClientRect(),t=cl(-r.top/(r.height-innerHeight));
+ cur=RM?t:cur+(t-cur)*.1;const p=cur;
+ hd.classList.toggle('solid',r.bottom<70);
+ if(r.bottom>0&&r.top<innerHeight){
+  const f=fit();
+  drawBg(cl(p/.56),.72*ss(.56,.8,p));
+  const auto=RM?0:Math.min(31,Math.floor((performance.now()-t0)/70));
+  render(Math.max(auto,Math.round(PLEN*ss(.04,.22,p))));
+  st.textContent=p<.24?'Mengetik…':p<.56?'AI membangun…':'Selesai · live';
+  const dz=ss(.24,.36,p);
+  msg.style.opacity=1-dz;msg.style.filter=`blur(${dz*5}px)`;
+  reply.style.opacity=ss(.25,.3,p);rb.style.width=(ss(.28,.55,p)*100)+'%';
+  pbar.style.opacity=1-ss(.5,.58,p);pbar.style.transform=`translateY(${ss(.5,.58,p)*20}px)`;
+  ctx.clearRect(0,0,W,H);
+  const pk=ss(.22,.42,p);
+  if(pk>0&&pk<1){
+   const sr=msg.getBoundingClientRect(),sR=stage.getBoundingClientRect();
+   const src={x:sr.left-sR.left,y:sr.top-sR.top,w:sr.width,h:sr.height},tg=toStage(SCREEN,f);
+   ctx.globalCompositeOperation='lighter';
+   for(const q of P){
+    const e=cl((pk-q.d)/.55);if(e<=0||e>=1)continue;
+    const ee=e*e*(3-2*e),x0=src.x+q.sx*src.w,y0=src.y+q.sy*src.h,x1=tg.x+q.tx*tg.w,y1=tg.y+q.ty*tg.h;
+    const sw=Math.sin(ee*Math.PI)*q.a*Math.min(W,H)*.22;
+    const x=lr(x0,x1,ee)+sw*.5,y=lr(y0,y1,ee)-Math.abs(sw)*.6,al=Math.sin(e*Math.PI);
+    ctx.fillStyle=q.g?`rgba(255,214,10,${al})`:`rgba(255,240,200,${al})`;
+    ctx.beginPath();ctx.arc(x,y,q.s*(1+al),0,7);ctx.fill();
+   }
+   ctx.globalCompositeOperation='source-over';
+  }
+  const s0=toStage(HOLO,f),e1=endRect(),ge=ss(.58,.8,p);
+  const R={x:lr(s0.x,e1.x,ge),y:lr(s0.y,e1.y,ge),w:lr(s0.w,e1.w,ge),h:lr(s0.h,e1.h,ge)};
+  prod.style.width=R.w+'px';prod.style.height=R.h+'px';prod.style.transform=`translate(${R.x}px,${R.y}px)`;
+  prod.style.opacity=ss(.56,.62,p)*(1-.9*ss(.85,.91,p));prod.style.filter=`blur(${ss(.85,.91,p)*6}px)`;
+  if(p>.52&&pv.paused)pv.play().catch(()=>{});
+  if(p<.5&&!pv.paused){pv.pause();pv.currentTime=0}
+  for(const c of chs){const[a,b,d,e]=c.r;const o=a<0?1-ss(d,e,p):Math.min(ss(a,b,p),1-ss(d,e,p));c.el.style.opacity=o;c.el.style.visibility=o<.01?'hidden':'visible';const base=c.el.classList.contains('end')?'translate(-50%,-50%) ':'';c.el.style.transform=base+`translateY(${(1-o)*24}px)`}
+  const lb=6*ss(0,.04,t)*(1-ss(.95,1,t));lbt.style.height=lbb.style.height=lb+'svh';
+  prog.style.width=(t*100)+'%';hint.style.opacity=1-ss(.01,.04,t);
+ }else if(!pv.paused)pv.pause();
+ requestAnimationFrame(tick)
+}
+requestAnimationFrame(tick);
+
+/* ---------- journey ---------- */
+$('#steps').insertAdjacentHTML('beforeend',STEPS.map(s=>`<div class="step"><div><h3>${s[0]}</h3><div class="tag">${s[1]}</div></div><div><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join(''));
+const stepEls=$$('.step'),sfill=$('#sfill'),stepsBox=$('#steps');
+const onScroll=()=>{const r=stepsBox.getBoundingClientRect(),mid=innerHeight*.6;sfill.style.height=cl(mid-r.top,0,r.height)+'px';for(const s of stepEls){const b=s.getBoundingClientRect();s.classList.toggle('on',b.top<mid)}};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- modules ---------- */
+$('#grid6').innerHTML=MODS.map(([n,t,d,art,live])=>`<article class="card"><div class="thumb">${live?'<video src="/kursus-ai/assets/produk.mp4" poster="/kursus-ai/assets/poster.jpg" muted loop playsinline preload="none" data-lazy></video>':ART[art]}</div><div class="n"><span>Modul ${n}</span><span class="pill${live?' live':''}">${live?'Tersedia · gratis':'Segera dibuka'}</span></div><h3>${t}</h3><p>${d}</p>${live?`<div class="acts"><a class="btn solid" href="${LMS}">Buka Modul 1</a><button class="btn" id="play" type="button">Tonton video</button></div>`:''}</article>`).join('');
+if(!RM)for(const c of $$('.card')){c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.animationPlayState='paused';c.style.transform=`rotateY(${((e.clientX-b.left)/b.width-.5)*10}deg) rotateX(${-((e.clientY-b.top)/b.height-.5)*8}deg)`});c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.animationPlayState=''})}
+const vo=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}},{rootMargin:'100px'});
+for(const v of $$('video[data-lazy]'))vo.observe(v);
+const dlg=$('#dlg'),dv=$('#dv');
+$('#play').addEventListener('click',()=>{dlg.showModal();dv.play().catch(()=>{})});
+const closeD=()=>{dv.pause();dlg.close()};$('#dx').addEventListener('click',closeD);dlg.addEventListener('close',()=>dv.pause());
+
+/* ---------- quiz ---------- */
+const QZ=[['Ibu kota Provinsi Jawa Timur adalah …',['Malang','Surabaya','Madiun','Kediri'],1],['Hasil dari 7 × 8 adalah …',['54','56','63','48'],1],['Planet terbesar di tata surya adalah …',['Saturnus','Bumi','Jupiter','Neptunus'],2]];
+let qi=0,score=0,done=false;const qz=$('#quiz');
+const drawQ=()=>{if(qi>=QZ.length){qz.innerHTML=`<h4>Kuis Kilat</h4><div class="meta"><span>Selesai</span></div><div class="q">Skor Anda ${score} dari ${QZ.length}</div><p style="color:#4a4380">Aplikasi seperti ini Anda bangun sendiri di Modul 1.</p><div class="foot"><span></span><button class="next" id="again" type="button">Ulangi</button></div>`;$('#again').onclick=()=>{qi=0;score=0;drawQ()};return}
+ const[q,o]=QZ[qi];done=false;qz.innerHTML=`<h4>Kuis Kilat</h4><div class="meta"><span>Soal ${qi+1} dari ${QZ.length}</span><span>Skor ${score}</span></div><div class="q">${q}</div>${o.map((x,i)=>`<button class="opt" type="button" data-i="${i}">${x}</button>`).join('')}<div class="foot"><span id="fb">Pilih satu jawaban</span><button class="next" id="nx" type="button" hidden>Lanjut</button></div>`};
+qz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!done){done=true;const ok=+b.dataset.i===QZ[qi][2];if(ok)score++;b.classList.add(ok?'ok':'no');if(!ok)qz.querySelectorAll('.opt')[QZ[qi][2]].classList.add('ok');$('#fb').textContent=ok?'Benar!':'Belum tepat';$('#nx').hidden=false}if(e.target.id==='nx'){qi++;drawQ()}});
+drawQ();
+
+/* ---------- plans, form, faq ---------- */
+$('#plans').innerHTML=PLANS.map(([n,w,a,per,li,cta,hot])=>`<div class="plan${hot?' hot':''}"><h3>${n}</h3><div class="who">${w}</div><div class="amt${a.startsWith('Rp')?'':' tbd'}">${a}</div><div class="per">${per||'Langsung tersedia'}</div><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${hot?' solid':''}" href="${wa(`Halo, saya ingin ${n==='Modul 1 Gratis'?'mengambil Modul 1 gratis':'informasi paket '+n} Kursus AI KABUZEN.`)}">${cta}</a></div>`).join('');
+const pk=$('#pk');pk.innerHTML=PLANS.map(p=>`<option>${p[0]}</option>`).join('');
+const upd=()=>{const n=$('#nm').value.trim();$('#wa').href=wa(`Halo, saya ${n||'(nama)'}, ${$('#pr').value.toLowerCase()}. Saya ingin mendaftar Kursus AI KABUZEN, paket: ${pk.value}.`)};
+$('#fm').addEventListener('input',upd);$('#fm').addEventListener('submit',e=>e.preventDefault());upd();
+$('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
