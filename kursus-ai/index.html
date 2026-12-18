@@ -225,7 +225,7 @@ dialog .x{position:absolute;right:8px;top:8px;z-index:2;width:44px;height:44px;b
  <div class="wrap">
   <span class="kicker">Etalase modul</span>
   <h2>Enam modul, enam produk yang Anda bangun sendiri.</h2>
-  <p class="lead">Modul 1 sampai 3 sudah bisa dipelajari hari ini. Modul berikutnya dibuka bertahap.</p>
+  <p class="lead">Modul 1 sampai 4 sudah bisa dipelajari hari ini. Modul berikutnya dibuka bertahap.</p>
   <div class="grid6" id="grid6"></div>
  </div>
 </section>
@@ -322,7 +322,7 @@ const MODS=[
  [1,'Dari ide ke webapp live dengan AI','Merumuskan ide, menulis prompt, membangun aplikasi kuis bersama AI, menguji, lalu membagikan tautannya. 4 JP, 6 pelajaran, kuis 10 soal.',null,{lms:LMS,clip:'/kursus-ai/assets/produk.mp4',poster:'/kursus-ai/assets/poster.jpg',video:'/kursus-ai/assets/modul1.mp4',pill:'Tersedia · gratis'}],
  [2,'Website profil dan landing page','Halaman profil atau landing page untuk diri sendiri atau usaha: Kanvas SUMBA, 7 blok halaman, prompt website, Uji 5 Detik, lalu terbit. Kuis dan sertifikat.','web',{lms:'/kursus-ai/modul-2',clip:'/kursus-ai/assets/modul2-cuplikan.mp4',poster:'/kursus-ai/assets/poster2.jpg',video:'/kursus-ai/assets/modul2.mp4',pdf:'/kursus-ai/modul-2/Buku-Panduan-Modul-2-Website-Profil-dan-Landing-Page.pdf',pill:'Tersedia'}],
  [3,'Media ajar interaktif','Latihan berumpan balik, simulasi dengan penggeser, permainan ringan, dan LKPD: Kartu Rancang 5T, umpan balik 3B, Uji 3 Siswa. Kuis dan sertifikat.','sim',{lms:'/kursus-ai/modul-3',clip:'/kursus-ai/assets/modul3-cuplikan.mp4',poster:'/kursus-ai/assets/poster3.jpg',video:'/kursus-ai/assets/modul3.mp4',pdf:'/kursus-ai/modul-3/Buku-Panduan-Modul-3-Media-Ajar-Interaktif-untuk-Kelas-dan-Pelatihan.pdf',pill:'Tersedia'}],
- [4,'Aplikasi dengan data','Formulir, rekap otomatis, dan dasbor sederhana untuk kelas, kantor, atau usaha.','data'],
+ [4,'Aplikasi dengan data','Pencatat, rekap, filter, dan grafik untuk kelas, kantor, atau usaha: Kamus Data, Uji 5 Masukan Nakal, impor-ekspor CSV, dan cadangan rutin. Kuis dan sertifikat.','data',{lms:'/kursus-ai/modul-4',pdf:'/kursus-ai/modul-4/Buku-Panduan-Modul-4-Aplikasi-dengan-Data-untuk-Kelas-Kantor-dan-Usaha.pdf',pill:'Tersedia'}],
  [5,'Produk digital pendamping','E-book, video, dan carousel yang dibuat bersama AI untuk melengkapi aplikasi Anda.','media'],
  [6,'Proyek akhir','Bangun, uji, terbitkan, lalu presentasikan satu produk digital milik Anda sendiri.','final']
 ];
@@ -415,7 +415,7 @@ const onScroll=()=>{const r=stepsBox.getBoundingClientRect(),mid=innerHeight*.6;
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ---------- modules ---------- */
-$('#grid6').innerHTML=MODS.map(([n,t,d,art,L])=>`<article class="card"><div class="thumb">${L?`<video src="${L.clip}" poster="${L.poster}" muted loop playsinline preload="none" data-lazy></video>`:ART[art]}</div><div class="n"><span>Modul ${n}</span><span class="pill${L?' live':''}">${L?L.pill:'Segera dibuka'}</span></div><h3>${t}</h3><p>${d}</p>${L?`<div class="acts"><a class="btn solid" href="${L.lms}">Buka Modul ${n}</a><button class="btn play" type="button" data-v="${L.video}" data-p="${L.poster}">Tonton video</button>${L.pdf?`<a class="btn" href="${L.pdf}" target="_blank" rel="noopener">Buku PDF</a>`:''}</div>`:''}</article>`).join('');
+$('#grid6').innerHTML=MODS.map(([n,t,d,art,L])=>`<article class="card"><div class="thumb">${L&&L.clip?`<video src="${L.clip}" poster="${L.poster}" muted loop playsinline preload="none" data-lazy></video>`:ART[art]}</div><div class="n"><span>Modul ${n}</span><span class="pill${L?' live':''}">${L?L.pill:'Segera dibuka'}</span></div><h3>${t}</h3><p>${d}</p>${L?`<div class="acts"><a class="btn solid" href="${L.lms}">Buka Modul ${n}</a>${L.video?`<button class="btn play" type="button" data-v="${L.video}" data-p="${L.poster}">Tonton video</button>`:''}${L.pdf?`<a class="btn" href="${L.pdf}" target="_blank" rel="noopener">Buku PDF</a>`:''}</div>`:''}</article>`).join('');
 if(!RM)for(const c of $$('.card')){c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.animationPlayState='paused';c.style.transform=`rotateY(${((e.clientX-b.left)/b.width-.5)*10}deg) rotateX(${-((e.clientY-b.top)/b.height-.5)*8}deg)`});c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.animationPlayState=''})}
 const vo=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}},{rootMargin:'100px'});
 for(const v of $$('video[data-lazy]'))vo.observe(v);
