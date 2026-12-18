@@ -225,7 +225,7 @@ dialog .x{position:absolute;right:8px;top:8px;z-index:2;width:44px;height:44px;b
  <div class="wrap">
   <span class="kicker">Etalase modul</span>
   <h2>Enam modul, enam produk yang Anda bangun sendiri.</h2>
-  <p class="lead">Modul 1 sudah bisa dipelajari hari ini. Modul berikutnya dibuka bertahap.</p>
+  <p class="lead">Modul 1 dan Modul 2 sudah bisa dipelajari hari ini. Modul berikutnya dibuka bertahap.</p>
   <div class="grid6" id="grid6"></div>
  </div>
 </section>
@@ -319,8 +319,8 @@ const ART={
  final:'<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#0a0533"/><rect x="34" y="12" width="92" height="52" rx="3" fill="#1d0b78" stroke="#ffd60a"/><rect x="44" y="22" width="40" height="6" fill="#ffd60a"/><rect x="44" y="34" width="70" height="4" fill="#ffffff44"/><rect x="44" y="42" width="56" height="4" fill="#ffffff33"/><rect x="78" y="64" width="4" height="14" fill="#ffffff44"/><circle cx="40" cy="82" r="5" fill="#ffffff55"/><circle cx="120" cy="82" r="5" fill="#ffffff55"/><circle cx="80" cy="84" r="5" fill="#ffd60a"><animate attributeName="r" values="5;6.5;5" dur="2s" repeatCount="indefinite"/></circle></svg>'
 };
 const MODS=[
- [1,'Dari ide ke webapp live dengan AI','Merumuskan ide, menulis prompt, membangun aplikasi kuis bersama AI, menguji, lalu membagikan tautannya. 4 JP, 6 pelajaran, kuis 10 soal.',null,true],
- [2,'Website profil dan landing page','Halaman untuk diri sendiri atau usaha: profil, layanan, dan tombol kontak yang benar-benar bekerja.','web'],
+ [1,'Dari ide ke webapp live dengan AI','Merumuskan ide, menulis prompt, membangun aplikasi kuis bersama AI, menguji, lalu membagikan tautannya. 4 JP, 6 pelajaran, kuis 10 soal.',null,{lms:LMS,clip:'/kursus-ai/assets/produk.mp4',poster:'/kursus-ai/assets/poster.jpg',video:'/kursus-ai/assets/modul1.mp4',pill:'Tersedia · gratis'}],
+ [2,'Website profil dan landing page','Halaman profil atau landing page untuk diri sendiri atau usaha: Kanvas SUMBA, 7 blok halaman, prompt website, Uji 5 Detik, lalu terbit. Kuis dan sertifikat.','web',{lms:'/kursus-ai/modul-2',clip:'/kursus-ai/assets/modul2-cuplikan.mp4',poster:'/kursus-ai/assets/poster2.jpg',video:'/kursus-ai/assets/modul2.mp4',pdf:'/kursus-ai/modul-2/Buku-Panduan-Modul-2-Website-Profil-dan-Landing-Page.pdf',pill:'Tersedia'}],
  [3,'Media ajar interaktif','Simulasi, kuis, dan LKPD digital yang bisa dikerjakan siswa langsung dari HP.','sim'],
  [4,'Aplikasi dengan data','Formulir, rekap otomatis, dan dasbor sederhana untuk kelas, kantor, atau usaha.','data'],
  [5,'Produk digital pendamping','E-book, video, dan carousel yang dibuat bersama AI untuk melengkapi aplikasi Anda.','media'],
@@ -415,12 +415,12 @@ const onScroll=()=>{const r=stepsBox.getBoundingClientRect(),mid=innerHeight*.6;
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ---------- modules ---------- */
-$('#grid6').innerHTML=MODS.map(([n,t,d,art,live])=>`<article class="card"><div class="thumb">${live?'<video src="/kursus-ai/assets/produk.mp4" poster="/kursus-ai/assets/poster.jpg" muted loop playsinline preload="none" data-lazy></video>':ART[art]}</div><div class="n"><span>Modul ${n}</span><span class="pill${live?' live':''}">${live?'Tersedia · gratis':'Segera dibuka'}</span></div><h3>${t}</h3><p>${d}</p>${live?`<div class="acts"><a class="btn solid" href="${LMS}">Buka Modul 1</a><button class="btn" id="play" type="button">Tonton video</button></div>`:''}</article>`).join('');
+$('#grid6').innerHTML=MODS.map(([n,t,d,art,L])=>`<article class="card"><div class="thumb">${L?`<video src="${L.clip}" poster="${L.poster}" muted loop playsinline preload="none" data-lazy></video>`:ART[art]}</div><div class="n"><span>Modul ${n}</span><span class="pill${L?' live':''}">${L?L.pill:'Segera dibuka'}</span></div><h3>${t}</h3><p>${d}</p>${L?`<div class="acts"><a class="btn solid" href="${L.lms}">Buka Modul ${n}</a><button class="btn play" type="button" data-v="${L.video}" data-p="${L.poster}">Tonton video</button>${L.pdf?`<a class="btn" href="${L.pdf}" target="_blank" rel="noopener">Buku PDF</a>`:''}</div>`:''}</article>`).join('');
 if(!RM)for(const c of $$('.card')){c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.animationPlayState='paused';c.style.transform=`rotateY(${((e.clientX-b.left)/b.width-.5)*10}deg) rotateX(${-((e.clientY-b.top)/b.height-.5)*8}deg)`});c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.animationPlayState=''})}
 const vo=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}},{rootMargin:'100px'});
 for(const v of $$('video[data-lazy]'))vo.observe(v);
 const dlg=$('#dlg'),dv=$('#dv');
-$('#play').addEventListener('click',()=>{dlg.showModal();dv.play().catch(()=>{})});
+for(const b of $$('.play'))b.addEventListener('click',()=>{if(dv.getAttribute('src')!==b.dataset.v){dv.src=b.dataset.v;dv.poster=b.dataset.p}dlg.showModal();dv.play().catch(()=>{})});
 const closeD=()=>{dv.pause();dlg.close()};$('#dx').addEventListener('click',closeD);dlg.addEventListener('close',()=>dv.pause());
 
 /* ---------- quiz ---------- */
