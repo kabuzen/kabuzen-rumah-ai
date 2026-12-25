@@ -338,6 +338,7 @@ def main():
             if f.endswith('.html'):
                 rel = os.path.relpath(os.path.join(dp, f), ROOT)[:-5]
                 urls.append(SITE + '/' + (rel[:-6].rstrip('/') if rel.endswith('index') else rel))
+    urls += [SITE + '/kursus-ai', SITE + '/kursus-ai/membuat-video', SITE + '/kursus-ai/membuat-video/belajar']
     today = date.today().isoformat()
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /log\nSitemap: {SITE}/sitemap.xml\n')
