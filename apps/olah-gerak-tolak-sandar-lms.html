@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Olah Gerak Tolak dan Sandar</title>
+<meta name="claude:search" content="LMS kursus berbahasa Indonesia tentang olah gerak kapal saat tolak dan sandar bagi calon komandan kapal. Peserta mendaftar, membaca tujuh modul, memakai simulator Tali 1 sampai 6 dengan angin dan arus, mengerjakan kuis, proyek akhir, ujian acak, lalu memperoleh sertifikat penyelesaian. Tampilan indigo dan kuning dengan gambar kapal tampak atas.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/webp;base64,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">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--in:#1d0b78;--in2:#3b2bc4;--gelap:#0a0533;--ku:#ffd60a;--ink:#17123a;--sub:#544f78;--gr:#d9d6ea;--lem:#f3f1fb;--ok:#0c6b4a;--no:#a3161f;--h:"Saira Semi Condensed","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:clip;color-scheme:light}
+h1,h2,h3,h4{font-family:var(--h);color:var(--in);line-height:1.12;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}h3{font-size:23px;font-weight:600;margin-top:1.4em}h4{font-size:19px;margin-bottom:.3em}
+p,ul,ol,blockquote{margin:0 0 1em;max-width:68ch}li{margin-bottom:.35em}
+a{color:var(--in2)}
+.w{padding-inline:max(16px,calc((100% - 1160px)/2))}.band{padding-block:clamp(28px,4vw,56px)}
+header{position:sticky;top:0;z-index:9;background:var(--gelap);color:#fff}
+.atas{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-block:8px}
+.atas a{color:#fff;text-decoration:none;font:600 18px/1.2 var(--h)}
+.logo{width:44px;height:44px;border-radius:50%;border:2px solid var(--ku);flex:none;display:block}
+nav{display:flex;gap:2px;overflow-x:auto;background:var(--in)}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 13px;min-height:44px;font-size:16px;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--ku);font-weight:700}
+button,.btn{font:600 17px/1.2 var(--h);min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid var(--in);background:#fff;color:var(--in);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{background:var(--lem)}.utama{background:var(--ku);border-color:var(--ku);color:var(--gelap)}.utama:hover{background:#ffe250}
+button[aria-pressed=true]{background:var(--in);color:#fff}button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--in2);outline-offset:2px}header :focus-visible,.hero :focus-visible{outline-color:var(--ku);outline-offset:-3px}
+main:focus{outline:0}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{background:var(--gelap);color:#fff;display:grid}
+.hero h1{color:#fff;margin-bottom:.35em}.hero p{color:#dcd8f5;font-size:19px}
+.hero .teks{padding-block:clamp(24px,4vw,44px)}.hero svg{display:block;width:100%;height:auto;max-height:52vh;background:#0b2a63}
+.hero .btn:not(.utama){background:transparent;color:#fff;border-color:#fff}
+.pd{background:#fff0a3;color:#3d3000;border-radius:3px;padding:0 6px;font-size:.88em;font-weight:600;white-space:nowrap}
+.daftar{list-style:none;margin:0;padding:0;max-width:none}
+.daftar li{margin:0;border-top:1px solid var(--gr)}.daftar li:last-child{border-bottom:1px solid var(--gr)}
+.daftar a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;text-decoration:none;color:var(--ink)}
+.daftar a:hover{background:var(--lem)}.daftar b{font:600 21px/1.2 var(--h);color:var(--in);display:block}
+.no{font:700 34px/1 var(--h);color:var(--in);text-align:center}.kecil{font-size:15px;color:var(--sub)}
+.st{font-size:15px;font-weight:600;color:var(--sub);text-align:right}.st.ok{color:var(--ok)}
+.bar{height:10px;background:var(--gr);border-radius:5px;overflow:hidden;margin:8px 0 6px}.bar i{display:block;height:100%;background:var(--in2)}
+.lem{background:var(--lem)}
+.kol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px)}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin:0 0 1em}.dua>div{background:var(--lem);padding:16px 18px;border-radius:6px}.dua p{margin:0}
+.scroll{overflow-x:auto;margin:0 0 1.2em}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--gr)}th{font:600 16px/1.3 var(--h);color:#fff;background:var(--in)}
+blockquote{margin-inline:0;background:var(--lem);padding:16px 20px;border-radius:6px}
+.dialog{background:var(--gelap);color:#fff;padding:16px 16px 12px 40px;border-radius:6px}
+.cek{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--gr);cursor:pointer;max-width:75ch}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--in)}
+label.f{display:block;font-weight:600;margin-bottom:16px}label.f small{display:block;font-weight:400;font-size:15px;color:var(--sub)}
+input[type=text],textarea,select{font:16px/1.5 inherit;font-family:inherit;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid #8781ab;border-radius:6px;background:#fff;color:var(--ink);margin-top:5px}textarea{min-height:96px;resize:vertical}
+input[type=range]{width:100%;height:44px;accent-color:var(--in);margin:0}
+.sim{border:2px solid var(--in);border-radius:8px;overflow:hidden;background:#fff;margin:0 0 1.2em}
+.sim svg{display:block;width:100%;height:auto;background:#0b2a63;touch-action:manipulation}.sim .isi{padding:16px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.sim .alat{padding:12px 16px 0}.sim .alat button{padding:8px 12px}
+.sim fieldset{border:0;padding:0;margin:0}legend{font:600 19px/1.2 var(--h);color:var(--in);padding:0;margin-bottom:6px}
+.sim label{display:block;font-size:16px;margin-bottom:6px}.hasil{list-style:none;padding:0;margin:0}.hasil li{padding:8px 0;border-top:1px solid var(--gr)}.hasil b{color:var(--in)}
+.hasil .bebas b{color:var(--no)}
+g.klik{cursor:pointer}
+.video{aspect-ratio:16/9;width:100%;max-width:820px;background:var(--gelap);color:#fff;display:grid;place-content:center;text-align:center;padding:16px;border-radius:8px;margin:0 0 1.4em}.video h4{color:var(--ku)}.video p{margin:0;max-width:44ch}video.video{padding:0}
+.soal{border:0;border-top:2px solid var(--in);padding:14px 0 8px;margin:0 0 14px}.soal legend{float:left;width:100%;font:600 20px/1.3 var(--h)}.soal legend+*{clear:both}
+.opsi{display:flex;gap:12px;padding:10px 12px;border-radius:6px;cursor:pointer}.opsi:hover{background:var(--lem)}.opsi.benar{background:#dff3ea}.opsi.salah{background:#fbe3e4}
+.bahas{padding:8px 12px;margin:6px 0 0}.nilai{padding:18px 20px;border-radius:8px;background:var(--in);color:#fff;margin-bottom:20px}.nilai b{font:700 40px/1 var(--h);color:var(--ku);display:block;margin-bottom:6px}.nilai p{margin:0}
+.slot{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.slot span{width:44px;height:44px;border:2px dashed #8781ab;border-radius:6px;display:grid;place-items:center;font:700 20px var(--h)}.slot .isi1{border:2px solid var(--in);background:var(--ku)}
+.ya{color:var(--ok);font-weight:600}.tdk{color:var(--no);font-weight:600}
+#sert canvas,#sert img{width:100%;max-width:900px;height:auto;display:block;border:1px solid var(--gr);margin-bottom:14px}
+footer{background:var(--gelap);color:#dcd8f5}footer p{max-width:none;margin-bottom:.4em}footer a{color:var(--ku)}
+.galat{color:var(--no);font-weight:600;min-height:1.6em}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}.hero .teks{padding-left:max(16px,calc((100vw - 1160px)/2));padding-right:36px;align-self:center}.hero svg{height:100%;max-height:none;min-height:430px}}
+@media(max-width:600px){body{font-size:16px}.st{grid-column:2;text-align:left}.daftar a{grid-template-columns:40px minmax(0,1fr);row-gap:4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--gr)}.stack td{border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--sub)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(min-width:960px){.sim{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto auto auto 1fr}.sim .isi{grid-column:2;grid-row:1/5;grid-template-columns:minmax(0,1fr);align-content:start;border-left:1px solid var(--gr)}.sim>p{grid-column:1;padding-top:12px!important}}
+.sim .lap{padding:16px 16px 0}.sim .lap+.isi{border-top:0}
+</style><script defer src="/_vercel/insights/script.js"></script></head><body>
+<header><div class="atas w"><a href="#beranda">Olah Gerak Tolak dan Sandar</a><img class="logo" alt="KABUZEN" src="data:image/webp;base64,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"></div><nav class="w" aria-label="Halaman"></nav></header>
+<main tabindex="-1"></main>
+<footer class="w band"><p><b>KABUZEN</b>. Materi: Laksma Arif Badrudin (bidang kemaritiman dan kecakapan pelaut).</p><p>WhatsApp 0811 810 2019. YouTube <a href="https://www.youtube.com/@MasterKabuzen">@MasterKabuzen</a></p></footer>
+<script>
+/* Isi LMS. Token {PD} menjadi penanda "perlu diperiksa". Pada kuis, pilihan pertama selalu kunci; aplikasi mengacak letaknya. */
+const ANIMASI = { src: '/video/animasi-peta-tali-16x9.mp4', poster: '/img/video/animasi-peta-tali-16x9.webp', takarir: `WEBVTT
+
+00:00:00.600 --> 00:00:02.980
+Satu kapal, enam tali.
+
+00:00:03.230 --> 00:00:06.360
+Tali mana yang menahan kapal agar tidak maju?
+
+00:00:06.610 --> 00:00:09.100
+Mana yang menahan agar tidak mundur?
+
+00:00:09.350 --> 00:00:13.060
+Dan mana yang menahannya agar tidak menjauh dari dermaga?
+
+00:00:15.600 --> 00:00:17.640
+Mari kita mulai dari posisi.
+
+00:00:18.190 --> 00:00:20.510
+Tali 1 berada di haluan.
+
+00:00:21.160 --> 00:00:26.170
+Lalu berturut-turut ke arah tengah kapal, Tali 2 dan Tali 3.
+
+00:00:26.820 --> 00:00:32.210
+Tali 4 berada di tengah kapal, dan berlanjut ke buritan melalui Tali 5.
+
+00:00:32.860 --> 00:00:34.920
+Tali 6 berada di buritan.
+
+00:00:35.570 --> 00:00:38.460
+Penomoran selalu dari haluan ke buritan.
+
+00:00:45.200 --> 00:00:47.320
+Sekarang perhatikan warnanya.
+
+00:00:47.670 --> 00:00:52.530
+Tali ganjil, yaitu Tali 1, 3, dan 5, berwarna kuning.
+
+00:00:52.880 --> 00:00:55.510
+Tali ini menahan kapal agar tidak mundur.
+
+00:01:00.760 --> 00:01:05.410
+Tali genap, yaitu Tali 2, 4, dan 6, berwarna putih.
+
+00:01:05.760 --> 00:01:08.290
+Tali ini menahan kapal agar tidak maju.
+
+00:01:13.540 --> 00:01:17.190
+Bila keduanya terpasang, kapal tertahan di kedua arah.
+
+00:01:23.933 --> 00:01:27.573
+Bagaimana bila kapal terdorong menjauh dari dermaga?
+
+00:01:29.323 --> 00:01:32.523
+Di sinilah Tali 3 dan Tali 4 berperan.
+
+00:01:32.873 --> 00:01:36.653
+Keduanya adalah penahan utama agar kapal tidak menjauh.
+
+00:01:40.403 --> 00:01:45.223
+Tali 2 dan Tali 5 memperkuat penahan gerak maju dan mundur kapal.
+
+00:01:51.067 --> 00:01:55.807
+Sekarang kita lihat apa yang terjadi saat tali dilepas.
+
+00:01:56.357 --> 00:02:00.687
+Bila tali genap dilepas, kapal tidak lagi tertahan maju.
+
+00:02:06.437 --> 00:02:10.827
+Bila tali ganjil dilepas, kapal tidak lagi tertahan mundur.
+
+00:02:16.577 --> 00:02:22.987
+Bila semua tali dilepas, kapal bergerak oleh mesin, kemudi, angin, dan arus.
+
+00:02:26.237 --> 00:02:30.727
+Karena itu urutan memasang dan melepas tali harus direncanakan.
+
+00:02:35.667 --> 00:02:38.057
+Kondisi di lapangan selalu berubah.
+
+00:02:38.807 --> 00:02:41.987
+Angin dari segala arah, hingga 20 knot.
+
+00:02:42.737 --> 00:02:45.447
+Arus dari nol hingga 3 knot.
+
+00:02:47.197 --> 00:02:49.477
+Kapal akan bergeser ke arah mana?
+
+00:02:50.727 --> 00:02:52.667
+Tali mana yang kamu utamakan?
+
+00:02:53.917 --> 00:02:55.407
+Cobalah di simulator.` }; // berkas video dan gambar berada di samping index.html
+
+const CAPAIAN = [
+ ['C1','Menilai pengaruh angin dan arus saat tolak dan sandar, lalu menentukan sisi serta arah pendekatan.'],
+ ['C2','Menjelaskan fungsi Tali 1 sampai 6 dan menentukan urutan pemakaiannya saat sandar dan tolak.'],
+ ['C3','Menyusun rencana tolak dan sandar untuk briefing anjungan: kondisi lingkungan, urutan tali, dan rencana cadangan.'],
+ ['C4','Menerapkan perintah kemudi dan perubahan throttle mesin yang baku, jelas, dan berurutan.'],
+ ['C5','Menganalisis pemakaian tali, kemudi, dan mesin untuk gerak maju, mundur, dan putar di dekat dermaga.'],
+ ['C6','Mengomunikasikan perintah dan laporan secara tertutup antara anjungan, haluan, buritan, dan kamar mesin.'],
+ ['C7','Mengevaluasi pelaksanaan tolak dan sandar serta menentukan tindakan koreksi.']];
+
+const TABEL_TALI = `<div class="scroll"><table class="stack"><thead><tr><th>Tali</th><th>Posisi</th><th>Menahan kapal agar tidak</th><th>Peran tambahan</th></tr></thead><tbody>
+<tr><td><b>Tali 1</b></td><td>Haluan</td><td>Mundur</td><td>Tidak ada</td></tr>
+<tr><td><b>Tali 2</b></td><td>Dari haluan ke arah tengah kapal</td><td>Maju</td><td>Memperkuat penahan maju/mundur</td></tr>
+<tr><td><b>Tali 3</b></td><td>Dari haluan ke arah tengah kapal, setelah Tali 2</td><td>Mundur</td><td>Penahan utama agar kapal tidak menjauh dari dermaga</td></tr>
+<tr><td><b>Tali 4</b></td><td>Tengah kapal</td><td>Maju</td><td>Penahan utama agar kapal tidak menjauh dari dermaga</td></tr>
+<tr><td><b>Tali 5</b></td><td>Dari tengah kapal ke arah buritan</td><td>Mundur</td><td>Memperkuat penahan maju/mundur</td></tr>
+<tr><td><b>Tali 6</b></td><td>Buritan</td><td>Maju</td><td>Tidak ada</td></tr></tbody></table></div>`;
+
+const TABEL_MESIN = `<div class="scroll"><table class="stack"><thead><tr><th>Perintah</th><th>Kecenderungan gerak kapal</th></tr></thead><tbody>
+<tr><td><b>2 mesin maju</b></td><td>Kapal bergerak maju.</td></tr>
+<tr><td><b>2 mesin mundur</b></td><td>Kapal bergerak mundur.</td></tr>
+<tr><td><b>Mesin kanan maju</b></td><td>Kapal maju, haluan cenderung ke kiri.</td></tr>
+<tr><td><b>Mesin kiri maju</b></td><td>Kapal maju, haluan cenderung ke kanan.</td></tr>
+<tr><td><b>Mesin kanan mundur</b></td><td>Kapal mundur, haluan cenderung ke kanan.</td></tr>
+<tr><td><b>Mesin kiri mundur</b></td><td>Kapal mundur, haluan cenderung ke kiri.</td></tr>
+<tr><td><b>Mesin kanan maju, kiri mundur</b></td><td>Haluan cenderung berputar ke kiri.</td></tr>
+<tr><td><b>Mesin kiri maju, kanan mundur</b></td><td>Haluan cenderung berputar ke kanan.</td></tr></tbody></table></div>`;
+
+const MODUL = [
+{ no:1, judul:'Pengaruh Angin dan Arus pada Kapal Cepat', cap:['C1'], jam:3,
+ tujuan:['Membedakan bagian kapal yang didorong angin dan yang terbawa arus.','Menguraikan arah angin dan arus menjadi dorongan maju, mundur, menjauh, atau merapat.','Menentukan sisi dan arah pendekatan berdasarkan dorongan itu.'],
+ uraian:`<h3>Dua dorongan yang bekerja di tempat berbeda</h3>
+<p>Angin menekan bagian kapal di atas air: lambung, anjungan, dan bangunan atas. Arus membawa badan air tempat kapal terapung, sehingga kapal ikut terbawa. Karena itu keduanya dinilai terpisah dahulu, baru digabungkan.</p>
+<h3>Uraikan menjadi empat kata</h3>
+<p>Di dekat dermaga, seorang komandan tidak cukup tahu bahwa angin datang dari arah tertentu. Yang dibutuhkan adalah akibatnya bagi kapal: terdorong <b>maju</b>, <b>mundur</b>, <b>menjauh</b> dari dermaga, atau <b>merapat</b> ke dermaga. Angin dinyatakan dari mana ia datang, sedangkan arus dinyatakan ke mana ia mengalir. Kekeliruan membaca keduanya menghasilkan rencana yang terbalik.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Yang diamati</th><th>Akibat bagi kapal di dermaga</th></tr></thead><tbody>
+<tr><td><b>Angin datang dari haluan</b></td><td>Terdorong mundur.</td></tr>
+<tr><td><b>Angin datang dari buritan</b></td><td>Terdorong maju.</td></tr>
+<tr><td><b>Angin datang dari arah dermaga</b></td><td>Terdorong menjauh.</td></tr>
+<tr><td><b>Angin datang dari arah air</b></td><td>Terdorong merapat.</td></tr>
+<tr><td><b>Arus mengalir ke arah haluan</b></td><td>Terbawa maju.</td></tr>
+<tr><td><b>Arus mengalir ke arah buritan</b></td><td>Terbawa mundur.</td></tr></tbody></table></div>
+<p>Angin atau arus yang serong memberi dua dorongan sekaligus. Angin dari arah dermaga agak ke haluan, misalnya, mendorong kapal menjauh dan mundur.</p>
+<h3>Mengapa kapal cepat perlu perhatian lebih awal</h3>
+<p>Di dekat dermaga, kapal cepat justru bergerak pelan. Pada laju rendah, aliran air di kemudi berkurang dan pengaruh angin serta arus menjadi lebih terasa dibandingkan dengan pengaruh kemudi. FPB acuan juga tidak memiliki bow thruster, sehingga haluan yang terbawa angin harus dilawan dengan mesin, kemudi, dan tali. Komandan perlu memberi perintah sebelum penyimpangan menjadi besar.</p>
+<h3>Contoh</h3>
+<p>FPB sandar lambung kiri. Angin datang dari arah dermaga dan arus mengalir dari haluan ke buritan. Angin mendorong kapal menjauh, arus mendorong kapal mundur. Dua kata itu, menjauh dan mundur, langsung mengarahkan perhatian ke tali yang harus diutamakan pada Modul 2.</p>
+<h3>Menentukan sisi dan arah pendekatan</h3>
+<p>Mulailah dari arus. Bila ada pilihan, datanglah dengan haluan melawan arus karena laju terhadap dermaga lebih mudah dikurangi. Setelah itu periksa angin. Angin yang mendorong merapat menuntut kapal dijaga agar tidak menyentuh dermaga terlalu cepat. Angin yang mendorong menjauh menuntut tali pertama siap lebih awal. Bila sisi sandar sudah ditentukan pihak pelabuhan, yang dapat dipilih tinggal arah datang, waktu, dan persiapan talinya.</p>
+<h3>Bila dorongan berlawanan</h3>
+<p>Angin dapat mendorong maju ketika arus mendorong mundur. Mana yang lebih kuat pada FPB bergantung pada data kapal yang belum tersedia {PD}. Sikap yang aman adalah merencanakan kedua kemungkinan dan mengamati gerak kapal yang sebenarnya.</p>`,
+ kerangka:['Membaca angin dan arus',['Dari mana angin datang, dan berapa kecepatannya?','Ke mana arus mengalir, sejajar atau melintang terhadap dermaga?','Angin mendorong kapal ke mana: maju, mundur, menjauh, atau merapat?','Arus mendorong kapal ke mana?','Apakah keduanya searah atau berlawanan?','Sisi sandar dan arah pendekatan mana yang membuat kapal paling mudah dikendalikan?']],
+ kegiatan:['Di simulator, tekan Acak lima kali dan sebutkan arah dorongan sebelum membaca keterangannya.','Catat satu kondisi ketika angin dan arus searah, dan satu ketika berlawanan.','Tulis sisi sandar dan arah pendekatan yang Anda pilih untuk kedua kondisi itu, beserta alasannya.'], sim:'tali',
+ kuis:[
+ ['Bagian kapal mana yang terutama didorong angin?',['Lambung di atas air, anjungan, dan bangunan atas','Lambung di bawah garis air','Baling-baling dan daun kemudi','Tali yang terpasang di dermaga'],'Angin bekerja pada bagian di atas air, sedangkan arus membawa badan air tempat kapal terapung.'],
+ ['Kapal sandar di dermaga dan angin datang dari arah dermaga. Ke mana kapal terdorong?',['Menjauh dari dermaga','Merapat ke dermaga','Maju sepanjang dermaga','Mundur sepanjang dermaga'],'Angin dinyatakan dari mana datangnya. Angin dari dermaga mendorong kapal ke arah air, yaitu menjauh.'],
+ ['Arus mengalir dari haluan ke buritan. Ke mana kapal terdorong?',['Mundur','Maju','Menjauh dari dermaga','Merapat ke dermaga'],'Arus dinyatakan ke mana ia mengalir. Arus ke arah buritan membawa kapal mundur.'],
+ ['Angin mendorong kapal maju, arus mendorong kapal mundur. Sikap mana yang tepat?',['Menyiapkan rencana untuk kedua kemungkinan dan mengamati gerak kapal','Menganggap angin selalu lebih kuat','Menganggap arus selalu lebih kuat','Menganggap keduanya pasti saling meniadakan'],'Tanpa data kapal, mana yang lebih kuat tidak boleh dianggap pasti. Rencana harus mencakup kedua kemungkinan.'],
+ ['Mengapa arah angin dan arus diuraikan menjadi maju, mundur, menjauh, atau merapat?',['Karena keempat arah itu langsung berhubungan dengan tali yang harus menahan','Karena kecepatan angin tidak perlu diketahui','Karena arus hanya mengalir sejajar dermaga','Karena mesin tidak dipakai di dekat dermaga'],'Tiap arah dorongan dihadapi tali tertentu, sehingga uraian itu menjadi dasar urutan tali.']]},
+
+{ no:2, judul:'Tali 1-6: Posisi dan Fungsi', cap:['C2'], jam:4,
+ tujuan:['Menyebutkan posisi Tali 1 sampai 6 dari haluan ke buritan.','Menjelaskan arah gerak yang ditahan tiap tali.','Menentukan tali yang diutamakan untuk satu kondisi sandar dan tolak.'], animasi:true,
+ uraian:`<h3>Penomoran dari haluan ke buritan</h3>
+<p>Nama tali sesuai nomornya. Tali 1 berada di haluan, lalu berurutan ke arah tengah kapal, yaitu Tali 2 dan Tali 3. Tali 4 berada di tengah kapal, berlanjut ke buritan dengan Tali 5, dan Tali 6 di buritan.</p>${TABEL_TALI}
+<h3>Ganjil dan genap</h3>
+<p>Tali ganjil (1, 3, 5) menahan kapal agar tidak mundur. Tali genap (2, 4, 6) menahan kapal agar tidak maju. Bila keduanya terpasang, kapal tertahan di kedua arah.</p>
+<p>Cara mengingatnya: ketika kapal bergerak mundur, sebut "ganjil"; ketika kapal bergerak maju, sebut "genap". Latih sampai jawabannya muncul tanpa menghitung.</p>
+<h3>Menjauh dari dermaga</h3>
+<p>Tali 3 dan Tali 4 adalah penahan utama agar kapal tidak menjauh dari dermaga. Karena Tali 3 juga menahan gerak mundur dan Tali 4 juga menahan gerak maju, kedua tali ini sering menjadi pilihan pertama ketika kapal terdorong menjauh. Tali 2 dan Tali 5 memperkuat penahan gerak maju dan mundur.</p>
+<h3>Efek ketika tali dilepas</h3>
+<ul><li>Semua tali genap dilepas: kapal tidak lagi tertahan maju.</li><li>Semua tali ganjil dilepas: kapal tidak lagi tertahan mundur.</li><li>Tali 3 dan Tali 4 dilepas: penahan utama agar kapal tidak menjauh dari dermaga hilang.</li><li>Semua tali dilepas: kapal bergerak oleh mesin, kemudi, angin, dan arus.</li></ul>
+<h3>Contoh menyusun urutan</h3>
+<p>Kapal terdorong menjauh dan mundur saat sandar. Tali 3 dipasang lebih dahulu karena menjawab keduanya. Tali 4 menyusul agar kedua penahan utama lengkap dan gerak maju ikut tertahan. Setelah itu Tali 5 memperkuat penahan mundur, lalu tali lainnya dilengkapi. Saat tolak dengan dorongan yang sama, Tali 3 dipertahankan sampai akhir. Urutan resmi di satuan Anda {PD}.</p>
+<p>Letak Tali 2, 3, dan 5 pada gambar bersifat skematis. Kedudukan sebenarnya mengikuti kapal Anda.</p>`,
+ kerangka:['Memeriksa tali sebelum memberi perintah',['Kapal terdorong mundur: pastikan ada tali ganjil yang terpasang.','Kapal terdorong maju: pastikan ada tali genap yang terpasang.','Kapal terdorong menjauh: utamakan Tali 3 dan Tali 4.','Perlu penguatan maju/mundur: siapkan Tali 2 dan Tali 5.','Sebelum melepas satu tali, sebutkan tali mana yang masih menahan arah dorongan.']],
+ kegiatan:['Menyebutkan posisi Tali 1 sampai 6 tanpa melihat tabel.','Mengurutkan tali untuk 2 skenario sandar.','Mengurutkan tali untuk 2 skenario tolak.'], sim:'tali', urut:true,
+ kuis:[
+ ['Di mana posisi Tali 1 dan Tali 6?',['Tali 1 di haluan, Tali 6 di buritan','Tali 1 di buritan, Tali 6 di haluan','Keduanya di tengah kapal','Tali 1 di tengah kapal, Tali 6 di haluan'],'Penomoran selalu dari haluan ke buritan.'],
+ ['Tali mana yang menahan kapal agar tidak mundur?',['Tali 1, 3, dan 5','Tali 2, 4, dan 6','Tali 1, 2, dan 3','Tali 4, 5, dan 6'],'Tali ganjil menahan kapal agar tidak mundur.'],
+ ['Semua tali genap dilepas. Gerak apa yang tidak lagi tertahan?',['Maju','Mundur','Merapat ke dermaga','Tidak ada perubahan'],'Tali genap menahan gerak maju. Bila semuanya dilepas, kapal bebas bergerak maju.'],
+ ['Tali mana yang menjadi penahan utama agar kapal tidak menjauh dari dermaga?',['Tali 3 dan Tali 4','Tali 1 dan Tali 6','Tali 2 dan Tali 5','Tali 5 dan Tali 6'],'Tali 3 dan Tali 4 adalah penahan utama agar kapal tidak menjauh dari dermaga.'],
+ ['Apa peran tambahan Tali 2 dan Tali 5?',['Memperkuat penahan gerak maju dan mundur','Menjadi penahan utama agar kapal tidak menjauh','Menggantikan Tali 1 dan Tali 6','Mendorong kapal merapat ke dermaga'],'Tali 2 dan Tali 5 memperkuat penahan maju/mundur.']]},
+
+{ no:3, judul:'Perintah Kemudi dan Throttle dari Anjungan', cap:['C4','C6'], jam:3,
+ tujuan:['Mengucapkan perintah mesin yang baku dengan sebutan Kanan dan Kiri serta daya Penuh dan Setengah.','Memperkirakan kecenderungan gerak kapal dua pendorongan dari tiap perintah.','Menjalankan komunikasi tertutup: perintah, ulangan, pelaksanaan, laporan, dan konfirmasi.'],
+ uraian:`<h3>Satu perintah, satu arti</h3>
+<p>Di dekat dermaga, jarak dan waktu sempit. Perintah yang dapat ditafsirkan dua cara akan dijalankan dengan cara yang salah pada saat yang paling buruk. Perintah mesin karena itu selalu memuat unsur yang sama: <b>mesin yang mana</b>, <b>arahnya</b>, dan <b>dayanya</b>.</p>
+<ul><li>Mesin disebut <b>Kanan</b> atau <b>Kiri</b>, bukan dengan angka. Bila keduanya sama, sebut <b>2 mesin</b>.</li><li>Arah disebut <b>maju</b> atau <b>mundur</b>.</li><li>Tingkat daya yang dibakukan adalah <b>Penuh</b> dan <b>Setengah</b>.</li></ul>
+<p>Contoh: "Mesin kanan maju", "2 mesin mundur penuh", "Mesin kanan maju, kiri mundur". Aba-aba untuk menghentikan mesin belum dibakukan dalam bahan ini {PD}.</p>
+<h3>Apa yang terjadi pada kapal</h3>
+<p>FPB acuan memiliki dua pendorongan dan tidak memiliki bow thruster. Haluan digerakkan ke samping dengan perbedaan dorongan kedua mesin, kemudi, dan tali. Pendorongan kanan yang maju mendorong sisi kanan ke depan, sehingga haluan cenderung ke kiri. Sebaliknya berlaku untuk mesin kiri.</p>${TABEL_MESIN}
+<p>Tabel ini adalah konsep umum kapal berbaling-baling ganda. Besarnya respons FPB, serta pengaruh arah putar baling-balingnya, mengikuti data kapal {PD}.</p>
+<h3>Kemudi</h3>
+<p>Kemudi bekerja karena ada aliran air yang melewatinya. Ketika kapal melaju ke depan, kemudi kanan membawa haluan ke kanan dan kemudi kiri membawa haluan ke kiri. Pada laju sangat rendah pengaruhnya berkurang, sehingga perbedaan dorongan mesin menjadi lebih berperan. Format perintah kemudi, baik penyebutan sudut maupun aba-abanya, belum ditetapkan {PD}. Gunakan format yang berlaku di satuan Anda dan jangan menciptakan format sendiri.</p>
+<h3>Komunikasi tertutup</h3>
+<p>Perintah belum selesai ketika diucapkan. Perintah selesai ketika anjungan tahu bahwa perintah itu sudah dilaksanakan. Contoh percakapan berikut menggambarkan alurnya. Susunan kata laporan yang resmi {PD}.</p>
+<ol class="dialog"><li><b>Anjungan:</b> "Mesin kanan maju setengah."</li><li><b>Kamar mesin:</b> "Mesin kanan maju setengah."</li><li><b>Kamar mesin</b>, setelah melaksanakan: "Mesin kanan sudah maju setengah."</li><li><b>Anjungan:</b> "Diterima."</li></ol>
+<p>Bila ulangan berbeda dari perintah, anjungan segera membatalkan dan mengulang perintah dari awal. Jangan memperbaiki satu kata saja, karena pendengar dapat menggabungkan dua perintah.</p>`,
+ kerangka:['Sebelum dan sesudah satu perintah',['Sebut mesinnya: Kanan, Kiri, atau 2 mesin.','Sebut arahnya: maju atau mundur.','Sebut dayanya: Penuh atau Setengah.','Tunggu ulangan yang sama persis.','Tunggu laporan pelaksanaan, lalu konfirmasi.','Amati haluan dan buritan sebelum memberi perintah berikutnya.']],
+ kegiatan:['Bacakan delapan perintah mesin di tabel, dan minta rekan mengulanginya tanpa melihat.','Lakukan satu latihan dengan ulangan yang sengaja salah, lalu perbaiki dengan mengulang perintah dari awal.','Di simulator, sebutkan kecenderungan haluan sebelum memilih tiap perintah.'], sim:'mesin',
+ kuis:[
+ ['Manakah perintah mesin yang mengikuti sebutan baku?',['"Mesin kanan maju setengah"','"Mesin satu maju setengah"','"Mesin sebelah sana maju sedikit"','"Mesin nomor dua agak maju"'],'Mesin disebut Kanan atau Kiri, bukan angka, dan dayanya Penuh atau Setengah.'],
+ ['Mesin kanan maju dan mesin kiri mundur. Ke mana haluan cenderung bergerak?',['Ke kiri','Ke kanan','Tetap lurus dan kapal maju','Tetap lurus dan kapal mundur'],'Sisi kanan terdorong ke depan dan sisi kiri ke belakang, sehingga haluan cenderung berputar ke kiri.'],
+ ['Kamar mesin mengulang "Mesin kiri maju setengah", padahal perintahnya "Mesin kanan maju setengah". Apa tindakan anjungan?',['Membatalkan dan mengulang seluruh perintah dari awal','Mengucapkan "kanan" saja','Menunggu dan melihat gerak kapal','Memberi perintah berikutnya'],'Mengulang seluruh perintah mencegah dua perintah tergabung menjadi satu di telinga pendengar.'],
+ ['Kapan sebuah perintah dianggap selesai dalam komunikasi tertutup?',['Setelah pelaksanaannya dilaporkan dan dikonfirmasi','Setelah perintah diucapkan','Setelah ulangan terdengar','Setelah perintah berikutnya diberikan'],'Ulangan membuktikan perintah didengar. Laporan pelaksanaan membuktikan perintah dikerjakan.'],
+ ['Format perintah kemudi belum ditetapkan dalam bahan ini. Sikap yang tepat adalah',['menanyakan dan memakai format yang berlaku di satuan','membuat format baru sendiri','meniru aba-aba mesin untuk kemudi','menghindari pemakaian kemudi'],'Format yang belum pasti harus diperiksa ke sumbernya. Format buatan sendiri dapat disalahartikan juru mudi.']]},
+
+{ no:4, judul:'Perencanaan dan Briefing Anjungan', cap:['C3','C6'], jam:3,
+ tujuan:['Menyusun rencana tolak atau sandar yang memuat kondisi, urutan tali, urutan perintah, dan rencana cadangan.','Menetapkan titik batal sebelum pelaksanaan dimulai.','Menyampaikan briefing singkat dan memeriksa pemahaman tiap pos.'],
+ uraian:`<h3>Rencana dibuat ketika kepala masih dingin</h3>
+<p>Ketika kapal sudah dekat dermaga, perhatian terbagi antara jarak, angin, tali, mesin, dan suara radio. Keputusan yang dapat dibuat lebih awal harus dibuat lebih awal. Itulah kegunaan rencana dan briefing.</p>
+<h3>Enam bagian rencana</h3>
+<ol><li><b>Kondisi.</b> Angin, arus, ruang gerak, dan kapal lain di sekitar dermaga.</li><li><b>Dorongan.</b> Kesimpulan satu kalimat, misalnya: "Kapal akan terdorong menjauh dan mundur."</li><li><b>Pendekatan atau arah keluar.</b> Sisi sandar, arah datang, atau bagian kapal yang dibuka lebih dahulu.</li><li><b>Urutan tali.</b> Tali pertama sampai keenam, dengan alasan untuk tali pertama.</li><li><b>Urutan perintah.</b> Perintah mesin dan kemudi yang diperkirakan akan dipakai.</li><li><b>Rencana cadangan.</b> Tanda batal, tindakan setelah batal, dan siapa yang mengucapkannya.</li></ol>
+<h3>Titik batal</h3>
+<p>Titik batal adalah keadaan yang disepakati sebelumnya: bila keadaan itu terjadi, pelaksanaan dihentikan dan kapal dibawa ke tempat aman. Contohnya, tali pertama belum terpasang ketika buritan mulai menjauh, atau satu mesin tidak merespons. Titik batal ditulis sebagai hal yang dapat dilihat, bukan perasaan. Batas angka angin dan arus untuk FPB {PD}.</p>
+<h3>Contoh briefing sandar</h3>
+<blockquote>"Kita sandar lambung kiri. Angin dari arah dermaga, arus ke arah buritan. Kapal akan terdorong menjauh dan mundur. Tali pertama Tali 3, lalu Tali 4. Haluan dan buritan melaporkan setiap tali yang sudah terpasang. Bila Tali 3 belum terpasang dan kapal mulai menjauh, kita batal dan mengulang pendekatan. Haluan, ulangi tali pertama."</blockquote>
+<p>Kalimat terakhir penting. Briefing diakhiri dengan meminta tiap pos mengulang tugasnya. Pertanyaan "Ada yang belum jelas?" hampir selalu dijawab dengan diam.</p>`,
+ kerangka:['Briefing anjungan',['Kondisi angin, arus, dan ruang gerak sudah disebutkan.','Arah dorongan disimpulkan dalam satu kalimat.','Sisi sandar atau cara keluar sudah ditetapkan.','Urutan Tali 1 sampai 6 beserta alasan tali pertama sudah disebutkan.','Titik batal dan tindakan setelah batal sudah disepakati.','Haluan, buritan, dan kamar mesin sudah mengulang tugas masing-masing.']],
+ kegiatan:['Susun rencana enam bagian untuk satu kondisi acak dari simulator.','Sampaikan briefing itu kepada rekan dalam waktu ±2 menit.','Minta tiap pos mengulang tugasnya, lalu catat bagian yang keliru diulang.'], sim:'tali',
+ kuis:[
+ ['Manakah titik batal yang paling baik ditulis?',['Tali pertama belum terpasang ketika kapal mulai menjauh','Keadaan terasa tidak nyaman','Komandan merasa ragu','Cuaca kelihatannya kurang baik'],'Titik batal harus berupa keadaan yang dapat dilihat dan disepakati semua pos.'],
+ ['Kapal akan terdorong menjauh dan mundur saat sandar. Tali pertama yang paling beralasan adalah',['Tali 3, karena menahan mundur dan menjadi penahan utama agar tidak menjauh','Tali 6, karena berada di buritan','Tali 2, karena menahan gerak maju','Tali 1, karena bernomor paling kecil'],'Tali 3 menjawab kedua dorongan sekaligus: ganjil menahan mundur, dan Tali 3 penahan utama agar tidak menjauh.'],
+ ['Cara terbaik memeriksa pemahaman pada akhir briefing adalah',['meminta tiap pos mengulang tugasnya','bertanya apakah sudah jelas','membagikan catatan tanpa dibahas','melanjutkan karena tidak ada pertanyaan'],'Ulangan menunjukkan apa yang benar-benar dipahami, sedangkan diam tidak menunjukkan apa pun.'],
+ ['Mengapa arah dorongan disimpulkan dalam satu kalimat?',['Agar semua pos memahami alasan di balik urutan tali','Agar kecepatan angin tidak perlu diukur','Agar rencana cadangan tidak diperlukan','Agar perintah mesin dapat dihilangkan'],'Pos yang memahami alasannya lebih cepat mengenali ketika keadaan tidak sesuai rencana.'],
+ ['Bagian rencana yang menjawab "apa yang kita lakukan bila gagal" adalah',['rencana cadangan','urutan tali','arah pendekatan','kondisi lingkungan'],'Rencana cadangan memuat tanda batal, tindakan sesudahnya, dan siapa yang mengucapkannya.']]},
+
+{ no:5, judul:'Teknik Sandar', cap:['C1','C2','C4','C5'], jam:4,
+ tujuan:['Memilih arah pendekatan berdasarkan dorongan angin dan arus.','Memadukan perintah mesin, kemudi, dan tali pertama saat kapal mendekati dermaga.','Menentukan kapan pendekatan dilanjutkan atau diulang.'],
+ uraian:`<h3>Tahap sandar</h3>
+<ol><li><b>Menilai.</b> Baca angin dan arus di dekat dermaga, bukan hanya di alur. Bangunan dan kapal lain dapat mengubahnya.</li><li><b>Mendekat.</b> Kurangi laju lebih awal. Kapal harus tetap dapat dikemudikan, tetapi mampu berhenti sebelum dermaga.</li><li><b>Menyejajarkan.</b> Bawa kapal sejajar dermaga dengan kemudi dan perbedaan dorongan mesin.</li><li><b>Menahan.</b> Pasang tali pertama yang menjawab dorongan, lalu tali berikutnya.</li><li><b>Menetapkan.</b> Lengkapi keenam tali dan periksa kembali arah yang tertahan.</li></ol>
+<h3>Memilih arah pendekatan</h3>
+<p>Mendekat dengan haluan melawan arus umumnya lebih mudah dikendalikan. Kapal dapat bergerak pelan terhadap dermaga sementara air tetap mengalir melewati kemudi. Bila arus datang dari buritan, kapal terbawa ke depan dan ruang untuk berhenti berkurang.</p>
+<div class="dua"><div><h4>Angin mendorong merapat</h4><p>Kapal akan terbawa ke dermaga. Sejajarkan kapal lebih awal pada jarak aman dan jaga agar tidak merapat terlalu cepat. Perhatikan gerak maju dan mundurnya.</p></div><div><h4>Angin mendorong menjauh</h4><p>Kesempatan memasang tali pertama lebih singkat. Siapkan Tali 3 dan Tali 4 sebelum mendekat, dan tetapkan titik batal bila tali pertama belum terpasang.</p></div></div>
+<h3>Contoh: haluan perlu didekatkan</h3>
+<p>FPB sandar lambung kiri, hampir berhenti, dan haluan masih terbuka. Haluan harus ke kiri. Kecenderungan itu diperoleh dengan "Mesin kanan maju, kiri mundur". Beri perintah singkat, amati, lalu beri perintah berikutnya. Gerak putar tidak berhenti seketika ketika perintah berakhir.</p>
+<h3>Tali bukan rem utama</h3>
+<p>Tali menahan kapal yang geraknya sudah terkendali. Menghentikan kapal yang masih laju dengan tali dapat membuat tali tegang berlebihan dan membahayakan awak. Awak tidak berdiri di garis tarikan tali yang sedang menegang.</p>
+<p>Laju pendekatan, jarak, dan sudut dalam angka untuk FPB {PD}.</p>`,
+ kerangka:['Sebelum tali pertama dilempar',['Laju kapal sudah terkendali dan kapal dapat berhenti.','Kapal sejajar dermaga atau sudut mendekatnya sesuai rencana.','Tali pertama sesuai arah dorongan.','Haluan dan buritan sudah melapor siap.','Awak berada di luar garis tarikan tali.','Titik batal belum tercapai.']],
+ kegiatan:['Simulator: angin mendorong menjauh. Pasang dua tali yang paling diperlukan dan jelaskan alasannya.','Simulator: sandar lambung kiri, haluan perlu ke kiri. Pilih perintah mesin yang sesuai dan ucapkan lengkap.','Simulator: tekan Acak, lalu susun urutan enam tali untuk sandar.'], sim:'mesin',
+ kuis:[
+ ['Mengapa pendekatan dengan haluan melawan arus umumnya lebih mudah dikendalikan?',['Kapal dapat pelan terhadap dermaga sementara air tetap mengalir melewati kemudi','Arus akan mendorong kapal merapat','Mesin tidak perlu dipakai lagi','Semua tali dapat dipasang bersamaan'],'Aliran air pada kemudi tetap ada walaupun laju kapal terhadap dermaga rendah.'],
+ ['Kapal sandar lambung kiri, hampir berhenti, dan haluan terbuka. Perintah mana yang cenderung membawa haluan ke dermaga?',['"Mesin kanan maju, kiri mundur"','"Mesin kiri maju, kanan mundur"','"2 mesin mundur penuh"','"2 mesin maju penuh"'],'Dermaga ada di kiri. Mesin kanan maju dan kiri mundur membuat haluan cenderung ke kiri.'],
+ ['Angin mendorong kapal menjauh saat sandar. Persiapan mana yang paling penting?',['Tali 3 dan Tali 4 siap sebelum mendekat','Tali 1 dan Tali 6 disimpan dahulu','Semua mesin dimatikan lebih awal','Tali dipasang setelah kapal menjauh'],'Tali 3 dan 4 penahan utama agar tidak menjauh, dan kesempatan memasangnya singkat.'],
+ ['Mengapa tali tidak dipakai untuk menghentikan kapal yang masih laju?',['Tali dapat tegang berlebihan dan membahayakan awak','Tali hanya berfungsi pada kapal besar','Tali genap tidak menahan gerak maju','Kapal harus selalu dihentikan kemudi'],'Laju dikendalikan dahulu dengan mesin. Tali menahan kapal yang geraknya sudah terkendali.'],
+ ['Tali pertama belum terpasang dan titik batal yang disepakati tercapai. Tindakan yang tepat adalah',['membatalkan dan mengulang pendekatan','menunggu sedikit lebih lama','menambah laju ke arah dermaga','meminta tiap pos memilih tindakan sendiri'],'Titik batal disepakati agar keputusan tidak ditawar lagi di bawah tekanan.']]},
+
+{ no:6, judul:'Teknik Tolak', cap:['C1','C2','C4','C5'], jam:4,
+ tujuan:['Menentukan bagian kapal yang dibuka lebih dahulu berdasarkan dorongan dan ruang gerak.','Menyusun urutan pelepasan tali dengan tali penahan dorongan dilepas terakhir.','Memadukan perintah mesin, kemudi, dan laporan tali saat kapal meninggalkan dermaga.'],
+ uraian:`<h3>Tolak adalah sandar yang dibaca terbalik</h3>
+<p>Saat sandar, tali yang menjawab dorongan dipasang lebih dahulu. Saat tolak, tali itu dilepas paling akhir. Pertanyaan pentingnya bukan "tali mana yang dilepas dahulu", melainkan "tali mana yang masih harus menahan sampai saat terakhir".</p>
+<h3>Tahap tolak</h3>
+<ol><li><b>Menilai.</b> Dorongan angin dan arus, kapal di depan dan di belakang, serta ruang untuk buritan.</li><li><b>Menyiapkan.</b> Mesin dan kemudi siap, jalur komunikasi diuji, dan tiap pos mengulang tugasnya.</li><li><b>Mengurangi tali.</b> Lepaskan tali yang tidak sedang menahan dorongan.</li><li><b>Membuka.</b> Jauhkan haluan atau buritan dari dermaga dengan dorongan alam, mesin, dan tali yang tersisa.</li><li><b>Lepas.</b> Lepaskan tali terakhir setelah kapal siap dikendalikan. Mesin digerakkan bila tali yang jatuh ke air sudah bebas dari baling-baling.</li></ol>
+<h3>Membuka buritan atau haluan</h3>
+<p>FPB sandar lambung kiri. Bila haluan ke kiri, buritan bergerak ke kanan, yaitu menjauh dari dermaga. Kecenderungan ini diperoleh dengan "Mesin kanan maju, kiri mundur". Karena haluan mendekat ke dermaga, haluan perlu diawasi dan dilindungi dapra. Untuk membuka haluan, kecenderungannya dibalik, dan buritan beserta baling-baling yang kini perlu diawasi.</p>
+<p>Cara tali yang tersisa ikut membentuk gerak putar bergantung pada letak tali dan data kapal {PD}. Latih pada simulator sebagai kecenderungan, bukan sebagai angka.</p>
+<h3>Bila angin membantu, dan bila tidak</h3>
+<div class="dua"><div><h4>Angin mendorong menjauh</h4><p>Kapal akan terbuka sendiri. Bahayanya, kapal terlepas sebelum siap dikendalikan. Pertahankan Tali 3 atau Tali 4 sampai mesin siap.</p></div><div><h4>Angin mendorong merapat</h4><p>Kapal tertahan di dermaga. Salah satu ujung kapal perlu dibuka dengan mesin dan kemudi. Pastikan ruangnya cukup sebelum tali terakhir dilepas.</p></div></div>`,
+ kerangka:['Sebelum tali terakhir dilepas',['Tali terakhir adalah tali yang menahan arah dorongan.','Kedua mesin sudah merespons perintah.','Ruang di haluan dan buritan sudah dilaporkan bebas.','Tali yang sudah dilepas sudah naik atau bebas dari baling-baling.','Arah gerak setelah lepas sudah disebutkan kepada semua pos.']],
+ kegiatan:['Simulator: angin menjauh dan arus mendorong maju. Lepas tali satu per satu dan pertahankan tali terakhir yang tepat.','Simulator: pilih perintah yang cenderung membuka buritan pada sandar lambung kiri.','Ucapkan urutan lengkap perintah dan laporan dari Tali pertama dilepas sampai kapal bebas.'], sim:'mesin',
+ kuis:[
+ ['Saat tolak, tali mana yang sebaiknya dilepas paling akhir?',['Tali yang menahan arah dorongan yang sedang bekerja','Tali dengan nomor terbesar','Tali yang paling dekat anjungan','Tali yang paling mudah dijangkau'],'Tali penahan dorongan menjaga kapal sampai siap dikendalikan.'],
+ ['Kapal terdorong menjauh dan maju. Tali terakhir yang paling beralasan adalah',['Tali 4','Tali 1','Tali 5','Tali 3'],'Tali 4 genap sehingga menahan maju, dan juga penahan utama agar kapal tidak menjauh.'],
+ ['Pada sandar lambung kiri, "Mesin kanan maju, kiri mundur" cenderung membuat buritan',['menjauh dari dermaga','merapat ke dermaga','tetap di tempat sementara haluan menjauh','bergerak maju sejajar dermaga'],'Haluan cenderung ke kiri, ke arah dermaga, sehingga buritan bergerak ke kanan, menjauh.'],
+ ['Angin mendorong kapal menjauh saat tolak. Bahaya utamanya adalah',['kapal terlepas sebelum siap dikendalikan','kapal tertahan di dermaga','semua tali menjadi kendur','kemudi tidak dapat digerakkan'],'Karena itu Tali 3 atau Tali 4 dipertahankan sampai mesin siap.'],
+ ['Apa yang harus dipastikan sebelum mesin digerakkan setelah tali dilepas?',['Tali sudah bebas dari baling-baling','Semua tali masih berada di air','Haluan sudah menyentuh dermaga','Laporan buritan sudah tidak diperlukan'],'Tali yang masih di air dapat terbelit baling-baling, sehingga laporan buritan sangat diperlukan.']]},
+
+{ no:7, judul:'Keadaan Menyimpang dan Evaluasi', cap:['C5','C7'], jam:3,
+ tujuan:['Mengenali tanda awal ketika pelaksanaan menyimpang dari rencana.','Menentukan tindakan koreksi yang mendahulukan keselamatan awak dan kendali kapal.','Mengevaluasi pelaksanaan dengan membandingkan rencana, kenyataan, sebab, dan koreksi.'],
+ uraian:`<h3>Penyimpangan kecil yang dibiarkan</h3>
+<p>Kebanyakan keadaan sulit di dermaga tidak datang tiba-tiba. Ada tanda awal: haluan bergerak lebih cepat dari perkiraan, laporan tali terlambat, atau ulangan perintah tidak terdengar. Komandan yang menyebutkan tanda itu dengan suara keras memberi seluruh tim kesempatan bereaksi.</p>
+<h3>Empat langkah koreksi</h3>
+<ol><li><b>Sebut.</b> Nyatakan penyimpangannya: "Kapal menjauh, Tali 3 belum terpasang."</li><li><b>Amankan.</b> Jauhkan awak dari tali yang tegang dan jaga jarak dari dermaga serta kapal lain.</li><li><b>Putuskan.</b> Lanjutkan dengan koreksi, atau batalkan bila titik batal tercapai.</li><li><b>Pastikan.</b> Tunggu ulangan dan laporan sebelum langkah berikutnya.</li></ol>
+<h3>Contoh penyimpangan</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Keadaan</th><th>Arti bagi kapal</th><th>Tindakan awal</th></tr></thead><tbody>
+<tr><td><b>Semua tali genap terlepas</b></td><td>Gerak maju tidak lagi tertahan.</td><td>Kendalikan gerak maju dengan mesin, lalu pasang kembali tali genap.</td></tr>
+<tr><td><b>Tali 3 dan Tali 4 terlepas</b></td><td>Penahan utama agar kapal tidak menjauh hilang.</td><td>Awasi jarak dari dermaga, lalu utamakan pemasangan kembali kedua tali itu.</td></tr>
+<tr><td><b>Satu mesin tidak merespons</b></td><td>Dorongan tidak seimbang dan haluan cenderung berputar.</td><td>Hentikan rangkaian perintah, laporkan, lalu jalankan rencana cadangan.</td></tr>
+<tr><td><b>Ulangan perintah tidak terdengar</b></td><td>Anjungan tidak tahu apakah perintah dilaksanakan.</td><td>Anggap perintah belum diterima dan ulangi seluruhnya.</td></tr></tbody></table></div>
+<p>Prosedur darurat resmi untuk FPB dan satuan Anda tetap menjadi pegangan utama {PD}.</p>
+<h3>Evaluasi yang menghasilkan perbaikan</h3>
+<p>Evaluasi dilakukan segera, ketika ingatan masih segar. Gunakan empat pertanyaan: apa yang direncanakan, apa yang terjadi, mengapa berbeda, dan apa yang diubah pada pelaksanaan berikutnya. Komandan sebaiknya menyebutkan kekurangannya sendiri lebih dahulu supaya pos lain berani melaporkan kekurangan mereka.</p>
+<p>Contoh: rencana menyebut Tali 3 sebagai tali pertama. Kenyataannya Tali 1 terpasang lebih dahulu karena haluan tidak mendengar perubahan rencana. Sebabnya, perubahan disampaikan tanpa meminta ulangan. Koreksinya, setiap perubahan rencana diulang oleh pos yang terkena.</p>`,
+ kerangka:['Lembar evaluasi singkat',['Rencana: apa yang seharusnya terjadi?','Kenyataan: apa yang terjadi, menurut tiap pos?','Sebab: mengapa berbeda? Cari proses, bukan orang.','Koreksi: satu perubahan yang akan dilakukan berikutnya.','Penanggung jawab koreksi sudah ditetapkan.']],
+ kegiatan:['Simulator: pasang semua tali, lalu lepas Tali 3 dan Tali 4 ketika angin mendorong menjauh. Sebutkan penyimpangan dan koreksinya.','Isi lembar evaluasi untuk satu tolak atau sandar yang pernah Anda ikuti, tanpa memuat data dinas.','Tetapkan satu koreksi yang akan Anda terapkan pada proyek akhir.'], sim:'mesin',
+ kuis:[
+ ['Langkah pertama ketika pelaksanaan menyimpang dari rencana adalah',['menyebutkan penyimpangannya dengan jelas','menunggu sampai selesai lalu dievaluasi','memberi beberapa perintah sekaligus','mencari siapa yang salah'],'Penyimpangan yang disebutkan membuat seluruh tim menyadari keadaan yang sama.'],
+ ['Tali 3 dan Tali 4 terlepas ketika angin mendorong menjauh. Risiko utamanya adalah',['kapal menjauh dari dermaga','kapal merapat terlalu cepat','kapal hanya dapat berputar','tidak ada, karena tali lain sama fungsinya'],'Keduanya penahan utama agar kapal tidak menjauh dari dermaga.'],
+ ['Ulangan perintah tidak terdengar. Apa yang dianggap anjungan?',['Perintah belum diterima dan harus diulang','Perintah pasti sudah dilaksanakan','Perintah tidak diperlukan lagi','Perintah berikutnya boleh diberikan'],'Tanpa ulangan, pelaksanaan tidak dapat dipastikan.'],
+ ['Pertanyaan evaluasi mana yang menghasilkan perbaikan?',['Mengapa berbeda, dan apa yang diubah berikutnya?','Siapa yang harus disalahkan?','Apakah semua orang sudah lelah?','Berapa lama evaluasi harus berlangsung?'],'Evaluasi mencari sebab dalam proses dan menghasilkan satu perubahan nyata.'],
+ ['Semua tali genap terlepas, tali ganjil masih terpasang. Gerak mana yang harus segera dikendalikan?',['Maju','Mundur','Merapat','Tidak ada'],'Tali ganjil hanya menahan mundur, sehingga gerak maju tidak lagi tertahan.']]}
+];
+
+const PROYEK = [
+ ['dermaga','Dermaga dan ruang gerak','Nama umum dermaga, sisi sandar, kapal atau rintangan di sekitarnya. Jangan memuat data dinas.'],
+ ['kondisi','Kondisi angin dan arus','Arah dan kecepatan yang direncanakan, beserta sumber datanya.'],
+ ['dorongan','Arah dorongan terhadap kapal','Maju, mundur, menjauh, atau merapat, untuk angin dan untuk arus.'],
+ ['sandar','Rencana sandar','Arah pendekatan, urutan Tali 1 sampai 6, alasan tali pertama, dan perintah mesin.'],
+ ['tolak','Rencana tolak','Bagian yang dibuka, urutan pelepasan tali, alasan tali terakhir, dan perintah mesin.'],
+ ['komunikasi','Pembagian pos dan komunikasi','Tugas anjungan, haluan, buritan, dan kamar mesin, serta laporan yang ditunggu.'],
+ ['cadangan','Titik batal dan rencana cadangan','Keadaan yang dapat dilihat, tindakan setelah batal, dan siapa yang mengucapkannya.'],
+ ['evaluasi','Rencana evaluasi','Hal yang akan dibandingkan antara rencana dan kenyataan.']];
+
+const RUBRIK = [
+ ['Penilaian angin dan arus','Arah dorongan tidak disebut atau terbalik.','Arah dorongan benar, tetapi tidak dihubungkan dengan rencana.','Arah dorongan benar dan menjadi dasar pendekatan serta urutan tali.'],
+ ['Urutan tali','Urutan tidak lengkap atau tanpa alasan.','Urutan lengkap, alasannya sebagian sesuai fungsi tali.','Urutan lengkap dan setiap pilihan penting sesuai fungsi tali.'],
+ ['Perintah mesin dan kemudi','Sebutan tidak baku atau dapat ditafsirkan ganda.','Sebutan baku, tetapi urutannya belum jelas.','Sebutan baku, berurutan, dan akibatnya dijelaskan.'],
+ ['Komunikasi tertutup','Tidak ada ulangan atau laporan.','Ada ulangan, tetapi laporan pelaksanaan belum lengkap.','Perintah, ulangan, laporan, dan konfirmasi lengkap untuk tiap pos.'],
+ ['Titik batal dan cadangan','Tidak ada atau tidak dapat diamati.','Dapat diamati, tetapi tindakan sesudahnya belum jelas.','Dapat diamati, disepakati, dan tindakan sesudahnya jelas.']];
+
+const URUT = [
+ {id:'s1',jenis:'Sandar',judul:'Sandar 1',kondisi:'Angin mendorong kapal menjauh, arus mendorong kapal mundur.',cek:o=>[[o[0]===3,'Tali pertama menahan mundur sekaligus menjauh, yaitu Tali 3.'],[o.slice(0,3).includes(4),'Tali 4, penahan utama lainnya, termasuk tiga tali pertama.']]},
+ {id:'s2',jenis:'Sandar',judul:'Sandar 2',kondisi:'Angin mendorong kapal merapat, arus mendorong kapal maju.',cek:o=>[[o[0]%2===0,'Tali pertama adalah tali genap, karena kapal terdorong maju.'],[o.slice(0,3).some(n=>n%2),'Ada tali ganjil dalam tiga tali pertama, sehingga kedua arah tertahan.']]},
+ {id:'t1',jenis:'Tolak',judul:'Tolak 1',kondisi:'Angin mendorong kapal menjauh, arus mendorong kapal maju.',cek:o=>[[o[5]===4,'Tali yang dilepas terakhir menahan maju sekaligus menjauh, yaitu Tali 4.'],[o.slice(3).includes(3),'Tali 3, penahan utama lainnya, termasuk tiga tali yang dilepas terakhir.']]},
+ {id:'t2',jenis:'Tolak',judul:'Tolak 2',kondisi:'Angin mendorong kapal merapat, arus mendorong kapal mundur.',cek:o=>[[o[5]%2===1,'Tali yang dilepas terakhir adalah tali ganjil, karena kapal terdorong mundur.'],[o.slice(3).some(n=>n%2===0),'Ada tali genap dalam tiga tali terakhir, sehingga kedua arah masih tertahan.']]}];
+</script>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pd=t=>t.replaceAll('{PD}','<span class="pd">perlu diperiksa</span>');
+const acak=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LULUS=80, KUNCI='kabuzen-olah-gerak-v1', JML_UJIAN=20;
+const kosong=()=>({v:1,t:0,nama:'',satuan:'',daftar:'',keg:{},kuis:{},proyek:{},ujian:null,ujianTgl:'',coba:0});
+let S=kosong(), U={sim:null,kuis:{},urut:{},form:{}};
+
+/* ---------- penyimpanan: perangkat ini, dan akun peserta bila halaman mengizinkan ---------- */
+let awan=null, jeda=0;
+try{const x=JSON.parse(localStorage.getItem(KUNCI));if(x&&x.v===1)S={...kosong(),...x}}catch{}
+function simpan(){S.t=Date.now();try{localStorage.setItem(KUNCI,JSON.stringify(S))}catch{}
+  if(awan){clearTimeout(jeda);jeda=setTimeout(kirim,900)}}
+let sibuk=false,lagi=false;
+async function kirim(){if(!awan)return;if(sibuk){lagi=true;return}sibuk=true;
+  try{await awan.set(JSON.parse(JSON.stringify(S)))}catch{awan=null}
+  sibuk=false;if(lagi){lagi=false;kirim()}}
+async function sambung(){try{const c=window.claude;if(!c?.use)return;
+  const [db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;const d=db.doc('data/users/'+id+'/lms');
+  const s=await d.get();if(s.metadata?.fromCache&&!s.exists)return;awan=d;
+  const x=s.exists?s.data():null;
+  if(x&&x.v===1&&x.t>S.t){S={...kosong(),...JSON.parse(JSON.stringify(x))};try{localStorage.setItem(KUNCI,JSON.stringify(S))}catch{}
+    if(!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))tampil(false)}
+  else if(S.t)kirim();
+}catch{}}
+let unduhan;try{unduhan=window.claude?.use?window.claude.use('downloads').catch(()=>null):null}catch{}
+
+/* ---------- kemajuan ---------- */
+const lulusKuis=n=>(S.kuis[n]||0)>=LULUS;
+const kegSelesai=m=>m.kegiatan.every((_,i)=>S.keg[m.no+'-'+i]);
+const modulSelesai=m=>lulusKuis(m.no)&&kegSelesai(m);
+const proyekSelesai=()=>PROYEK.every(p=>(S.proyek[p[0]]||'').trim().length>=10);
+const ujianLulus=()=>(S.ujian||0)>=LULUS;
+const syarat=()=>[...MODUL.map(m=>['Modul '+m.no+': kuis lulus dan kegiatan dicentang',modulSelesai(m),'#modul-'+m.no]),['Proyek akhir terisi lengkap',proyekSelesai(),'#proyek']];
+const persen=()=>{const a=[...syarat().map(x=>x[1]),ujianLulus()];return Math.round(a.filter(Boolean).length/a.length*100)};
+
+/* ---------- simulator ---------- */
+const TALI={1:[520,146,592],2:[455,130,405],3:[345,126,395],4:[295,126,245],5:[180,126,230],6:[106,126,40]};
+const PM=['2 mesin maju','2 mesin mundur','Mesin kanan maju','Mesin kiri maju','Mesin kanan mundur','Mesin kiri mundur','Mesin kanan maju, kiri mundur','Mesin kiri maju, kanan mundur'];
+const EM=[[1,0],[-1,0],[1,1],[1,-1],[-1,-1],[-1,1],[0,1],[0,-1]]; // [maju, putar haluan ke kiri]
+const simBaru=()=>({tali:[1,2,3,4,5,6],angin:10,arah:300,arus:1,sudut:0,sejajar:'buritan',lintang:'menjauh',mesin:-1,daya:'Setengah',kemudi:'Tengah'});
+U.sim=simBaru();
+function hitung(s,mesin){ // hanya aturan inti; dorongan berlawanan tidak diputuskan
+  const maju=[],mundur=[],jauh=[],rapat=[],r=Math.PI/180;
+  if(s.angin>0){const f=-Math.cos(s.arah*r),j=-Math.sin(s.arah*r);if(Math.abs(f)>.2)(f>0?maju:mundur).push('angin');if(Math.abs(j)>.2)(j>0?jauh:rapat).push('angin')}
+  if(s.arus>0){if(Math.cos(s.sudut*r)>.2)(s.sejajar==='haluan'?maju:mundur).push('arus');if(Math.sin(s.sudut*r)>.2)(s.lintang==='menjauh'?jauh:rapat).push('arus')}
+  let putar=0,catat='';
+  if(mesin&&s.mesin>=0){const [f,p]=EM[s.mesin];putar=p;if(f)(f>0?maju:mundur).push('mesin');
+    if(s.kemudi!=='Tengah'){const k=s.kemudi==='Kiri'?1:-1;
+      if(f>0){if(p&&p!==k){putar=0;catat='Mesin dan kemudi memutar ke arah berlawanan. Hasil akhirnya {PD}.'}else putar=k}
+      else catat='Pengaruh kemudi ketika kapal tidak bergerak maju {PD}.'}}
+  const T=s.tali,ada=n=>T.includes(n),daf=a=>a.map(n=>'Tali '+n).join(', '),H=[],aktif=new Set();let dx=0,dy=0;
+  const oleh=a=>'Pendorong: '+a.join(' dan ')+'. ';
+  if(maju.length&&mundur.length)H.push(['Maju atau mundur','Dorongan berlawanan ('+maju.join(' dan ')+' maju, '+mundur.join(' dan ')+' mundur). Mana yang lebih kuat {PD}. Siapkan tali ganjil dan genap.',0]);
+  else if(maju.length||mundur.length){const mj=maju.length>0,t=T.filter(n=>n%2===(mj?0:1)),kuat=mj?2:5,nm=mj?'maju':'mundur';t.forEach(n=>aktif.add(n));
+    if(t.length)H.push(['Dorongan '+nm+' tertahan',oleh(mj?maju:mundur)+'Ditahan '+daf(t)+(ada(kuat)?'. Tali '+kuat+' memperkuat.':'.'),0]);
+    else{dx=mj?1:-1;H.push(['Kapal bergerak '+nm,oleh(mj?maju:mundur)+'Tidak ada tali '+(mj?'genap':'ganjil')+' yang menahan.',1])}}
+  else H.push(['Maju atau mundur','Tidak ada dorongan yang berarti.',0]);
+  if(jauh.length&&rapat.length)H.push(['Menjauh atau merapat','Dorongan berlawanan. Mana yang lebih kuat {PD}. Siapkan Tali 3 dan Tali 4.',0]);
+  else if(jauh.length){const t=[3,4].filter(ada);t.forEach(n=>aktif.add(n));
+    if(t.length===2)H.push(['Dorongan menjauh tertahan',oleh(jauh)+'Kedua penahan utama, Tali 3 dan Tali 4, terpasang.',0]);
+    else if(t.length)H.push(['Dorongan menjauh tertahan sebagian',oleh(jauh)+'Hanya Tali '+t[0]+' yang terpasang. Lengkapi dengan Tali '+(7-t[0])+'.',0]);
+    else{dy=1;H.push(['Kapal menjauh dari dermaga',oleh(jauh)+'Penahan utama, Tali 3 dan Tali 4, tidak terpasang.',1])}}
+  else if(rapat.length)H.push(['Kapal terdorong merapat',oleh(rapat)+'Kapal tetap di sisi dermaga.',0]);
+  else H.push(['Menjauh atau merapat','Tidak ada dorongan yang berarti.',0]);
+  let rot=0;
+  if(mesin){const a=putar>0?'kiri':'kanan';
+    if(putar){H.push(['Haluan cenderung ke '+a,T.length?'Tali masih terpasang. Pengaruh tali pada gerak putar {PD}, sehingga gambar tidak diputar.':'Tidak ada tali yang menahan.',0]);if(!T.length)rot=-putar*5}
+    if(catat)H.push(['Kemudi',catat,0])}
+  return {H,dx,dy,rot,aktif};
+}
+const kapalSvg=`<path d="M80 128Q74 168 80 208L400 212Q505 208 565 168Q505 128 400 124Z" fill="#8a94a3" stroke="#dfe5ec" stroke-width="3"/><path d="M88 137Q84 168 88 199L398 203Q490 199 541 168Q490 137 398 133Z" fill="#6f7a8a"/><path d="M205 146H345L378 158V178L345 190H205Z" fill="#aab4c1"/><path d="M205 178H378V178L345 190H205Z" fill="#7f8a99"/><path d="M318 151H345L369 161V175L345 185H318Z" fill="#1c2740"/><circle cx="262" cy="168" r="12" fill="#dfe5ec"/><path d="M262 150V186M250 168H274" stroke="#566173" stroke-width="3"/><circle cx="446" cy="168" r="14" fill="#9aa5b3"/><path d="M446 168H486" stroke="#dfe5ec" stroke-width="5"/><rect x="110" y="152" width="58" height="32" rx="5" fill="#5c6777"/>`;
+const svgSim=id=>`<svg viewBox="0 0 640 400" role="group" aria-label="Kapal di dermaga tampak atas, haluan di kanan"><rect width="640" height="400" fill="#0b2a63"/><g stroke="#1d4a8f" stroke-width="3" fill="none"><path d="M0 250q40-10 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0"/><path d="M0 385q40-10 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0"/></g><rect width="640" height="84" fill="#8d939c"/><rect y="76" width="640" height="10" fill="#5d636c"/><text x="20" y="36" font-size="25" fill="#17123a" font-family="Saira Semi Condensed,Arial" font-weight="600">Dermaga</text>${Object.values(TALI).map(t=>`<circle cx="${t[2]}" cy="62" r="8" fill="#2a2f3a"/>`).join('')}<g class="kapal">${kapalSvg}</g><g class="tali"></g><g class="pa" stroke="#fff" fill="#fff"><path d="M0-38V26" stroke-width="7"/><path d="M-15 16L0 42L15 16Z"/></g><g class="pr" stroke="#8fdcff" fill="#8fdcff"><path d="M0-38V26" stroke-width="7"/><path d="M-15 16L0 42L15 16Z"/></g><g font-family="Saira Semi Condensed,Arial" font-weight="600" font-size="25"><text class="ta" x="124" y="326" fill="#fff"></text><text class="tr" x="424" y="326" fill="#8fdcff"></text></g></svg>`;
+const talaan=new Set();
+function pasangSim(el,mesin){
+  const s=U.sim,p=el.id;
+  el.className='sim';
+  el.innerHTML=svgSim(p)+`<div class="alat baris" role="group" aria-label="Pasang atau lepas tali">${[1,2,3,4,5,6].map(n=>`<button type="button" data-t="${n}">Tali ${n}</button>`).join('')}<button type="button" data-semua>Pasang semua</button><button type="button" data-lepas>Lepas semua</button></div>
+<div class="lap"><h4>Yang terjadi pada kapal</h4><ul class="hasil" aria-live="polite"></ul></div>
+<div class="isi"><fieldset><legend>Angin dan arus</legend>
+<label>Kecepatan angin: <b data-v="angin"></b><input type="range" id="${p}-angin" data-k="angin" min="0" max="20" step="1"></label>
+<label>Angin datang dari: <b data-v="arah"></b><input type="range" id="${p}-arah" data-k="arah" min="0" max="359" step="1"></label>
+<label>Kecepatan arus: <b data-v="arus"></b><input type="range" id="${p}-arus" data-k="arus" min="0" max="3" step="0.1"></label>
+<label>Arah arus: <b data-v="sudut"></b><input type="range" id="${p}-sudut" data-k="sudut" min="0" max="90" step="5"></label>
+<div class="dua" style="gap:10px"><label>Sejajar ke arah<select id="${p}-sejajar" data-k="sejajar"><option value="haluan">Haluan</option><option value="buritan">Buritan</option></select></label><label>Melintang<select id="${p}-lintang" data-k="lintang"><option value="menjauh">Menjauhi dermaga</option><option value="merapat">Menuju dermaga</option></select></label></div>
+<button type="button" class="utama" data-acak>Acak</button></fieldset>
+<div ${mesin?'':'hidden'}>${mesin?`<fieldset><legend>Mesin dan kemudi</legend><label>Perintah mesin<select id="${p}-mesin" data-k="mesin"><option value="-1">Belum ada perintah</option>${PM.map((m,i)=>`<option value="${i}">${m}</option>`).join('')}</select></label><div class="dua" style="gap:10px"><label>Daya<select id="${p}-daya" data-k="daya"><option>Setengah</option><option>Penuh</option></select></label><label>Kedudukan kemudi<select id="${p}-kemudi" data-k="kemudi"><option>Kiri</option><option>Tengah</option><option>Kanan</option></select></label></div><p class="kecil" data-ucap></p></fieldset>`:''}
+</div></div>
+<p class="kecil" style="padding:0 16px 8px;max-width:none">Batas simulasi: angin 0 sampai 20 kts, arus 0 sampai 3 kts. Ini bukan batas operasi FPB. Gambar menunjukkan arah gerak, bukan jarak atau laju, dan dorongan yang sangat kecil terhadap satu arah diabaikan.</p>`;
+  const k=$('.kapal',el),gt=$('.tali',el);let now={x:0,y:0,r:0},tuju,ak=new Set(),raf=0;
+  gt.innerHTML=[1,2,3,4,5,6].map(n=>`<g class="klik" data-t="${n}"><path class="b" fill="none" stroke="${n%2?'#0a0533':'#1d0b78'}" stroke-width="10"/><path class="d" fill="none" stroke="${n%2?'#ffd60a':'#fff'}" stroke-width="5"/><circle r="17" stroke-width="3"/><text text-anchor="middle" font-size="24" font-weight="700" font-family="Saira Semi Condensed,Arial" fill="#fff">${n}</text></g>`).join('');
+  const gambar=()=>{k.setAttribute('transform',`translate(${now.x} ${now.y}) rotate(${now.r} 320 168)`);const c=Math.cos(now.r*Math.PI/180),d=Math.sin(now.r*Math.PI/180);
+    const T=(x,y)=>[320+(x-320)*c-(y-168)*d+now.x,168+(x-320)*d+(y-168)*c+now.y];
+    $$('g[data-t]',gt).forEach(g=>{const n=+g.dataset.t,[x,y,b]=TALI[n],on=s.tali.includes(n),[a,e]=T(x,y+2),[lx,ly]=T(x-(n===1?22:0),y+26);
+      const pth=`M${a} ${e}L${b} 62`;$('.b',g).setAttribute('d',on?pth:'');$('.d',g).setAttribute('d',on?pth:'');
+      $('.b',g).setAttribute('stroke-width',ak.has(n)?16:10);$('.d',g).setAttribute('stroke-width',ak.has(n)?9:5);
+      const o=$('circle',g);o.setAttribute('cx',lx);o.setAttribute('cy',ly);o.setAttribute('fill',on?'#1d0b78':'#4b5361');o.setAttribute('stroke',on?(n%2?'#ffd60a':'#fff'):'#8a94a3');
+      const t=$('text',g);t.setAttribute('x',lx);t.setAttribute('y',ly+8)})};
+  const gerak=()=>{raf=0;if(!el.isConnected)return;let beda=0;for(const q of['x','y','r']){const v=tuju[q]-now[q];beda+=Math.abs(v);now[q]+=v*.09}
+    if(beda<.15){now={...tuju};gambar();return}gambar();raf=requestAnimationFrame(gerak)};
+  const segar=()=>{const h=hitung(s,mesin);ak=h.aktif;tuju={x:h.dx*48,y:h.dy*44,r:h.rot};
+    $('.hasil',el).innerHTML=h.H.map(x=>`<li class="${x[2]?'bebas':''}"><b>${x[0]}.</b> ${pd(x[1])}</li>`).join('');
+    $$('button[data-t]',el).forEach(b=>b.setAttribute('aria-pressed',s.tali.includes(+b.dataset.t)));
+    $$('[data-k]',el).forEach(i=>{if(String(i.value)!==String(s[i.dataset.k]))i.value=s[i.dataset.k]});
+    const ar=['haluan','haluan kanan','arah air (kanan)','buritan kanan','buritan','buritan kiri','arah dermaga (kiri)','haluan kiri'][Math.round(s.arah/45)%8];
+    const nk=x=>String(x).replace('.',',')+' kts';
+    $('[data-v=angin]',el).textContent=nk(s.angin);$('[data-v=arah]',el).textContent=s.arah+'°, '+ar;$('[data-v=arus]',el).textContent=nk(s.arus);
+    $('[data-v=sudut]',el).textContent=s.sudut===0?'sejajar dermaga':s.sudut===90?'melintang':s.sudut+'° dari sejajar';
+    $('.ta',el).textContent='Angin '+nk(s.angin);$('.tr',el).textContent='Arus '+nk(s.arus);
+    const r=Math.PI/180,sx=Math.cos(s.sudut*r)*(s.sejajar==='haluan'?1:-1),sy=Math.sin(s.sudut*r)*(s.lintang==='menjauh'?1:-1);
+    $('.pa',el).setAttribute('transform',`translate(70 318) rotate(${s.arah+90})`);$('.pa',el).setAttribute('opacity',s.angin?1:.25);
+    $('.pr',el).setAttribute('transform',`translate(370 318) rotate(${Math.atan2(sy,sx)/r-90})`);$('.pr',el).setAttribute('opacity',s.arus?1:.25);
+    if(mesin)$('[data-ucap]',el).textContent=s.mesin<0?'Pilih perintah, lalu ucapkan lengkap dengan dayanya.':(()=>{const m=PM[s.mesin];return 'Ucapkan: "'+(m.includes(',')?m:m+' '+s.daya.toLowerCase())+'". '+(m.includes(',')?'Daya '+s.daya+' untuk perintah gabungan: susunan ucapannya perlu diperiksa.':'Besar pengaruh daya pada FPB perlu diperiksa.')})();
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){now={...tuju};gambar()}else{gambar();if(!raf)raf=requestAnimationFrame(gerak)}};
+  const tukar=n=>{s.tali=s.tali.includes(n)?s.tali.filter(x=>x!==n):[...s.tali,n].sort();segar()};
+  el.onclick=e=>{const b=e.target.closest('[data-t]');if(b)return tukar(+b.dataset.t);
+    if(e.target.closest('[data-semua]')){s.tali=[1,2,3,4,5,6];segar()}else if(e.target.closest('[data-lepas]')){s.tali=[];segar()}
+    else if(e.target.closest('[data-acak]')){const R=n=>Math.floor(Math.random()*n);s.angin=R(21);s.arah=R(360);s.arus=R(31)/10;s.sudut=R(19)*5;s.sejajar=R(2)?'haluan':'buritan';s.lintang=R(2)?'menjauh':'merapat';segar()}};
+  el.oninput=e=>{const q=e.target.dataset.k;if(!q)return;s[q]=e.target.type==='range'||q==='mesin'?+e.target.value:e.target.value;segar()};
+  segar();
+}
+
+/* ---------- latihan urutan tali ---------- */
+function pasangUrut(el){
+  const gam=()=>{el.innerHTML=URUT.map(u=>{const o=U.urut[u.id]||[],h=o.length===6?u.cek(o):null;
+    return `<section aria-label="${u.judul}"><h4>${u.judul}</h4><p>${u.kondisi} ${u.jenis==='Sandar'?'Tekan tali menurut urutan pemasangan.':'Tekan tali menurut urutan pelepasan.'}</p><div class="slot">${[0,1,2,3,4,5].map(i=>`<span class="${o[i]?'isi1':''}">${o[i]||''}</span>`).join('')}</div>${h?`<div role="status">${h.map(x=>`<p class="${x[0]?'ya':'tdk'}">${x[0]?'Sesuai':'Belum sesuai'}: ${x[1]}</p>`).join('')}</div>`:`<div class="baris">${[1,2,3,4,5,6].map(n=>`<button type="button" data-u="${u.id}" data-n="${n}" ${o.includes(n)?'disabled':''}>Tali ${n}</button>`).join('')}</div>`}<p style="margin-top:8px"><button type="button" data-ulang="${u.id}" ${o.length?'':'disabled'}>Ulangi ${u.judul}</button></p></section>`}).join('')};
+  el.className='kol';gam();
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.ulang)U.urut[b.dataset.ulang]=[];
+    else{const a=U.urut[b.dataset.u]=[...(U.urut[b.dataset.u]||[]),+b.dataset.n];
+      if(a.length===6)for(const [j,i] of[['Sandar',1],['Tolak',2]])if(URUT.filter(u=>u.jenis===j).every(u=>U.urut[u.id]?.length===6&&u.cek(U.urut[u.id]).every(x=>x[0]))){S.keg['2-'+i]=1;simpan();const c=$('#keg-2-'+i);if(c)c.checked=true}}
+    const f=b.dataset.u||b.dataset.ulang,n=b.dataset.n;gam();
+    ($(`button[data-u="${f}"][data-n="${n}"]:not(:disabled)`,el)||$(`button[data-u="${f}"]:not(:disabled)`,el)||$(`button[data-ulang="${f}"]`,el))?.focus({preventScroll:true})};
+}
+
+/* ---------- kuis dan ujian ---------- */
+const buat=(daftar)=>({soal:daftar.map(([m,i])=>({m,i,o:acak([0,1,2,3])})),jwb:{},nilai:null});
+const kuisModul=m=>buat(m.kuis.map((_,i)=>[m.no,i]));
+function kuisUjian(){let ambil=[],sisa=[];for(const m of MODUL){const a=acak(m.kuis.map((_,i)=>[m.no,i]));ambil.push(...a.slice(0,2));sisa.push(...a.slice(2))}
+  return buat(acak([...ambil,...acak(sisa).slice(0,JML_UJIAN-ambil.length)]))}
+function pasangKuis(el,kunci,baru,selesai){
+  let q=U.kuis[kunci]||(U.kuis[kunci]=baru());
+  const gam=()=>{const beres=q.nilai!==null;
+    el.innerHTML=(beres?`<div class="nilai" role="status" tabindex="-1"><b>${q.nilai}%</b><p>${q.nilai>=LULUS?'Lulus.':'Belum lulus. Batas lulus '+LULUS+'%.'} ${q.soal.filter((s,n)=>q.jwb[n]===0).length} dari ${q.soal.length} jawaban benar. Pembahasan ada di bawah tiap soal.</p></div>`:'')+
+    q.soal.map((s,n)=>{const k=MODUL[s.m-1].kuis[s.i];return `<fieldset class="soal"><legend>${n+1}. ${esc(k[0])}</legend><div>${s.o.map(x=>`<label class="opsi ${beres?(x===0?'benar':q.jwb[n]===x?'salah':''):''}"><input type="radio" name="${kunci}-${n}" id="${kunci}-${n}-${x}" value="${x}" ${q.jwb[n]===x?'checked':''} ${beres?'disabled':''}><span>${esc(k[1][x])}${beres&&x===0?' <b class="ya">(jawaban benar)</b>':beres&&q.jwb[n]===x?' <b class="tdk">(jawaban Anda)</b>':''}</span></label>`).join('')}</div>${beres?`<p class="bahas"><b>Pembahasan:</b> ${esc(k[2])}</p>`:''}</fieldset>`}).join('')+
+    `<p class="galat" role="alert"></p><button type="button" class="utama" data-${beres?'ulang':'nilai'}>${beres?'Coba lagi dengan letak jawaban baru':'Periksa jawaban'}</button>`};
+  gam();
+  el.onchange=e=>{const n=e.target.name?.split('-').pop();if(n!==undefined)q.jwb[n]=+e.target.value};
+  el.onclick=e=>{if(e.target.closest('[data-ulang]')){q=U.kuis[kunci]=baru();gam();el.scrollIntoView();return}
+    if(!e.target.closest('[data-nilai]'))return;
+    const kur=q.soal.map((_,n)=>n).filter(n=>q.jwb[n]===undefined);
+    if(kur.length){$('.galat',el).textContent='Belum dijawab: soal '+kur.map(n=>n+1).join(', ')+'.';$(`[name="${kunci}-${kur[0]}"]`,el).focus();return}
+    q.nilai=Math.round(q.soal.filter((_,n)=>q.jwb[n]===0).length/q.soal.length*100);selesai(q.nilai);gam();$('.nilai',el).focus({preventScroll:true});el.scrollIntoView()};
+}
+
+/* ---------- halaman ---------- */
+const status=m=>modulSelesai(m)?['Selesai',1]:lulusKuis(m.no)?['Kuis lulus, kegiatan belum lengkap',0]:S.kuis[m.no]!==undefined?['Kuis '+S.kuis[m.no]+'%, belum lulus',0]:['Belum selesai',0];
+const kartuMaju=()=>`<h2>${S.nama?'Kemajuan '+esc(S.nama):'Kemajuan belajar'}</h2><div class="bar" role="progressbar" aria-label="Kemajuan" aria-valuenow="${persen()}" aria-valuemin="0" aria-valuemax="100"><i style="width:${persen()}%"></i></div><p>${persen()}% selesai. ${awan?'Kemajuan tersimpan di akun Anda.':'Kemajuan tersimpan di perangkat ini.'}</p>`;
+const daftarModul=()=>`<ul class="daftar">${MODUL.map(m=>{const s=status(m);return `<li><a href="#modul-${m.no}"><span class="no">${m.no}</span><span><b>${m.judul}</b><span class="kecil">±${m.jam} jam. Capaian ${m.cap.join(', ')}</span></span><span class="st ${s[1]?'ok':''}">${s[0]}</span></a></li>`}).join('')}<li><a href="#proyek"><span class="no">P</span><span><b>Proyek akhir</b><span class="kecil">Rencana tolak dan sandar. Bersama ujian akhir ±4 jam. Capaian C3, C7</span></span><span class="st ${proyekSelesai()?'ok':''}">${proyekSelesai()?'Terisi lengkap':'Belum lengkap'}</span></a></li><li><a href="#ujian"><span class="no">U</span><span><b>Ujian akhir</b><span class="kecil">${JML_UJIAN} soal acak dari semua modul</span></span><span class="st ${ujianLulus()?'ok':''}">${S.ujian===null?'Belum ditempuh':'Nilai terbaik '+S.ujian+'%'}</span></a></li></ul>`;
+
+const HAL={
+ beranda:()=>`<section class="hero"><div class="teks w"><h1>Olah Gerak Tolak dan Sandar</h1><p>Bagi calon Komandan KRI: angin, arus, Tali 1 sampai 6, serta perintah kemudi dan throttle dari anjungan. Kapal acuan Fast Patrol Boat.</p><div class="baris">${S.nama?'<a class="btn utama" href="#modul">Lanjutkan belajar</a>':'<a class="btn utama" href="#daftar">Daftar</a>'}<a class="btn" href="#simulator">Coba simulator</a></div></div>${svgSim('x').replace('class="pa"','class="pa" transform="translate(70 318) rotate(30)"').replace('class="pr"','class="pr" transform="translate(370 318) rotate(90)"')}</section>
+<section class="w band">${kartuMaju()}</section><section class="w" style="padding-bottom:40px"><h2>Tujuh modul, ±24 jam</h2>${daftarModul()}</section>
+<section class="w band lem"><h2>Kemampuan setelah selesai</h2><div class="kol">${[CAPAIAN.slice(0,4),CAPAIAN.slice(4)].map(a=>`<div>${a.map(c=>`<p><b>${c[0]}.</b> ${c[1]}</p>`).join('')}</div>`).join('')}</div></section>
+<section class="w band"><h2>Batas bahan ini</h2><p>Materi versi ini masih draf dan belum ditelaah instruktur. Isi berupa konsep umum olah gerak kapal, bukan kutipan dokumen dinas. Batas operasi resmi FPB belum tersedia. Hal yang belum pasti ditandai ${pd('{PD}')} dan harus dicocokkan dengan ketentuan satuan Anda.</p></section>`,
+ daftar:()=>`<section class="w band" style="max-width:720px"><h1>${S.nama?'Data peserta':'Daftar'}</h1><p>Nama ini tercantum pada sertifikat penyelesaian. Data disimpan bersama kemajuan belajar Anda dan tidak dikirim melalui email.</p><form id="fdaftar" novalidate><label class="f">Nama lengkap<input type="text" id="d-nama" autocomplete="name" maxlength="60" value="${esc(U.form.nama??S.nama)}"></label><label class="f">Satuan atau instansi (boleh dikosongkan)<input type="text" id="d-satuan" maxlength="80" value="${esc(U.form.satuan??S.satuan)}"></label><p class="galat" role="alert"></p><div class="baris"><button class="utama">${S.nama?'Simpan perubahan':'Daftar dan mulai belajar'}</button></div></form></section>`,
+ modul:()=>`<section class="w band">${kartuMaju()}<h1>Daftar modul</h1>${daftarModul()}</section>`,
+ simulator:()=>`<section class="w band"><h1>Simulator tali</h1><p>Pasang atau lepas tali, ubah angin dan arus, lalu lihat akibatnya. Tali yang sedang menahan dorongan tampak lebih tebal.</p><div id="sim-utama" data-sim="mesin"></div></section>`,
+ proyek:()=>`<section class="w band"><h1>Proyek akhir</h1><p>Susun satu rencana tolak dan sandar untuk dermaga nyata di satuan Anda. Data dermaga belum disediakan dalam LMS ini dan diisi oleh peserta bersama staf ${pd('{PD}')}.</p><p><b>Jangan memasukkan dokumen atau data dinas.</b> Gunakan uraian umum.</p><form id="fproyek" onsubmit="return false">${PROYEK.map(p=>`<label class="f">${p[1]}<small>${p[2]}</small><textarea id="p-${p[0]}" data-p="${p[0]}" maxlength="4000">${esc(S.proyek[p[0]])}</textarea></label>`).join('')}</form><p id="pstatus" role="status"></p><div class="baris"><button type="button" id="psalin" class="utama">Salin rencana</button><button type="button" id="punduh">Unduh rencana</button></div></section><section class="w band lem"><h2>Rubrik penilaian</h2><p>Setiap unsur bernilai 1 sampai 3, dengan nilai tertinggi 15. Penilaian dilakukan oleh pembimbing. LMS hanya memeriksa kelengkapan isian.</p><div class="scroll"><table class="stack"><thead><tr><th>Unsur</th><th>Nilai 1</th><th>Nilai 2</th><th>Nilai 3</th></tr></thead><tbody>${RUBRIK.map(r=>`<tr>${r.map((c,i)=>`<td>${i?c:'<b>'+c+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`,
+ ujian:()=>{const s=syarat(),buka=s.every(x=>x[1]);return `<section class="w band"><h1>${buka?'Ujian akhir':'Latihan ujian'}</h1><p>${JML_UJIAN} soal diambil acak dari bank ${MODUL.length*5} soal, sedikitnya dua dari tiap modul. Batas lulus ${LULUS}%.</p>${buka?`<p>${S.ujian===null?'Anda belum menempuh ujian.':'Nilai terbaik '+S.ujian+'% dari '+S.coba+' kali ujian.'}</p>`:`<p><b>Hasil latihan tidak dicatat.</b> Ujian akhir terbuka setelah syarat berikut terpenuhi:</p><ul>${s.filter(x=>!x[1]).map(x=>`<li><a href="${x[2]}">${x[0]}</a></li>`).join('')}</ul>`}<div id="kuis"></div><p id="kesert" ${buka&&ujianLulus()?'':'hidden'}><a class="btn" href="#sertifikat">Buka sertifikat penyelesaian</a></p></section>`},
+ sertifikat:()=>{const s=[...(S.nama?[]:[['Nama peserta sudah didaftarkan',false,'#daftar']]),...syarat(),['Ujian akhir dengan nilai paling rendah '+LULUS+'%',ujianLulus(),'#ujian']],ok=s.every(x=>x[1]);
+  return `<section class="w band"><h1>Sertifikat penyelesaian</h1>${ok?`<div id="sert"><img alt="Sertifikat penyelesaian atas nama ${esc(S.nama)}"><div class="baris"><button type="button" class="utama" id="sunduh">Unduh sertifikat</button><a class="btn" href="#daftar">Perbaiki nama</a></div><p id="sstatus" role="status"></p></div>`:`<p>Sertifikat terbit setelah semua syarat terpenuhi.</p><ul>${s.map(x=>`<li>${x[1]?'<span class="ya">Selesai:</span> '+x[0]:`<span class="tdk">Belum:</span> <a href="${x[2]}">${x[0]}</a>`}</li>`).join('')}</ul>`}</section>`}
+};
+function halModul(m){const sim=m.sim?`<h3>Simulator</h3><div id="sim-${m.no}" data-sim="${m.sim}"></div>`:'';
+ return `<article class="w band"><h1>Modul ${m.no}. ${m.judul}</h1><p class="kecil">±${m.jam} jam. Capaian ${m.cap.join(', ')}</p><h2>Tujuan</h2><ul>${m.tujuan.map(t=>`<li>${t}</li>`).join('')}</ul>
+${m.animasi?(ANIMASI.src?`<video class="video" id="animasi" controls playsinline preload="metadata" src="${esc(ANIMASI.src)}" ${ANIMASI.poster?`poster="${esc(ANIMASI.poster)}"`:''}></video><p class="kecil">Animasi Peta Tali: Siapa Menahan Apa, ±3 menit, dengan suara. Takarir dapat dinyalakan dari tombol pada pemutar.</p>`:`<div class="video"><h4>Animasi Peta Tali: Siapa Menahan Apa</h4><p>Animasi sedang disiapkan dan akan diputar di sini. Sementara itu, gunakan simulator di bawah.</p></div>`):''}
+<h2>Uraian</h2>${pd(m.uraian)}</article>
+<section class="w band lem"><h2>Daftar periksa: ${m.kerangka[0]}</h2><ol>${m.kerangka[1].map(t=>`<li>${t}</li>`).join('')}</ol></section>
+<section class="w band"><h2>Kegiatan praktik</h2><p>Centang setelah Anda mengerjakannya.</p>${m.kegiatan.map((k,i)=>`<label class="cek"><input type="checkbox" id="keg-${m.no}-${i}" data-keg="${m.no}-${i}" ${S.keg[m.no+'-'+i]?'checked':''}><span>${k}</span></label>`).join('')}${sim}${m.urut?`<h3>Latihan urutan tali</h3><p>Penilaian hanya memakai fungsi tali pada modul ini. Urutan resmi di satuan Anda ${pd('{PD}')}. Kegiatan tercentang sendiri bila kedua skenario sesuai.</p><div id="urut"></div>`:''}</section>
+<section class="w band" style="padding-top:0"><h2>Kuis Modul ${m.no}</h2><p>${m.kuis.length} soal, batas lulus ${LULUS}%. ${S.kuis[m.no]!==undefined?'Nilai terbaik Anda '+S.kuis[m.no]+'%.':''}</p><div id="kuis"></div><div class="baris" style="margin-top:28px;justify-content:space-between">${m.no>1?`<a class="btn" href="#modul-${m.no-1}">Modul ${m.no-1}</a>`:'<a class="btn" href="#modul">Daftar modul</a>'}<a class="btn" href="${m.no<7?'#modul-'+(m.no+1):'#proyek'}">${m.no<7?'Modul '+(m.no+1):'Proyek akhir'}</a></div></section>`}
+
+const simpanBerkas=async(nama,blob)=>{ // hasil: true bila diserahkan ke peramban
+  if(unduhan){const d=await unduhan;if(d){await d.save({filename:nama,data:blob});return true}return false}
+  if(window.self!==window.top)return false;
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);return true};
+const teksProyek=()=>'RENCANA TOLAK DAN SANDAR\n'+(S.nama?'Peserta: '+S.nama+'\n':'')+PROYEK.map(p=>'\n'+p[1].toUpperCase()+'\n'+(S.proyek[p[0]]||'(belum diisi)')).join('\n');
+async function gambarSertifikat(){
+  try{await Promise.all(['700 80px "Saira Semi Condensed"','400 34px "Source Sans 3"'].map(f=>document.fonts.load(f)))}catch{}
+  const c=document.createElement('canvas');c.width=1600;c.height=1130;const g=c.getContext('2d'),F=(b,z)=>g.font=`${b} ${z}px "Saira Semi Condensed",Arial,sans-serif`,B=z=>g.font=`${z}px "Source Sans 3",Arial,sans-serif`;
+  g.fillStyle='#fff';g.fillRect(0,0,1600,1130);g.fillStyle='#1d0b78';g.fillRect(0,0,1600,250);g.fillStyle='#ffd60a';g.fillRect(0,250,1600,12);g.fillStyle='#0a0533';g.fillRect(0,1050,1600,80);
+  g.fillStyle='#fff';F(700,84);g.fillText('Sertifikat Penyelesaian',110,155);
+  const im=new Image();im.src=$('header .logo').src;await im.decode().catch(()=>{});
+  g.save();g.beginPath();g.arc(1430,125,66,0,7);g.clip();if(im.naturalWidth)g.drawImage(im,1364,59,132,132);g.restore();g.strokeStyle='#ffd60a';g.lineWidth=6;g.beginPath();g.arc(1430,125,68,0,7);g.stroke();
+  g.fillStyle='#544f78';B(36);g.fillText('Diberikan kepada',110,370);
+  g.fillStyle='#1d0b78';let z=92;F(700,z);while(g.measureText(S.nama).width>1380&&z>36)F(700,z-=4);g.fillText(S.nama,110,480);
+  let y=545;if(S.satuan){g.fillStyle='#544f78';let q=36;B(q);while(g.measureText(S.satuan).width>1380&&q>18)B(q-=2);g.fillText(S.satuan,110,y);y+=20}
+  g.fillStyle='#17123a';B(36);y+=70;for(const t of['telah menyelesaikan pembelajaran KABUZEN','Olah Gerak Tolak dan Sandar bagi Calon Komandan KRI','Angin, Arus, Tali 1-6, serta Perintah Kemudi dan Throttle dari Anjungan']){if(t[0]==='O'){F(600,48)}else B(36);g.fillText(t,110,y);y+=62}
+  g.fillStyle='#544f78';B(32);g.fillText('Tujuh modul, proyek akhir, dan ujian akhir (±24 jam). Nilai ujian '+S.ujian+'%.',110,y+30);
+  g.fillText('Tanggal selesai: '+(S.ujianTgl||''),110,y+78);
+  g.fillStyle='#fff';B(30);g.fillText('KABUZEN    WhatsApp 0811 810 2019    YouTube @MasterKabuzen',110,1101);return c}
+
+const NAV=[['beranda','Beranda'],['modul','Modul'],['simulator','Simulator'],['proyek','Proyek akhir'],['ujian','Ujian'],['sertifikat','Sertifikat']];
+function tampil(atas=true){
+  const h=location.hash.slice(1)||'beranda',mm=h.match(/^modul-([1-7])$/),m=mm&&MODUL[mm[1]-1],n=m?'modul':HAL[h]?h:'beranda',M=$('main');
+  M.innerHTML=m?halModul(m):HAL[n]();
+  $('nav').innerHTML=NAV.map(x=>`<a href="#${x[0]}" ${x[0]===n?'aria-current="page"':''}>${x[1]}</a>`).join('');
+  document.querySelector('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+  $$('.stack',M).forEach(t=>{const k=[...t.rows[0].cells].map(c=>c.textContent);$$('tbody tr',t).forEach(r=>[...r.cells].forEach((c,i)=>{if(i)c.dataset.l=k[i]}))});
+  $$('[data-sim]',M).forEach(e=>pasangSim(e,e.dataset.sim==='mesin'));
+  if($('#animasi')&&ANIMASI.takarir){const k=$('#animasi').addTextTrack('captions','Bahasa Indonesia','id'),dt=x=>x.split(':').reduce((a,b)=>a*60+ +b,0);
+    for(const b of ANIMASI.takarir.split(/\n\s*\n/)){const c=b.match(/([\d:.]+) --> ([\d:.]+)[^\n]*\n([\s\S]+)/);if(c)k.addCue(new VTTCue(dt(c[1]),dt(c[2]),c[3]))}k.mode='disabled'}
+  if($('#urut'))pasangUrut($('#urut'));
+  $$('[data-keg]',M).forEach(c=>c.onchange=()=>{if(c.checked)S.keg[c.dataset.keg]=1;else delete S.keg[c.dataset.keg];simpan()});
+  if(m)pasangKuis($('#kuis'),'m'+m.no,()=>kuisModul(m),v=>{S.kuis[m.no]=Math.max(S.kuis[m.no]||0,v);simpan()});
+  if(n==='ujian'){const buka=syarat().every(x=>x[1]);pasangKuis($('#kuis'),buka?'ujian':'latih',kuisUjian,v=>{if(!buka)return;S.coba++;if(v>=LULUS&&!ujianLulus())S.ujianTgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});S.ujian=Math.max(S.ujian||0,v);simpan();$('#kesert').hidden=!ujianLulus()})}
+  if(n==='daftar'){const f=$('#fdaftar');f.oninput=()=>{U.form={nama:$('#d-nama').value,satuan:$('#d-satuan').value}};f.onsubmit=e=>{e.preventDefault();const v=$('#d-nama').value.trim().replace(/\s+/g,' ');if(v.length<3){$('.galat',f).textContent='Isi nama lengkap, sedikitnya 3 huruf.';$('#d-nama').focus();return}
+    S.nama=v;S.satuan=$('#d-satuan').value.trim();S.daftar=S.daftar||new Date().toISOString();U.form={};simpan();location.hash='modul'}}
+  if(n==='proyek'){const st=()=>$('#pstatus').textContent=PROYEK.filter(p=>(S.proyek[p[0]]||'').trim().length>=10).length+' dari '+PROYEK.length+' bagian terisi. Isian tersimpan otomatis.';st();
+    $('#fproyek').oninput=e=>{S.proyek[e.target.dataset.p]=e.target.value;simpan();st()};
+    $('#psalin').onclick=()=>navigator.clipboard.writeText(teksProyek()).then(()=>$('#pstatus').textContent='Rencana sudah disalin.',()=>$('#pstatus').textContent='Peramban menolak penyalinan. Pilih teksnya secara manual.');
+    $('#punduh').onclick=()=>simpanBerkas('rencana-tolak-sandar.txt',new Blob([teksProyek()],{type:'text/plain'})).then(k=>$('#pstatus').textContent=k?'Berkas rencana diserahkan ke peramban.':'Unduhan tidak tersedia di tampilan ini. Gunakan Salin rencana.',()=>$('#pstatus').textContent='Unduhan dibatalkan.')}
+  if($('#sert'))gambarSertifikat().then(c=>{const i=$('#sert img');if(!i)return;i.src=c.toDataURL('image/png');$('#sunduh').onclick=()=>c.toBlob(b=>simpanBerkas('sertifikat-penyelesaian.png',b).then(k=>$('#sstatus').textContent=k?'Berkas sertifikat diserahkan ke peramban.':'Unduhan tidak tersedia di tampilan ini. Tekan lama atau klik kanan gambar, lalu simpan.',()=>$('#sstatus').textContent='Unduhan dibatalkan.'))});
+  if(n==='beranda')$$('.hero svg',M).forEach(s=>{$('.tali',s).innerHTML=[1,2,3,4,5,6].map(k=>{const [x,y,b]=TALI[k],lx=x-(k===1?22:0);return `<path d="M${x} ${y+2}L${b} 62" stroke="${k%2?'#0a0533':'#1d0b78'}" stroke-width="10"/><path d="M${x} ${y+2}L${b} 62" stroke="${k%2?'#ffd60a':'#fff'}" stroke-width="5"/><circle cx="${lx}" cy="${y+26}" r="17" fill="#1d0b78" stroke="${k%2?'#ffd60a':'#fff'}" stroke-width="3"/><text x="${lx}" y="${y+34}" text-anchor="middle" font-size="24" font-weight="700" font-family="Saira Semi Condensed,Arial" fill="#fff">${k}</text>`}).join('');$('.ta',s).textContent='Angin';$('.tr',s).textContent='Arus';s.setAttribute('role','img');s.setAttribute('aria-label','FPB tampak atas di dermaga dengan Tali 1 sampai 6')});
+  document.title=(m?'Modul '+m.no+' ':'')+'Olah Gerak Tolak dan Sandar';
+  if(atas){scrollTo(0,0);M.focus({preventScroll:true})}
+}
+let siap=false;
+const mulai=d=>{if(siap)return;siap=true;if(d&&d.U)U={...U,...d.U};tampil(false);addEventListener('hashchange',()=>tampil());sambung()};
+const hot=window.claude?.hot;
+try{hot?.snapshot?.(()=>({U:JSON.parse(JSON.stringify(U))}))}catch{}
+if(hot?.ready)hot.ready(mulai);else mulai(hot?.data);
+}
+</script></body></html>
