@@ -76,7 +76,7 @@ footer{background:var(--gelap);color:#dcd8f5}footer p{max-width:none;margin-bott
 <footer class="w band"><p><b>KABUZEN</b>. Materi: Laksma Arif Badrudin (bidang kemaritiman dan kecakapan pelaut).</p><p>WhatsApp 0811 810 2019. YouTube <a href="https://www.youtube.com/@MasterKabuzen">@MasterKabuzen</a></p></footer>
 <script>
 /* Isi LMS. Token {PD} menjadi penanda "perlu diperiksa". Pada kuis, pilihan pertama selalu kunci; aplikasi mengacak letaknya. */
-const ANIMASI = { src: '/video/animasi-peta-tali-16x9.mp4', poster: '/img/video/animasi-peta-tali-16x9.webp', takarir: `WEBVTT
+const ANIMASI = { src: '/video/animasi-peta-tali-v2-16x9.mp4', poster: '/img/video/animasi-peta-tali-16x9.webp', takarir: `WEBVTT
 
 00:00:00.600 --> 00:00:02.980
 Satu kapal, enam tali.
@@ -153,22 +153,58 @@ Bila semua tali dilepas, kapal bergerak oleh mesin, kemudi, angin, dan arus.
 00:02:26.237 --> 00:02:30.727
 Karena itu urutan memasang dan melepas tali harus direncanakan.
 
-00:02:35.667 --> 00:02:38.057
+00:02:35.967 --> 00:02:39.967
+Sekarang, bagaimana kapal merapat bila ada arus?
+
+00:02:40.217 --> 00:02:44.527
+Kondisi terbaik adalah selalu bergerak berlawanan arah dengan arus.
+
+00:02:45.177 --> 00:02:50.987
+Bila arus datang dari haluan, kapal merapat dengan bergerak maju.
+
+00:02:51.337 --> 00:03:01.767
+Arus mendorong kapal ke arah berlawanan, sehingga laju kapal terhadap dermaga tetap pelan, dan kapal lebih mudah dikendalikan.
+
+00:03:02.717 --> 00:03:07.427
+Tali yang dikirim pertama adalah tali penahan mundur, yaitu tali ganjil.
+
+00:03:07.777 --> 00:03:12.497
+Sebabnya, begitu tenaga mesin dikurangi, arus akan mendorong kapal mundur.
+
+00:03:17.847 --> 00:03:23.647
+Sebaliknya, bila arus datang dari buritan, kapal merapat dengan bergerak mundur.
+
+00:03:23.997 --> 00:03:27.127
+Gerak kapal tetap berlawanan arah dengan arus.
+
+00:03:28.677 --> 00:03:34.177
+Tali yang dikirim pertama adalah tali penahan maju, yaitu tali genap.
+
+00:03:34.527 --> 00:03:37.747
+Sebabnya, arus akan mendorong kapal maju.
+
+00:03:40.697 --> 00:03:43.567
+Jadi, bergeraklah melawan arus.
+
+00:03:43.917 --> 00:03:47.487
+Lalu kirim lebih dulu tali yang menahan dorongan arus.
+
+00:03:51.533 --> 00:03:53.923
 Kondisi di lapangan selalu berubah.
 
-00:02:38.807 --> 00:02:41.987
+00:03:54.673 --> 00:03:57.853
 Angin dari segala arah, hingga 20 knot.
 
-00:02:42.737 --> 00:02:45.447
+00:03:58.603 --> 00:04:01.313
 Arus dari nol hingga 3 knot.
 
-00:02:47.197 --> 00:02:49.477
+00:04:03.063 --> 00:04:05.343
 Kapal akan bergeser ke arah mana?
 
-00:02:50.727 --> 00:02:52.667
+00:04:06.593 --> 00:04:08.533
 Tali mana yang kamu utamakan?
 
-00:02:53.917 --> 00:02:55.407
+00:04:09.783 --> 00:04:11.273
 Cobalah di simulator.` }; // berkas video dan gambar berada di samping index.html
 
 const CAPAIAN = [
@@ -218,7 +254,7 @@ const MODUL = [
 <h3>Contoh</h3>
 <p>FPB sandar lambung kiri. Angin datang dari arah dermaga dan arus mengalir dari haluan ke buritan. Angin mendorong kapal menjauh, arus mendorong kapal mundur. Dua kata itu, menjauh dan mundur, langsung mengarahkan perhatian ke tali yang harus diutamakan pada Modul 2.</p>
 <h3>Menentukan sisi dan arah pendekatan</h3>
-<p>Mulailah dari arus. Bila ada pilihan, datanglah dengan haluan melawan arus karena laju terhadap dermaga lebih mudah dikurangi. Setelah itu periksa angin. Angin yang mendorong merapat menuntut kapal dijaga agar tidak menyentuh dermaga terlalu cepat. Angin yang mendorong menjauh menuntut tali pertama siap lebih awal. Bila sisi sandar sudah ditentukan pihak pelabuhan, yang dapat dipilih tinggal arah datang, waktu, dan persiapan talinya.</p>
+<p>Mulailah dari arus. Kondisi terbaik adalah selalu bergerak berlawanan arah dengan arus: merapat dengan bergerak maju bila arus datang dari haluan, dan bergerak mundur bila arus datang dari buritan. Arus menahan gerak kapal, sehingga lajunya terhadap dermaga tetap pelan dan mudah dikendalikan. Rinciannya ada di Modul 5. Setelah itu periksa angin. Angin yang mendorong merapat menuntut kapal dijaga agar tidak menyentuh dermaga terlalu cepat. Angin yang mendorong menjauh menuntut tali pertama siap lebih awal. Bila sisi sandar sudah ditentukan pihak pelabuhan, yang dapat dipilih tinggal arah datang, waktu, dan persiapan talinya.</p>
 <h3>Bila dorongan berlawanan</h3>
 <p>Angin dapat mendorong maju ketika arus mendorong mundur. Mana yang lebih kuat pada FPB bergantung pada data kapal yang belum tersedia {PD}. Sikap yang aman adalah merencanakan kedua kemungkinan dan mengamati gerak kapal yang sebenarnya.</p>`,
  kerangka:['Membaca angin dan arus',['Dari mana angin datang, dan berapa kecepatannya?','Ke mana arus mengalir, sejajar atau melintang terhadap dermaga?','Angin mendorong kapal ke mana: maju, mundur, menjauh, atau merapat?','Arus mendorong kapal ke mana?','Apakah keduanya searah atau berlawanan?','Sisi sandar dan arah pendekatan mana yang membuat kapal paling mudah dikendalikan?']],
@@ -241,6 +277,9 @@ const MODUL = [
 <p>Tali 3 dan Tali 4 adalah penahan utama agar kapal tidak menjauh dari dermaga. Karena Tali 3 juga menahan gerak mundur dan Tali 4 juga menahan gerak maju, kedua tali ini sering menjadi pilihan pertama ketika kapal terdorong menjauh. Tali 2 dan Tali 5 memperkuat penahan gerak maju dan mundur.</p>
 <h3>Efek ketika tali dilepas</h3>
 <ul><li>Semua tali genap dilepas: kapal tidak lagi tertahan maju.</li><li>Semua tali ganjil dilepas: kapal tidak lagi tertahan mundur.</li><li>Tali 3 dan Tali 4 dilepas: penahan utama agar kapal tidak menjauh dari dermaga hilang.</li><li>Semua tali dilepas: kapal bergerak oleh mesin, kemudi, angin, dan arus.</li></ul>
+<h3>Tali pertama ketika ada arus</h3>
+<p>Begitu tenaga mesin dikurangi, arus akan membawa kapal searah alirannya. Karena itu tali yang menahan dorongan arus dikirim lebih dahulu.</p>
+<ul><li><b>Arus dari haluan</b> mendorong kapal mundur. Dahulukan tali penahan mundur, yaitu tali ganjil.</li><li><b>Arus dari buritan</b> mendorong kapal maju. Dahulukan tali penahan maju, yaitu tali genap.</li></ul>
 <h3>Contoh menyusun urutan</h3>
 <p>Kapal terdorong menjauh dan mundur saat sandar. Tali 3 dipasang lebih dahulu karena menjawab keduanya. Tali 4 menyusul agar kedua penahan utama lengkap dan gerak maju ikut tertahan. Setelah itu Tali 5 memperkuat penahan mundur, lalu tali lainnya dilengkapi. Saat tolak dengan dorongan yang sama, Tali 3 dipertahankan sampai akhir. Urutan resmi di satuan Anda {PD}.</p>
 <p>Letak Tali 2, 3, dan 5 pada gambar bersifat skematis. Kedudukan sebenarnya mengikuti kapal Anda.</p>`,
@@ -301,22 +340,30 @@ const MODUL = [
  tujuan:['Memilih arah pendekatan berdasarkan dorongan angin dan arus.','Memadukan perintah mesin, kemudi, dan tali pertama saat kapal mendekati dermaga.','Menentukan kapan pendekatan dilanjutkan atau diulang.'],
  uraian:`<h3>Tahap sandar</h3>
 <ol><li><b>Menilai.</b> Baca angin dan arus di dekat dermaga, bukan hanya di alur. Bangunan dan kapal lain dapat mengubahnya.</li><li><b>Mendekat.</b> Kurangi laju lebih awal. Kapal harus tetap dapat dikemudikan, tetapi mampu berhenti sebelum dermaga.</li><li><b>Menyejajarkan.</b> Bawa kapal sejajar dermaga dengan kemudi dan perbedaan dorongan mesin.</li><li><b>Menahan.</b> Pasang tali pertama yang menjawab dorongan, lalu tali berikutnya.</li><li><b>Menetapkan.</b> Lengkapi keenam tali dan periksa kembali arah yang tertahan.</li></ol>
-<h3>Memilih arah pendekatan</h3>
-<p>Mendekat dengan haluan melawan arus umumnya lebih mudah dikendalikan. Kapal dapat bergerak pelan terhadap dermaga sementara air tetap mengalir melewati kemudi. Bila arus datang dari buritan, kapal terbawa ke depan dan ruang untuk berhenti berkurang.</p>
+<h3>Merapat selalu melawan arus</h3>
+<p>Kondisi terbaik untuk merapat adalah bergerak berlawanan arah dengan arus. Kapal dapat merapat dengan bergerak maju maupun mundur, sehingga syarat ini dapat dipenuhi baik ketika arus datang dari haluan maupun dari buritan.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Arus datang dari</th><th>Kapal merapat dengan</th><th>Arus mendorong kapal</th><th>Tali yang dikirim pertama</th></tr></thead><tbody>
+<tr><td><b>Haluan</b></td><td>Bergerak maju</td><td>Mundur</td><td>Penahan mundur: tali ganjil (1, 3, 5)</td></tr>
+<tr><td><b>Buritan</b></td><td>Bergerak mundur</td><td>Maju</td><td>Penahan maju: tali genap (2, 4, 6)</td></tr></tbody></table></div>
+<p><b>Mengapa lebih mudah dikendalikan?</b> Dorongan arus berlawanan dengan gerak kapal, sehingga laju terhadap dermaga tetap pelan walaupun mesin bekerja. Bila tenaga mesin dikurangi, arus ikut menghentikan kapal. Sebaliknya, bila kapal bergerak searah arus, laju keduanya bertambah dan ruang untuk berhenti berkurang.</p>
+<p><b>Mengapa tali itu yang pertama?</b> Ketika kapal hampir berhenti dan tenaga mesin dikurangi, arus mulai membawa kapal kembali. Tali penahan dorongan arus harus sudah terpasang pada saat itu. Setelah kapal tertahan, lengkapi tali lainnya agar kedua arah tertahan.</p>
+<p>Contoh arus dari haluan: kapal maju perlahan, tali ganjil dikirim lebih dahulu, tenaga mesin dikurangi, lalu kapal bertumpu pada tali itu. Contoh arus dari buritan: kapal mundur perlahan, tali genap dikirim lebih dahulu, lalu urutannya sama. Saat kapal bergerak mundur, awasi buritan dan baling-baling. Pengaruh kemudi FPB ketika mundur {PD}.</p>
+<p>Di antara tali ganjil atau genap, pilihan pertama ditentukan oleh dorongan lain. Bila kapal juga terdorong menjauh, Tali 3 menjawab arus dari haluan dan Tali 4 menjawab arus dari buritan, karena keduanya penahan utama agar kapal tidak menjauh.</p>
+<h3>Menyesuaikan dengan angin</h3>
 <div class="dua"><div><h4>Angin mendorong merapat</h4><p>Kapal akan terbawa ke dermaga. Sejajarkan kapal lebih awal pada jarak aman dan jaga agar tidak merapat terlalu cepat. Perhatikan gerak maju dan mundurnya.</p></div><div><h4>Angin mendorong menjauh</h4><p>Kesempatan memasang tali pertama lebih singkat. Siapkan Tali 3 dan Tali 4 sebelum mendekat, dan tetapkan titik batal bila tali pertama belum terpasang.</p></div></div>
 <h3>Contoh: haluan perlu didekatkan</h3>
 <p>FPB sandar lambung kiri, hampir berhenti, dan haluan masih terbuka. Haluan harus ke kiri. Kecenderungan itu diperoleh dengan "Mesin kanan maju, kiri mundur". Beri perintah singkat, amati, lalu beri perintah berikutnya. Gerak putar tidak berhenti seketika ketika perintah berakhir.</p>
 <h3>Tali bukan rem utama</h3>
 <p>Tali menahan kapal yang geraknya sudah terkendali. Menghentikan kapal yang masih laju dengan tali dapat membuat tali tegang berlebihan dan membahayakan awak. Awak tidak berdiri di garis tarikan tali yang sedang menegang.</p>
 <p>Laju pendekatan, jarak, dan sudut dalam angka untuk FPB {PD}.</p>`,
- kerangka:['Sebelum tali pertama dilempar',['Laju kapal sudah terkendali dan kapal dapat berhenti.','Kapal sejajar dermaga atau sudut mendekatnya sesuai rencana.','Tali pertama sesuai arah dorongan.','Haluan dan buritan sudah melapor siap.','Awak berada di luar garis tarikan tali.','Titik batal belum tercapai.']],
- kegiatan:['Simulator: angin mendorong menjauh. Pasang dua tali yang paling diperlukan dan jelaskan alasannya.','Simulator: sandar lambung kiri, haluan perlu ke kiri. Pilih perintah mesin yang sesuai dan ucapkan lengkap.','Simulator: tekan Acak, lalu susun urutan enam tali untuk sandar.'], sim:'mesin',
+ kerangka:['Sebelum tali pertama dilempar',['Laju kapal sudah terkendali dan kapal dapat berhenti.','Kapal sejajar dermaga atau sudut mendekatnya sesuai rencana.','Gerak merapat berlawanan arah dengan arus.','Tali pertama menahan dorongan arus: ganjil bila arus dari haluan, genap bila arus dari buritan.','Haluan dan buritan sudah melapor siap.','Awak berada di luar garis tarikan tali.','Titik batal belum tercapai.']],
+ kegiatan:['Simulator: angin mendorong menjauh. Pasang dua tali yang paling diperlukan dan jelaskan alasannya.','Simulator: sandar lambung kiri, haluan perlu ke kiri. Pilih perintah mesin yang sesuai dan ucapkan lengkap.','Simulator: atur arus sejajar ke arah buritan, lalu ke arah haluan. Untuk keduanya, sebutkan gerak merapat dan tali pertama.'], sim:'mesin',
  kuis:[
- ['Mengapa pendekatan dengan haluan melawan arus umumnya lebih mudah dikendalikan?',['Kapal dapat pelan terhadap dermaga sementara air tetap mengalir melewati kemudi','Arus akan mendorong kapal merapat','Mesin tidak perlu dipakai lagi','Semua tali dapat dipasang bersamaan'],'Aliran air pada kemudi tetap ada walaupun laju kapal terhadap dermaga rendah.'],
+ ['Mengapa kapal sebaiknya merapat dengan bergerak melawan arus?',['Arus menahan gerak kapal, sehingga lajunya terhadap dermaga pelan dan mudah dikendalikan','Arus akan mendorong kapal merapat ke dermaga','Mesin tidak perlu dipakai lagi selama merapat','Semua tali dapat dipasang bersamaan'],'Dorongan arus yang berlawanan menjaga laju kapal terhadap dermaga tetap pelan.'],
  ['Kapal sandar lambung kiri, hampir berhenti, dan haluan terbuka. Perintah mana yang cenderung membawa haluan ke dermaga?',['"Mesin kanan maju, kiri mundur"','"Mesin kiri maju, kanan mundur"','"2 mesin mundur penuh"','"2 mesin maju penuh"'],'Dermaga ada di kiri. Mesin kanan maju dan kiri mundur membuat haluan cenderung ke kiri.'],
  ['Angin mendorong kapal menjauh saat sandar. Persiapan mana yang paling penting?',['Tali 3 dan Tali 4 siap sebelum mendekat','Tali 1 dan Tali 6 disimpan dahulu','Semua mesin dimatikan lebih awal','Tali dipasang setelah kapal menjauh'],'Tali 3 dan 4 penahan utama agar tidak menjauh, dan kesempatan memasangnya singkat.'],
  ['Mengapa tali tidak dipakai untuk menghentikan kapal yang masih laju?',['Tali dapat tegang berlebihan dan membahayakan awak','Tali hanya berfungsi pada kapal besar','Tali genap tidak menahan gerak maju','Kapal harus selalu dihentikan kemudi'],'Laju dikendalikan dahulu dengan mesin. Tali menahan kapal yang geraknya sudah terkendali.'],
- ['Tali pertama belum terpasang dan titik batal yang disepakati tercapai. Tindakan yang tepat adalah',['membatalkan dan mengulang pendekatan','menunggu sedikit lebih lama','menambah laju ke arah dermaga','meminta tiap pos memilih tindakan sendiri'],'Titik batal disepakati agar keputusan tidak ditawar lagi di bawah tekanan.']]},
+ ['Arus datang dari buritan. Bagaimana kapal merapat, dan tali mana yang dikirim pertama?',['Bergerak mundur, tali genap dikirim pertama','Bergerak maju, tali genap dikirim pertama','Bergerak mundur, tali ganjil dikirim pertama','Bergerak maju, tali ganjil dikirim pertama'],'Mundur berarti melawan arus dari buritan. Arus itu mendorong kapal maju, sehingga tali penahan maju, yaitu tali genap, didahulukan.']]},
 
 { no:6, judul:'Teknik Tolak', cap:['C1','C2','C4','C5'], jam:4,
  tujuan:['Menentukan bagian kapal yang dibuka lebih dahulu berdasarkan dorongan dan ruang gerak.','Menyusun urutan pelepasan tali dengan tali penahan dorongan dilepas terakhir.','Memadukan perintah mesin, kemudi, dan laporan tali saat kapal meninggalkan dermaga.'],
@@ -565,7 +612,7 @@ const HAL={
 };
 function halModul(m){const sim=m.sim?`<h3>Simulator</h3><div id="sim-${m.no}" data-sim="${m.sim}"></div>`:'';
  return `<article class="w band"><h1>Modul ${m.no}. ${m.judul}</h1><p class="kecil">±${m.jam} jam. Capaian ${m.cap.join(', ')}</p><h2>Tujuan</h2><ul>${m.tujuan.map(t=>`<li>${t}</li>`).join('')}</ul>
-${m.animasi?(ANIMASI.src?`<video class="video" id="animasi" controls playsinline preload="metadata" src="${esc(ANIMASI.src)}" ${ANIMASI.poster?`poster="${esc(ANIMASI.poster)}"`:''}></video><p class="kecil">Animasi Peta Tali: Siapa Menahan Apa, ±3 menit, dengan suara. Takarir dapat dinyalakan dari tombol pada pemutar.</p>`:`<div class="video"><h4>Animasi Peta Tali: Siapa Menahan Apa</h4><p>Animasi sedang disiapkan dan akan diputar di sini. Sementara itu, gunakan simulator di bawah.</p></div>`):''}
+${m.animasi?(ANIMASI.src?`<video class="video" id="animasi" controls playsinline preload="metadata" src="${esc(ANIMASI.src)}" ${ANIMASI.poster?`poster="${esc(ANIMASI.poster)}"`:''}></video><p class="kecil">Animasi Peta Tali: Siapa Menahan Apa, ±4 menit, dengan suara. Takarir dapat dinyalakan dari tombol pada pemutar.</p>`:`<div class="video"><h4>Animasi Peta Tali: Siapa Menahan Apa</h4><p>Animasi sedang disiapkan dan akan diputar di sini. Sementara itu, gunakan simulator di bawah.</p></div>`):''}
 <h2>Uraian</h2>${pd(m.uraian)}</article>
 <section class="w band lem"><h2>Daftar periksa: ${m.kerangka[0]}</h2><ol>${m.kerangka[1].map(t=>`<li>${t}</li>`).join('')}</ol></section>
 <section class="w band"><h2>Kegiatan praktik</h2><p>Centang setelah Anda mengerjakannya.</p>${m.kegiatan.map((k,i)=>`<label class="cek"><input type="checkbox" id="keg-${m.no}-${i}" data-keg="${m.no}-${i}" ${S.keg[m.no+'-'+i]?'checked':''}><span>${k}</span></label>`).join('')}${sim}${m.urut?`<h3>Latihan urutan tali</h3><p>Penilaian hanya memakai fungsi tali pada modul ini. Urutan resmi di satuan Anda ${pd('{PD}')}. Kegiatan tercentang sendiri bila kedua skenario sesuai.</p><div id="urut"></div>`:''}</section>
